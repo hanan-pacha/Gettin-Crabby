@@ -1,6 +1,6 @@
 # Verification report
 
-Run 2026-12-06 04:25 UTC against the build in `docs/index.html`. **61 of 62 checks passed.** The protocol, sources and criteria are in [README.md](README.md); the model is described in [../METHODOLOGY.md](../METHODOLOGY.md).
+Run 2026-12-06 07:42 UTC against the build in `docs/index.html`. **72 of 74 checks passed.** The protocol, sources and criteria are in [README.md](README.md); the model is described in [../METHODOLOGY.md](../METHODOLOGY.md).
 
 ## 1. Tide predictions vs NOAA
 
@@ -47,13 +47,13 @@ Run 2026-12-06 04:25 UTC against the build in `docs/index.html`. **61 of 62 chec
 | ✅ Pass | NOAA tide predictions: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
 | ✅ Pass | Photon place search: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
 | ✅ Pass | Nominatim place search: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
-| ✅ Pass | Open-Meteo (weather, surf, geocoding): answers in the parsed shape, or is only rate-limiting this test machine | forecast: status: 200; cors: *; shape: true; marine: status: 200; cors: *; shape: true; geocoding: status: 200; cors: *; shape: true |
+| ✅ Pass | Open-Meteo (weather, surf, geocoding): answers in the parsed shape, or is only rate-limiting this test machine | forecast: status: 429; cors: *; shape: false; note: Daily API request limit exceeded. Please try again tomorrow.; marine: status: 200; cors: *; shape: true; geocoding: status: 200; cors: *; shape: true; note: HTTP 429 'daily limit' applies to this shared test IP; each visitor's browser has its own limit |
 | ✅ Pass | NOAA live water data: at least one favorite has water temperature and water level | withTemp: Crescent City Harbor; North Jetty; Point Arena Pier; Drakes Beach; withLevel: Crescent City Harbor; North Jetty; Point Arena Pier; Drakes Beach |
-| ✅ Pass | GitHub Pages serves the committed docs/index.html | status: 200; deployed: 9dba8fd1ea7c8e0e; committed: 9dba8fd1ea7c8e0e; workingCopy: 9dba8fd1ea7c8e0e |
-| ✅ Pass | End to end: live data indicator turns on and names only the sources that loaded | Live wind, surf and water data |
-| ✅ Pass | End to end: Crescent City Harbor shows NOAA's live water reading | Right now: 58, fair (held back by current). Incoming tide at 4.6 ft, slow current. High tide in 1 hr 45 min (10:10 PM). Water is running close to the prediction. Water temperature 59°F. NOAA, 13 min ago |
-| ✅ Pass | End to end: typing 'baker' finds Baker Beach | Baker Beach beach · San Francisco Tides 1.3 mi away |
-| ✅ Pass | End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results | Ocean Beach San Francisco · favorite 17 Slow; Ocean Beach beach · San Francisco, CA Tides 1.3 mi away; Ocean Beach Climate Change Adaptation Project construction · San Francisco, CA Tides 3.1 mi away |
+| ✅ Pass | GitHub Pages serves the committed docs/index.html | status: 200; deployed: a4ce88ae974b3c7e; committed: a4ce88ae974b3c7e; workingCopy: a4ce88ae974b3c7e |
+| ❌ Miss | End to end: live data indicator turns on and names only the sources that loaded | Live wind, surf and water data |
+| ✅ Pass | End to end: Crescent City Harbor shows NOAA's live water reading | Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 12 min ago |
+| ✅ Pass | End to end: typing 'baker' finds Baker Beach | Baker Beach beach · San Francisco Tides 1.3 mi away; Baker-Barry Tunnel tunnel · Marin, CA Bay or Delta: no Dungeness |
+| ✅ Pass | End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results | Ocean Beach San Francisco · favorite 35 Slow; Ocean Beach beach · San Francisco, CA Tides 1.3 mi away; Ocean Beach Climate Change Adaptation Project construction · San Francisco, CA Tides 3.1 mi away |
 | ✅ Pass | End to end: no page errors and no sideways scrolling on a phone | errors: none; scrollWidth: 390 |
 
 ## 5. Snaring score behavior
@@ -62,7 +62,7 @@ Run 2026-12-06 04:25 UTC against the build in `docs/index.html`. **61 of 62 chec
 |---|---|---|
 | ✅ Pass | Every score is a whole number from 0 to 100, over a full year at every favorite | samples: 846800; outOfRange: 0; windowsOutsideLight: 0; overlapping: 0 |
 | ✅ Pass | Best windows stay between first light and an hour after sunset, and the two never overlap | samples: 846800; outOfRange: 0; windowsOutsideLight: 0; overlapping: 0 |
-| ✅ Pass | Slack water scores clearly above strong current (daylight, at least 1.4×) | slack: 35; strong: 25; nSlack: 154048; nStrong: 10685 |
+| ✅ Pass | Slack water scores clearly above strong current (daylight, at least 1.4×) | slack: 35; strong: 25; nSlack: 154048; nStrong: 10686 |
 | ✅ Pass | At slack water, dawn scores above midday | dawn: 38; noon: 34 |
 | ✅ Pass | Factor shapes: current, water level, rising tide, wind, rain, surf, swell period, muddy water and light all push the right way | tideFallsWithCurrent: true; tideRisesWithWater: true; shoreCaresMoreAboutWater: true; risingBeatsFalling: true; windHurts: true; rainHurts: true; surfHurts: true; jettyStricterThanPier: true; longPeriodSwellHurts: true; muddyWaterHurts: true; lightOrder: true |
 | ✅ Pass | Closed Dungeness season keeps ocean spots at 15 or below | maxDayScore: 10; spotDaysChecked: 2918 |
@@ -78,7 +78,7 @@ Run 2026-12-06 04:25 UTC against the build in `docs/index.html`. **61 of 62 chec
 |---|---|---|
 | ✅ Pass | Loop seam: at the start and end of the loop no scene part is visible, and the two frames differ only by anti-aliasing noise (≤ 24 of 255 levels), phone and desktop, light and dark | width 1280, scheme light, cycleSeconds 14.82, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0; width 1280, scheme dark, cycleSeconds 14.82, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0; width 390, scheme light, cycleSeconds 12.76, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0; width 390, scheme dark, cycleSeconds 12.76, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0 |
 | ✅ Pass | Handoffs: no pose value jumps between steps (position ≤ 1 px, angles ≤ 3°) at all 13 boundaries | 1280px light: 175 compared, 0 jumps ; 1280px dark: 175 compared, 0 jumps ; 390px light: 175 compared, 0 jumps ; 390px dark: 175 compared, 0 jumps  |
-| ✅ Pass | Real time: the scene moves on its own and raises no page errors | moved: true; pixelsChanged: 7794; errors: none |
+| ✅ Pass | Real time: the scene moves on its own and raises no page errors | moved: true; pixelsChanged: 7911; errors: none |
 | ✅ Pass | Reduced motion: the scene stands still and offers 'Play Pinchy', which starts it | reducedLabel: Play Pinchy; reducedStill: true; playLabel: Pause Pinchy; playMoves: true; pausedLabel: Play Pinchy; pauseHolds: true; saved: off; afterReload: Play Pinchy |
 | ✅ Pass | Pause control: 'Pause Pinchy' freezes the scene, and the choice is remembered after a reload | reducedLabel: Play Pinchy; reducedStill: true; playLabel: Pause Pinchy; playMoves: true; pausedLabel: Play Pinchy; pauseHolds: true; saved: off; afterReload: Play Pinchy |
 | ✅ Pass | The scene never captures clicks (every scene element ignores the pointer) | none |
@@ -97,4 +97,26 @@ Run 2026-12-06 04:25 UTC against the build in `docs/index.html`. **61 of 62 chec
 | ✅ Pass | Closure: every favorite from Ten Mile (39°33.3′ N) to Reading Rock (41°17.6′ N) is closed on Dec 6, 2026 and the rest are open, with a note naming Reading Rock | closed: Trinidad Pier; Woodley Island; North Jetty; Shelter Cove; open: Crescent City Harbor; Noyo Harbor; Point Arena Pier; Bodega Bay; Lawson's Landing; Marshall … (12); note: Domoic acid closure. CDFW delayed the Dungeness opener from the southern boundary of the Reading Rock marine protected areas (41°17.6′ N, north of Trinidad) to  |
 | ✅ Pass | Out of season: the page says the score is a tide guide and doesn't mention another crab | tideGuide: true; rock: false |
 | ✅ Pass | Near me: inside the bay it says so and picks the closest Pacific-coast favorite; on the coast it opens your location | bayNear: msg: You're by San Francisco Bay, where Dungeness can't be taken. The closest Pacific coast spot is Ocean Beach, 15 mi away.; sel: Ocean Beach; isFavorite: true; places: 1; coastNear: msg: Tides from NOAA Santa Cruz, 0.5 mi from you.; sel: Near you; place: true |
+| ✅ Pass | No page errors during any of these steps | none |
+
+## 8. Top 20 list
+
+| Result | Check | Measured |
+|---|---|---|
+| ✅ Pass | Top 20: exactly 20 distinct spots, ranked 1 to 20 with scores that never go up, in the same order as the page's own scores | count: 20; firstFive: 1. Pescadero State Beach 86; 2. Capitola Wharf 86; 3. Santa Cruz Wharf 86; 4. Cowell Beach 85; 5. Manresa State Beach 85 |
+| ✅ Pass | Top 20: no closed, out-of-season or no-take protected spot is listed, and nothing left out scores higher than number 20 | spotsRanked: 61; favorites: 16; builtIn: 45; closedByCdfw: Trinidad Pier; Woodley Island; North Jetty; Shelter Cove; Clam Beach; Moonstone Beach … (9); twentieth: 84; nextBest: 83 |
+| ✅ Pass | Top 20: the list says what it leaves out and that scores use tides and light only when there is no wind or surf forecast | Not listed: 9 closed by CDFW's domoic acid delay. Scores use tides, light and season only, because the wind and surf forecasts aren't available. |
+| ✅ Pass | Every spot has its own id, so two favorites on one tide station keep separate wind, surf and scores (a gale at Santa Cruz Wharf doesn't touch Capitola Wharf) | spots: 61; unique: 61; sameStation: true; galeAtSantaCruz: 26; calmAtCapitola: 86 |
+| ✅ Pass | Wind and surf: once the favorites have their forecast, built-in places still waiting for theirs are held back, with 'still checking' while loading and 'left out' once it has failed | loading: Not listed: 9 closed by CDFW's domoic acid delay. Still checking wind and surf at 40 more spots…; done: Not listed: 9 closed by CDFW's domoic acid delay. 40 spots are left out because their wind or surf forecast isn't available right now.; listed: 12 |
+| ✅ Pass | Wind and surf: with every spot forecast, the list mixes favorites and built-in places and the 'still checking' note is gone | fromFavorites: 7; fromBuiltIn: 13; note: Not listed: 9 closed by CDFW's domoic acid delay. |
+| ✅ Pass | Wind and surf move the ranking: a 30 mph gale drops the top spot out of first place, and 12 ft surf pushes every open beach out of the top 20 | gale: at-37265n-122412w-s9413878-pescadero-state-beach went from 1 to off the list; beachesInTop20Calm: 11; beachesInTop20BigSurf: 0 |
+| ✅ Pass | Tapping a favorite opens it and scrolls up to its details | sel: capitola-wharf-capitola; place: false; name: Capitola Wharf; eyebrow: SF & South Coast · Dungeness; hash: capitola-wharf-capitola; detailTop: 0 |
+| ✅ Pass | Tapping a built-in beach or pier opens it, labels it 'Beach or pier', updates the link and scrolls up | sel: at-38327n-123058w-s9415625-spud-point-marina; place: true; name: Spud Point Marina; eyebrow: Beach or pier · Marin & Sonoma · Dungeness; hash: at-38327n-123058w-s9415625-spud-point-marina; detailTop: 0; via: top |
+| ✅ Pass | Out of season: the list says the season is closed, offers 'Show opening day', and that button shows 20 spots on opening day; the date arrows re-rank it | off: text: Top 20 spots on Wed, Sep 15
+Best two-hour window of the day, across the favorites and built-in beaches and piers
+z
+z
+Dungeness season is closed on this date. It opens Sat, Nov 6.
+Show opening day; button: true; rows: 0; opening: ymd: 2027-11-06; rows: 20; title: Top 20 spots on Sat, Nov 6; next: title: Top 20 spots on Sun, Nov 7; rows: 20 |
+| ✅ Pass | Phone (390 px): the list is one column, shows 20 rows and nothing scrolls sideways | scrollWidth: 390; columns: 1; listWidth: 316; rows: 20; rowsOverflow: 0 |
 | ✅ Pass | No page errors during any of these steps | none |
