@@ -64,10 +64,10 @@ const sha = s => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16
       await r.fulfill({ status: res.status || 502, headers, body: res.body });
     } catch (e) { await r.abort(); }
   };
-  const site = await openSite({ route, hash: "#fort-point-san-francisco", viewport: { width: 390, height: 844 } });
+  const site = await openSite({ route, hash: "#crescent-city-harbor-crescent-city", viewport: { width: 390, height: 844 } });
   const { page } = site;
   await page.waitForTimeout(4000);
-  // The wind answer is large (21 spots) and this machine's proxy is slow: when the service is healthy, give the page up to 25 s to show it.
+  // The wind answer is large (16 spots) and this machine's proxy is slow: when the service is healthy, give the page up to 25 s to show it.
   for (const [src, word] of [[omWx, "wind"], [omSea, "surf"]]) if (src.status === 200) await page.waitForFunction(w => new RegExp(w).test(document.getElementById("live").textContent), word, { timeout: 25000 }).catch(() => {});
   const e2e = {};
   e2e.live = await page.textContent("#live");
@@ -85,7 +85,7 @@ const sha = s => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16
   await site.close();
   info.e2e = e2e;
   checks.push(check("End to end: live data indicator turns on and names only the sources that loaded", /^Live/.test(e2e.live) && (/wind/.test(e2e.live) === (omWx.status === 200)) && (/surf/.test(e2e.live) === (omSea.status === 200)), e2e.live));
-  checks.push(check("End to end: Fort Point shows NOAA's live water reading", /Water (temperature|is running)/.test(e2e.nowLine), e2e.nowLine));
+  checks.push(check("End to end: Crescent City Harbor shows NOAA's live water reading", /Water (temperature|is running)/.test(e2e.nowLine), e2e.nowLine));
   checks.push(check("End to end: typing 'baker' finds Baker Beach", e2e.searchBaker.some(t => /Baker Beach/.test(t)), e2e.searchBaker));
   checks.push(check("End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results", e2e.searchOcean.some(t => /Ocean Beach/.test(t) && /San Francisco/.test(t)) && !e2e.searchOcean.some(t => /San Diego|, NY|, NJ/.test(t)), e2e.searchOcean));
   checks.push(check("End to end: no page errors and no sideways scrolling on a phone", e2e.errors.length === 0 && e2e.scrollWidth <= 390, { errors: e2e.errors, scrollWidth: e2e.scrollWidth }));

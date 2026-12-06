@@ -63,16 +63,13 @@
      "Crescent City Harbor",
      "North Jetty",
      "Point Arena Pier",
-     "Drakes Beach",
-     "Alameda Shoreline"
+     "Drakes Beach"
     ],
     "withLevel": [
      "Crescent City Harbor",
      "North Jetty",
      "Point Arena Pier",
-     "Drakes Beach",
-     "Fort Point",
-     "Alameda Shoreline"
+     "Drakes Beach"
     ]
    }
   },
@@ -81,9 +78,9 @@
    "pass": true,
    "detail": {
     "status": 200,
-    "deployed": "5c9eaae902b0c457",
-    "committed": "5c9eaae902b0c457",
-    "workingCopy": "5c9eaae902b0c457"
+    "deployed": "9dba8fd1ea7c8e0e",
+    "committed": "9dba8fd1ea7c8e0e",
+    "workingCopy": "9dba8fd1ea7c8e0e"
    }
   },
   {
@@ -92,15 +89,14 @@
    "detail": "Live wind, surf and water data"
   },
   {
-   "label": "End to end: Fort Point shows NOAA's live water reading",
+   "label": "End to end: Crescent City Harbor shows NOAA's live water reading",
    "pass": true,
-   "detail": "Right now: 69, good (held back by darkness). High-tide turn tide at 4.7 ft, slack water. High tide in 14 min (9:06 PM). Water is running 1.1 ft above the prediction (often onshore wind or rain runoff). NOAA, 5 min ago"
+   "detail": "Right now: 58, fair (held back by current). Incoming tide at 4.6 ft, slow current. High tide in 1 hr 45 min (10:10 PM). Water is running close to the prediction. Water temperature 59°F. NOAA, 13 min ago"
   },
   {
    "label": "End to end: typing 'baker' finds Baker Beach",
    "pass": true,
    "detail": [
-    "Fort Baker Sausalito · favorite 86 Excellent",
     "Baker Beach beach · San Francisco Tides 1.3 mi away"
    ]
   },
@@ -108,7 +104,7 @@
    "label": "End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results",
    "pass": true,
    "detail": [
-    "Ocean Beach San Francisco · favorite 3 Slow",
+    "Ocean Beach San Francisco · favorite 17 Slow",
     "Ocean Beach beach · San Francisco, CA Tides 1.3 mi away",
     "Ocean Beach Climate Change Adaptation Project construction · San Francisco, CA Tides 3.1 mi away"
    ]
@@ -238,48 +234,6 @@
     "cors": "*"
    },
    {
-    "name": "Fort Point",
-    "id": "9414290",
-    "waterTemp": false,
-    "waterLevel": true,
-    "cors": "*"
-   },
-   {
-    "name": "Fort Baker",
-    "id": "9414806",
-    "waterTemp": false,
-    "waterLevel": false,
-    "cors": "*"
-   },
-   {
-    "name": "Paradise Beach",
-    "id": "9414837",
-    "waterTemp": false,
-    "waterLevel": false,
-    "cors": "*"
-   },
-   {
-    "name": "Berkeley Marina",
-    "id": "9414816",
-    "waterTemp": false,
-    "waterLevel": false,
-    "cors": "*"
-   },
-   {
-    "name": "Point Pinole Shoreline",
-    "id": "9415056",
-    "waterTemp": false,
-    "waterLevel": false,
-    "cors": "*"
-   },
-   {
-    "name": "Alameda Shoreline",
-    "id": "9414750",
-    "waterTemp": true,
-    "waterLevel": true,
-    "cors": "*"
-   },
-   {
     "name": "Ocean Beach",
     "id": "9414275",
     "waterTemp": false,
@@ -306,27 +260,33 @@
     "waterTemp": false,
     "waterLevel": false,
     "cors": "*"
+   },
+   {
+    "name": "Capitola Wharf",
+    "id": "9413745",
+    "waterTemp": false,
+    "waterLevel": false,
+    "cors": "*"
    }
   ],
   "deployed": {
    "status": 200,
-   "deployed": "5c9eaae902b0c457",
-   "committed": "5c9eaae902b0c457",
-   "workingCopy": "5c9eaae902b0c457"
+   "deployed": "9dba8fd1ea7c8e0e",
+   "committed": "9dba8fd1ea7c8e0e",
+   "workingCopy": "9dba8fd1ea7c8e0e"
   },
   "e2e": {
    "live": "Live wind, surf and water data",
-   "nowLine": "Right now: 69, good (held back by darkness). High-tide turn tide at 4.7 ft, slack water. High tide in 14 min (9:06 PM). Water is running 1.1 ft above the prediction (often onshore wind or rain runoff). NOAA, 5 min ago",
+   "nowLine": "Right now: 58, fair (held back by current). Incoming tide at 4.6 ft, slow current. High tide in 1 hr 45 min (10:10 PM). Water is running close to the prediction. Water temperature 59°F. NOAA, 13 min ago",
    "weatherFact": [
     "SURF Sheltered Ocean swell doesn't reach this spot",
-    "WEATHER Light wind 5 mph E · 54°F · 0% rain · 0.7 in rain in 48 h"
+    "WEATHER Light wind 5 mph NE · 41°F · 1% rain · 1.0 in rain in 48 h"
    ],
    "searchBaker": [
-    "Fort Baker Sausalito · favorite 86 Excellent",
     "Baker Beach beach · San Francisco Tides 1.3 mi away"
    ],
    "searchOcean": [
-    "Ocean Beach San Francisco · favorite 3 Slow",
+    "Ocean Beach San Francisco · favorite 17 Slow",
     "Ocean Beach beach · San Francisco, CA Tides 1.3 mi away",
     "Ocean Beach Climate Change Adaptation Project construction · San Francisco, CA Tides 3.1 mi away"
    ],
