@@ -4,7 +4,7 @@
    "label": "Sunrise vs astral (95th pct \u2264 2 min, max \u2264 4 min)",
    "pass": true,
    "detail": {
-    "n": 8946,
+    "n": 6816,
     "median": 0.28,
     "p95": 0.63,
     "max": 0.69
@@ -14,9 +14,9 @@
    "label": "Sunset vs astral (95th pct \u2264 2 min, max \u2264 4 min)",
    "pass": true,
    "detail": {
-    "n": 8946,
+    "n": 6816,
     "median": 0.6,
-    "p95": 1.47,
+    "p95": 1.48,
     "max": 1.67
    }
   },
@@ -50,7 +50,7 @@
    "label": "Dungeness season matches the regulation for every favorite and day (Oct 2026 \u2013 Dec 2029)",
    "pass": true,
    "detail": {
-    "spotDays": 24948,
+    "spotDays": 19008,
     "mismatches": []
    }
   },
@@ -83,17 +83,22 @@
    "detail": []
   },
   {
-   "label": "SF Bay outline contains exactly the SF Bay favorites",
+   "label": "No favorite is inside the bay outline",
    "pass": true,
    "detail": []
   },
   {
-   "label": "SF Bay outline puts the 20 bay-side places inside and Golden Gate ocean beaches outside",
+   "label": "No built-in search place is inside the bay outline",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "Bay outline puts all bay-side, river-arm and Delta points inside and every Pacific, Tomales, Humboldt and Bodega point outside",
    "pass": true,
    "detail": {
-    "unexpectedInside": [],
-    "missingInside": [],
-    "oceanWronglyInside": []
+    "points": 51,
+    "shouldBeInside": [],
+    "shouldBeOutside": []
    }
   }
  ]

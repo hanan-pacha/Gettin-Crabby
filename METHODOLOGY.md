@@ -1,6 +1,6 @@
 # How Gettin’ Crabby! scores crab snaring
 
-Gettin’ Crabby! forecasts **crab snaring** (crab loop traps cast on a rod and reel) in Northern California, from Santa Cruz (36.9° N) to the Oregon border. Every 10 minutes of every day gets a score from 0 to 100. The day's score is its best two-hour window. The latest check of everything below is in [verify/REPORT.md](verify/REPORT.md).
+Gettin’ Crabby! forecasts **Dungeness crab snaring** (crab loop traps cast on a rod and reel) on the Northern California coast, from Santa Cruz (36.9° N) to the Oregon border. San Francisco and San Pablo bays aren't covered, because Dungeness can't be taken there. Every 10 minutes of every day gets a score from 0 to 100. The day's score is its best two-hour window. The latest check of everything below is in [verify/REPORT.md](verify/REPORT.md).
 
 ## Inputs
 
@@ -12,7 +12,7 @@ Gettin’ Crabby! forecasts **crab snaring** (crab loop traps cast on a rod and 
 | Wind, gusts, rain chance, rain in the last 48 hours | [Open-Meteo forecast](https://open-meteo.com) | Used when available |
 | Wave height and period | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) | Only at spots open to ocean swell |
 | Water temperature, observed water level | [NOAA CO-OPS](https://api.tidesandcurrents.noaa.gov/api/prod/) | Shown, not scored |
-| Seasons, closures, gear rules | 14 CCR [§29.80](https://www.law.cornell.edu/regulations/california/14-CCR-29.80), [§29.85](https://www.law.cornell.edu/regulations/california/14-CCR-29.85), [CDFW in-season notices](https://wildlife.ca.gov/fishing/ocean/regulations/inseason) | Checked Nov 5, 2026 |
+| Seasons, closures, gear rules | 14 CCR [§29.80](https://www.law.cornell.edu/regulations/california/14-CCR-29.80), [§29.85](https://www.law.cornell.edu/regulations/california/14-CCR-29.85), [CDFW in-season notices](https://wildlife.ca.gov/fishing/ocean/regulations/inseason) | Checked Dec 5, 2026 |
 | Marine protected areas | 14 CCR [§632](https://www.law.cornell.edu/regulations/california/14-CCR-632) | Parsed into `site/mpas.json` by `site/extract-mpas.py` |
 
 ## The score
@@ -44,7 +44,7 @@ For each 10-minute moment:
 
 | Multiplier | Values |
 |---|---|
-| Season | Dungeness open: `0.3 + 0.7 × activity`, where activity by month is Nov 1.0, Dec 0.95, Jan 0.9, then easing to 0.4 in late season (crabs are fullest early). Dungeness closed or under a closure: 0.1. Rock crab: 1.0 |
+| Season | Dungeness open: `0.3 + 0.7 × activity`, where activity by month is Nov 1.0, Dec 0.95, Jan 0.9, then easing to 0.4 in late season (crabs are fullest early). Dungeness closed or under a closure: 0.1 |
 | Wind (for casting) | Effective wind is the larger of the wind and 0.7 × gusts: under 8 mph 1.0; 8–12 0.92; 12–16 0.78; 16–20 0.6; 20–25 0.45; 25+ 0.3 |
 | Rain chance | Over 70%: 0.88; over 40%: 0.95 |
 | Surf at a beach | Under 2 ft 1.0; 2–3 ft 0.95; 3–4 ft 0.85; 4–5 ft 0.72; 5–6 ft 0.6; 6–8 ft 0.4; 8+ ft 0.2 |
@@ -80,8 +80,7 @@ The same calculation drives three other places:
 
 Each spot is a **beach**, a **jetty or rocks**, a **pier**, or a **harbor or bay**. A spot is open to ocean swell unless it is:
 
-- a harbor,
-- inside San Francisco Bay, or
+- a harbor, or
 - inside one of the sheltered-water outlines: Tomales Bay, Humboldt Bay, Bodega Harbor, Pillar Point Harbor, Crescent City Harbor, Bolinas Lagoon, or Noyo Harbor.
 
 Favorites have hand-set types. Searched places get a type guessed from their name and map category (pier, wharf or dock is a pier; jetty, breakwater, rocks or point is a jetty; harbor, marina or lagoon is a harbor). People can change the type on the spot's page.
@@ -89,11 +88,10 @@ Favorites have hand-set types. Searched places get a type guessed from their nam
 ## Rules built in
 
 - **Dungeness season** (§29.85(b)(2)). It opens the first Saturday in November and runs through July 30 in Del Norte, Humboldt and Mendocino counties, and through June 30 elsewhere. The Sonoma/Mendocino line is taken as 38°46.125′ N, CDFW's Fishing Zone 3 boundary.
-- **No Dungeness in San Francisco or San Pablo Bay** (§29.85(b)(1)), between the Golden Gate Bridge and the Carquinez Bridge. Spots inside a rough outline of the bays are scored for rock crab only.
-- **Rock crabs and other Cancer crabs** (§29.85(c)): open all year, 35 a day, at least 4 inches (except Fish and Game districts 8 and 9).
+- **No Dungeness in San Francisco or San Pablo Bay** (§29.85(b)(1)), between the Golden Gate Bridge and the Carquinez Bridge. The page doesn't forecast anywhere inside a rough outline of the bays, their Napa and Petaluma river arms, or the Carquinez Strait, Suisun Bay and Delta east of them (`inBayWaters` in `site/src.html`; every Marin and Sonoma beach is west of it). Search results there are listed as "no Dungeness" and can't be opened, shared links and saved places there are dropped, and Near me from inside the bays picks the closest Pacific-coast favorite. Tomales Bay, Humboldt Bay, Bodega Harbor and the other coastal harbors are legal and are covered.
 - **Dungeness limits:** 10 a day, at least 5¾ inches.
 - **Snares** (§29.80(d), (e)): crab loop traps may have up to six loops and may be used north of Point Arguello for all crabs. CDFW's trap restrictions don't apply to snares, and snares don't need a crab trap validation (CDFW crab FAQ; [Oct 30, 2026 release](https://wildlife.ca.gov/News/Archive/recreational-dungeness-crab-fishing-begins-in-most-areas-nov-7-with-trap-restrictions-commercial-season-delayed)).
-- **Closures in effect.** As of Oct 30, 2026, Dungeness take and possession are prohibited from Cape Mendocino (40°10′ N) to Ten Mile State Marine Reserve (39°33.3′ N) because of domoic acid. This is the `CLOSURES` list in `site/src.html` and must be updated by hand when CDFW changes it.
+- **Closures in effect.** Since Oct 30, 2026 (extended north on Nov 5, 2026), the recreational Dungeness fishery is delayed from the southern boundary of the Reading Rock State Marine Protected Areas (41°17.6′ N) to the southern boundary of Ten Mile State Marine Reserve (39°33.3′ N) because of domoic acid; take and possession are prohibited there ([CDFW, Nov 5, 2026](https://wildlife.ca.gov/News/Archive/additional-recreational-dungeness-crab-area-delay-in-portions-of-humboldt-county-due-to-public-health-hazard)). Of the favorites, Trinidad Pier, Woodley Island, North Jetty and Shelter Cove are inside it. This is the `CLOSURES` list in `site/src.html` and must be updated by hand when CDFW changes it.
 - **Marine protected areas** (§632). Each Northern California area's boundary points and allowed take are parsed from the regulation:
   - **No take:** state marine reserves, and conservation areas that don't allow crab.
   - **Snaring not allowed:** areas that allow crab only with other gear (for example "Dungeness crab by trap, hoop net or hand").

@@ -47,21 +47,19 @@ const { openSite, ymdList, save, check } = require("./lib.cjs");
     // Rules flow into the score.
     // Each spot is checked on its own closed days (the north coast stays open through July 30).
     let closedMax = 0, closedDaysChecked = 0;
-    for (const s of STATIONS.filter(x => !x.bay)) for (const d of year) { const dd = dayData(s, d); if (!dd.season.open) { closedDaysChecked++; closedMax = Math.max(closedMax, dd.dayScore); } }
+    for (const s of STATIONS) for (const d of year) { const dd = dayData(s, d); if (!dd.season.open) { closedDaysChecked++; closedMax = Math.max(closedMax, dd.dayScore); } }
     out.closedMax = closedMax; out.closedDaysChecked = closedDaysChecked;
-    const shelter = STATIONS.find(s => s.name === "Shelter Cove");
-    out.closureMax = Math.max(...season.map(d => dayData(shelter, d).dayScore));
-    state.target = "rock"; dayCache.clear();
-    out.rockOpenAllYear = Math.min(...year.map(d => dayData(shelter, d).dayScore));
-    out.bayAlwaysRock = STATIONS.filter(s => s.bay).every(s => dayData(s, "2027-08-15").sp === "rock");
-    state.target = "dungeness"; dayCache.clear();
-    out.bayAlwaysRock = out.bayAlwaysRock && STATIONS.filter(s => s.bay).every(s => dayData(s, "2027-08-15").sp === "rock");
+    // CDFW's domoic acid closure runs from Ten Mile SMR (39°33.3' N) to the Reading Rock SMPAs (41°17.6' N).
+    const inZone = x => x.lat >= 39.555 && x.lat < 41 + 17.6 / 60, zone = STATIONS.filter(inZone);
+    out.closureSpots = zone.map(x => x.name);
+    out.closureMax = Math.max(...zone.flatMap(x => season.map(d => dayData(x, d).dayScore)));
+    out.outsideClosureOpen = STATIONS.filter(x => !inZone(x)).every(x => dayData(x, "2026-12-06").season.open);
 
     // "Why it scores N": short, and naming the right main reason in controlled cases.
     let wins = 0, maxLines = 0, maxLen = 0, empty = 0;
     for (const s of STATIONS) for (const d of season) { const dd = dayData(s, d); for (const w of dd.windows) { const ex = explain(dd, w.p, w.score); wins++; const all = [...ex.good, ...ex.bad]; if (!all.length) empty++; maxLines = Math.max(maxLines, all.length); for (const x of all) maxLen = Math.max(maxLen, x.text.length); } }
     out.whyShort = { windows: wins, maxLines, maxLen, empty };
-    const jetty = STATIONS.find(x => x.name === "North Jetty"), dd = dayData(jetty, "2026-11-10"), set = dd.setting;
+    const jetty = STATIONS.find(x => x.name === "Bodega Bay"), dd = dayData(jetty, "2026-11-10"), set = dd.setting;
     const sample = (mv, hn, light, extra = {}) => ({ mv, hn, rising: true, L: light, T: tideFactor(mv, hn, true, set), wx: null, sea: null, ...extra });
     const dawnL = { name: "Dawn", v: 1 }, dayL = { name: "Daylight", v: .9 };
     const top = (d0, p) => { const ex = explain(d0, p); return ex.bad.length ? ex.bad[0].k : "none"; };
@@ -82,7 +80,7 @@ const { openSite, ymdList, save, check } = require("./lib.cjs");
     const rank = a => { const idx = a.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]); const r = new Array(a.length); let i = 0; while (i < idx.length) { let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++; for (let k = i; k <= j; k++) r[idx[k][1]] = (i + j) / 2; i = j + 1; } return r; };
     const rho = (a, b) => { const ra = rank(a), rb = rank(b), n = a.length, ma = ra.reduce((x, y) => x + y, 0) / n, mb = rb.reduce((x, y) => x + y, 0) / n; let num = 0, da = 0, db = 0; for (let i = 0; i < n; i++) { num += (ra[i] - ma) * (rb[i] - mb); da += (ra[i] - ma) ** 2; db += (rb[i] - mb) ** 2; } return num / Math.sqrt(da * db); };
     // Spots closed all season (Shelter Cove, domoic acid) have flat scores, so their rankings are only rounding noise.
-    const open = STATIONS.filter(s => !s.bay && season.some(d => dayData(s, d).season.open));
+    const open = STATIONS.filter(s => season.some(d => dayData(s, d).season.open));
     const snap = () => open.map(s => season.map(d => { const dd = dayData(s, d); return [dd.dayScore, dd.windows[0] ? dd.windows[0].start : 0]; }));
     dayCache.clear(); const base = snap(), orig = { ...MODEL };
     const res = [];
@@ -106,9 +104,8 @@ const { openSite, ymdList, save, check } = require("./lib.cjs");
     check("At slack water, dawn scores above midday", r.dawnVsNoon.dawn > r.dawnVsNoon.noon, r.dawnVsNoon),
     check("Factor shapes: current, water level, rising tide, wind, rain, surf, swell period, muddy water and light all push the right way", Object.values(s).every(Boolean), s),
     check("Closed Dungeness season keeps ocean spots at 15 or below", r.closedMax <= 15, { maxDayScore: r.closedMax, spotDaysChecked: r.closedDaysChecked }),
-    check("The domoic acid closure keeps Shelter Cove at 15 or below all season", r.closureMax <= 15, { maxDayScore: r.closureMax }),
-    check("Rock crab is open all year, even inside the Dungeness closure", r.rockOpenAllYear > 40, { minDayScore: r.rockOpenAllYear }),
-    check("SF Bay spots are always scored for rock crab, whichever crab is selected", r.bayAlwaysRock, r.bayAlwaysRock),
+    check("The domoic acid closure (Ten Mile SMR to Reading Rock SMPAs) keeps every favorite inside it at 15 or below all season", r.closureSpots.length >= 4 && r.closureMax <= 15, { spots: r.closureSpots, maxDayScore: r.closureMax }),
+    check("Every favorite outside the closure is open on Dec 6, 2026", r.outsideClosureOpen, r.outsideClosureOpen),
     check("'Why it scores N' stays short: at most 4 reasons of at most 60 characters, never empty", r.whyShort.maxLines <= 4 && r.whyShort.maxLen <= 60 && r.whyShort.empty === 0, r.whyShort),
     check("'Why it scores N' names the right main drag: current, wind, surf, closed season, protected area, none at a perfect dawn",
       r.whyCases.strongCurrent === "move" && r.whyCases.strongWind === "wind" && r.whyCases.bigSurf === "surf" && r.whyCases.closedSeason === "season" && r.whyCases.protectedArea === "mpa" && r.whyCases.perfectDawn === "none", r.whyCases),

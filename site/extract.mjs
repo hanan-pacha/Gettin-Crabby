@@ -12,7 +12,7 @@ const isNoaa = s => s.kind === "tide" && s.source?.name?.startsWith("US National
 
 // Favorite spots: [NOAA station, name, area, region, spot type, open to ocean swell?, optional spot lat/lon]
 // Spot types: beach, jetty (jetty or rocks), pier, harbor (harbor or bay). Region and swell exposure were
-// checked against 14 CCR §29.85 (no Dungeness in SF/San Pablo Bay) and §632 (marine protected areas).
+// checked against 14 CCR §29.85 (no Dungeness in SF/San Pablo Bay, so no favorite is inside them) and §632 (marine protected areas).
 const FAV = [
   ["9419750", "Crescent City Harbor", "Crescent City", "Humboldt & Del Norte", "pier", false],
   ["9419059", "Trinidad Pier", "Trinidad", "Humboldt & Del Norte", "pier", true],
@@ -25,16 +25,11 @@ const FAV = [
   ["9415469", "Lawson's Landing", "Dillon Beach, Tomales Bay", "Marin & Sonoma", "beach", false],
   ["9415339", "Marshall", "Tomales Bay", "Marin & Sonoma", "harbor", false],
   ["9415020", "Drakes Beach", "Point Reyes", "Marin & Sonoma", "beach", true, 38.0287, -122.9628],
-  ["9414290", "Fort Point", "Golden Gate, San Francisco", "SF Bay", "jetty", false],
-  ["9414806", "Fort Baker", "Sausalito", "SF Bay", "pier", false],
-  ["9414837", "Paradise Beach", "Tiburon", "SF Bay", "pier", false],
-  ["9414816", "Berkeley Marina", "Berkeley", "SF Bay", "harbor", false],
-  ["9415056", "Point Pinole Shoreline", "Richmond", "SF Bay", "beach", false],
-  ["9414750", "Alameda Shoreline", "Alameda", "SF Bay", "beach", false],
   ["9414275", "Ocean Beach", "San Francisco", "SF & South Coast", "beach", true],
   ["9414275", "Pacifica Pier", "Pacifica", "SF & South Coast", "pier", true, 37.6338, -122.4954],
   ["9414131", "Pillar Point Harbor", "Half Moon Bay", "SF & South Coast", "harbor", false],
   ["9413745", "Santa Cruz Wharf", "Santa Cruz", "SF & South Coast", "pier", true],
+  ["9413745", "Capitola Wharf", "Capitola", "SF & South Coast", "pier", true, 36.9720, -121.9520],
 ];
 const get = id => stationsById.get("noaa/" + id);
 const refOf = s => s.type === "reference" ? s : stationsById.get(s.offsets.reference);

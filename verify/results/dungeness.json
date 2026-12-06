@@ -1,0 +1,298 @@
+{
+ "checks": [
+  {
+   "label": "No rock crab option: the page source never mentions rock crab, and there is no species switch",
+   "pass": true,
+   "detail": {
+    "mentions": 0,
+    "switches": 0
+   }
+  },
+  {
+   "label": "Region filters are the four Pacific-coast regions only, and no favorite is inside the bays",
+   "pass": true,
+   "detail": {
+    "regions": [
+     "All",
+     "SF & South Coast",
+     "Marin & Sonoma",
+     "Mendocino",
+     "Humboldt & Del Norte"
+    ],
+    "favorites": 16,
+    "inBayWaters": []
+   }
+  },
+  {
+   "label": "Search: bay and Delta results (Berkeley Marina, Benicia) are marked 'no Dungeness', can't be opened, and explain why",
+   "pass": true,
+   "detail": {
+    "rows": [
+     {
+      "text": "Berkeley Marina | marina · Berkeley, CA | Bay or Delta: no Dungeness",
+      "disabled": true
+     },
+     {
+      "text": "Benicia State Recreation Area | park · Benicia, CA | Bay or Delta: no Dungeness",
+      "disabled": true
+     }
+    ],
+    "message": "Berkeley Marina is in San Francisco Bay or the waters east of it. Dungeness can't be taken in San Francisco or San Pablo Bay, and Gettin’ Crabby! doesn't cover the waters east of them. Try Ocean Beach, Pacifica Pier or Pillar Point Harbor."
+   }
+  },
+  {
+   "label": "Search: an ocean-side result (Fort Funston) opens and is scored for Dungeness",
+   "pass": true,
+   "detail": {
+    "row": {
+     "text": "Fort Funston | beach · San Francisco, CA | Tides 4.3 mi away",
+     "disabled": false
+    },
+    "opened": {
+     "name": "Fort Funston",
+     "region": "SF & South Coast",
+     "open": true
+    }
+   }
+  },
+  {
+   "label": "Shared links: a link to a spot in the bay is refused with an explanation, and a link to a removed favorite says it is gone",
+   "pass": true,
+   "detail": {
+    "linkMsg": "Dungeness can't be taken in San Francisco or San Pablo Bay, and Gettin’ Crabby! doesn't cover the waters east of them. Try Ocean Beach, Pacifica Pier or Pillar Point Harbor.",
+    "selectionUnchanged": true,
+    "staleMsg": "That spot isn't listed any more. Gettin’ Crabby! now covers Dungeness on the Pacific coast, so San Francisco Bay spots were removed."
+   }
+  },
+  {
+   "label": "Saved places: a place inside the bay is dropped on load, an ocean place is kept",
+   "pass": true,
+   "detail": [
+    "Fort Funston"
+   ]
+  },
+  {
+   "label": "Closure: every favorite from Ten Mile (39°33.3′ N) to Reading Rock (41°17.6′ N) is closed on Dec 6, 2026 and the rest are open, with a note naming Reading Rock",
+   "pass": true,
+   "detail": {
+    "closed": [
+     "Trinidad Pier",
+     "Woodley Island",
+     "North Jetty",
+     "Shelter Cove"
+    ],
+    "open": [
+     "Crescent City Harbor",
+     "Noyo Harbor",
+     "Point Arena Pier",
+     "Bodega Bay",
+     "Lawson's Landing",
+     "Marshall",
+     "Drakes Beach",
+     "Ocean Beach",
+     "Pacifica Pier",
+     "Pillar Point Harbor",
+     "Santa Cruz Wharf",
+     "Capitola Wharf"
+    ],
+    "note": "Domoic acid closure. CDFW delayed the Dungeness opener from the southern boundary of the Reading Rock marine protected areas (41°17.6′ N, north of Trinidad) to "
+   }
+  },
+  {
+   "label": "Out of season: the page says the score is a tide guide and doesn't mention another crab",
+   "pass": true,
+   "detail": {
+    "tideGuide": true,
+    "rock": false
+   }
+  },
+  {
+   "label": "Near me: inside the bay it says so and picks the closest Pacific-coast favorite; on the coast it opens your location",
+   "pass": true,
+   "detail": {
+    "bayNear": {
+     "msg": "You're by San Francisco Bay, where Dungeness can't be taken. The closest Pacific coast spot is Ocean Beach, 15 mi away.",
+     "sel": "Ocean Beach",
+     "isFavorite": true,
+     "places": 1
+    },
+    "coastNear": {
+     "msg": "Tides from NOAA Santa Cruz, 0.5 mi from you.",
+     "sel": "Near you",
+     "place": true
+    }
+   }
+  },
+  {
+   "label": "No page errors during any of these steps",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "info": {
+  "page": {
+   "switches": 0,
+   "regions": [
+    "All",
+    "SF & South Coast",
+    "Marin & Sonoma",
+    "Mendocino",
+    "Humboldt & Del Norte"
+   ],
+   "favorites": 16,
+   "favoritesInBayWaters": []
+  },
+  "rockInSource": 0,
+  "search": {
+   "rows": [
+    {
+     "text": "Berkeley Marina | marina · Berkeley, CA | Bay or Delta: no Dungeness",
+     "disabled": true
+    },
+    {
+     "text": "Fort Funston | beach · San Francisco, CA | Tides 4.3 mi away",
+     "disabled": false
+    },
+    {
+     "text": "Benicia State Recreation Area | park · Benicia, CA | Bay or Delta: no Dungeness",
+     "disabled": true
+    }
+   ],
+   "bayMsg": "Berkeley Marina is in San Francisco Bay or the waters east of it. Dungeness can't be taken in San Francisco or San Pablo Bay, and Gettin’ Crabby! doesn't cover the waters east of them. Try Ocean Beach, Pacifica Pier or Pillar Point Harbor.",
+   "selectionUnchanged": true,
+   "ocean": {
+    "name": "Fort Funston",
+    "region": "SF & South Coast",
+    "open": true
+   }
+  },
+  "links": {
+   "linkMsg": "Dungeness can't be taken in San Francisco or San Pablo Bay, and Gettin’ Crabby! doesn't cover the waters east of them. Try Ocean Beach, Pacifica Pier or Pillar Point Harbor.",
+   "selectionUnchanged": true,
+   "staleMsg": "That spot isn't listed any more. Gettin’ Crabby! now covers Dungeness on the Pacific coast, so San Francisco Bay spots were removed."
+  },
+  "restored": [
+   "Fort Funston"
+  ],
+  "closure": {
+   "rows": [
+    {
+     "name": "Crescent City Harbor",
+     "lat": 41.746,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Trinidad Pier",
+     "lat": 41.057,
+     "closed": true,
+     "open": false
+    },
+    {
+     "name": "Woodley Island",
+     "lat": 40.807,
+     "closed": true,
+     "open": false
+    },
+    {
+     "name": "North Jetty",
+     "lat": 40.767,
+     "closed": true,
+     "open": false
+    },
+    {
+     "name": "Shelter Cove",
+     "lat": 40.025,
+     "closed": true,
+     "open": false
+    },
+    {
+     "name": "Noyo Harbor",
+     "lat": 39.426,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Point Arena Pier",
+     "lat": 38.915,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Bodega Bay",
+     "lat": 38.308,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Lawson's Landing",
+     "lat": 38.228,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Marshall",
+     "lat": 38.162,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Drakes Beach",
+     "lat": 38.029,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Ocean Beach",
+     "lat": 37.775,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Pacifica Pier",
+     "lat": 37.634,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Pillar Point Harbor",
+     "lat": 37.502,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Santa Cruz Wharf",
+     "lat": 36.958,
+     "closed": false,
+     "open": true
+    },
+    {
+     "name": "Capitola Wharf",
+     "lat": 36.972,
+     "closed": false,
+     "open": true
+    }
+   ],
+   "note": "Domoic acid closure. CDFW delayed the Dungeness opener from the southern boundary of the Reading Rock marine protected areas (41°17.6′ N, north of Trinidad) to the southern boundary of Ten Mile State Marine Reserve (39°33.3′ N, north of Fort Bragg) because of unhealthy domoic acid levels in the crab. Taking or keeping Dungeness there is prohibited until health officials lift the closure. CDFW updates"
+  },
+  "offSeason": {
+   "tideGuide": true,
+   "rock": false
+  },
+  "near": {
+   "bayNear": {
+    "msg": "You're by San Francisco Bay, where Dungeness can't be taken. The closest Pacific coast spot is Ocean Beach, 15 mi away.",
+    "sel": "Ocean Beach",
+    "isFavorite": true,
+    "places": 1
+   },
+   "coastNear": {
+    "msg": "Tides from NOAA Santa Cruz, 0.5 mi from you.",
+    "sel": "Near you",
+    "place": true
+   }
+  },
+  "errors2": [],
+  "errors": []
+ }
+}

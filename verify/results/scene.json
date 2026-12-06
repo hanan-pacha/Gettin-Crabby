@@ -11,8 +11,8 @@
      "visibleAtStart": [],
      "visibleAtEnd": [],
      "pixelsOverNoise": 0,
-     "noisePixels": 50,
-     "maxDifference": 20
+     "noisePixels": 0,
+     "maxDifference": 0
     },
     {
      "width": 1280,
@@ -21,8 +21,8 @@
      "visibleAtStart": [],
      "visibleAtEnd": [],
      "pixelsOverNoise": 0,
-     "noisePixels": 46,
-     "maxDifference": 3
+     "noisePixels": 0,
+     "maxDifference": 0
     },
     {
      "width": 390,
@@ -61,7 +61,7 @@
    "pass": true,
    "detail": {
     "moved": true,
-    "pixelsChanged": 8050,
+    "pixelsChanged": 7794,
     "errors": []
    }
   },
@@ -113,8 +113,8 @@
     "visibleAtStart": [],
     "visibleAtEnd": [],
     "pixelsOverNoise": 0,
-    "noisePixels": 50,
-    "maxDifference": 20
+    "noisePixels": 0,
+    "maxDifference": 0
    },
    {
     "width": 1280,
@@ -123,8 +123,8 @@
     "visibleAtStart": [],
     "visibleAtEnd": [],
     "pixelsOverNoise": 0,
-    "noisePixels": 46,
-    "maxDifference": 3
+    "noisePixels": 0,
+    "maxDifference": 0
    },
    {
     "width": 390,
@@ -175,7 +175,7 @@
   ],
   "running": {
    "moved": true,
-   "pixelsChanged": 8050,
+   "pixelsChanged": 7794,
    "errors": []
   },
   "motion": {

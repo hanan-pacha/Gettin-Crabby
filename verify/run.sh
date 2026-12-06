@@ -11,4 +11,5 @@ node verify/places.cjs
 node verify/live.cjs
 node verify/model.cjs
 node verify/scene.cjs
+node verify/dungeness.cjs
 node verify/report.cjs

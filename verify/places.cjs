@@ -11,7 +11,7 @@ const sameName = (a, b) => { const A = words(a), B = new Set(words(b)); return A
   const site = await openSite();
   const places = await site.page.evaluate(async () => { await loadDB(); return LOCAL_PLACES.map(p => {
     const n = nearestStations(p.lat, p.lon, 1)[0], mp = mpaAt(p.lat, p.lon);
-    return { name: p.name, area: p.area, lat: p.lat, lon: p.lon, kind: p.kind, region: regionOf(p.lat, p.lon), bay: inSfBay(p.lat, p.lon),
+    return { name: p.name, area: p.area, lat: p.lat, lon: p.lon, kind: p.kind, region: regionOf(p.lat, p.lon), bay: inBayWaters(p.lat, p.lon),
       setting: guessSetting(p.name, p.kind), station: n.st.name, stationMi: Math.round(n.mi * 10) / 10, mpa: mp ? `${mp.n} (${mp.c})` : null }; }); });
   await site.close();
   const rows = [];
@@ -38,10 +38,12 @@ const sameName = (a, b) => { const A = words(a), B = new Set(words(b)); return A
   const off = rows.filter(r => !r.osm || r.osm.mi > 1);
   const far = rows.filter(r => r.stationMi > 25);
   const mpa = rows.filter(r => r.mpa && !/\(ok\)$/.test(r.mpa));
+  const inBay = rows.filter(r => r.bay);
   const checks = [
     check("Every built-in place is within 1 mile of its OpenStreetMap location", off.length === 0, { places: rows.length, outside: off.map(r => `${r.name}: ${r.osm ? r.osm.mi + " mi from " + r.osm.name + " (" + r.osm.src + ")" : "not found"}`) }),
     check("Every built-in place has a tide station within 25 miles", far.length === 0, far.map(r => `${r.name}: ${r.stationMi} mi`)),
     check("No built-in place is in or next to a protected area that bans snaring", mpa.length === 0, mpa.map(r => `${r.name}: ${r.mpa}`)),
+    check("No built-in place is inside San Francisco Bay, San Pablo Bay or the waters east of them (Dungeness can't be taken there)", inBay.length === 0, inBay.map(r => r.name)),
   ];
   save("places.json", { checks, rows });
   for (const c of checks) console.log(c.pass ? "PASS" : "FAIL", c.label, JSON.stringify(c.detail).slice(0, 600));

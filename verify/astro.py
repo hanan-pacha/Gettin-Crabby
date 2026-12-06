@@ -49,13 +49,13 @@ check("Moon phase name matches on the day of every new, quarter and full moon", 
 bad = [d for d, ms in page["midnights"] if abs(ms - datetime.fromisoformat(d).replace(tzinfo=LA).timestamp() * 1000) > 0]
 check("Local midnight matches zoneinfo for every day, including clock changes", not bad, {"days": len(page["midnights"]), "mismatches": bad[:5]})
 
-# Season vs the regulation text (14 CCR §29.85(b)(2)) and CDFW's Oct 30, 2026 domoic acid closure
+# Season vs the regulation text (14 CCR §29.85(b)(2)) and CDFW's domoic acid closure (Oct 30, extended Nov 5, 2026)
 def first_sat_nov(y):
     d = date(y, 11, 1)
     return d + timedelta(days=(5 - d.weekday()) % 7)
 def reg_open(lat, group, d):
     d = date.fromisoformat(d)
-    if 39.555 <= lat < 40.1667 and d >= date(2026, 10, 30): return 0           # closure still in effect as of Nov 5, 2026
+    if 39.555 <= lat < 41 + 17.6 / 60 and d >= date(2026, 10, 30): return 0    # Ten Mile SMR (39°33.3' N) to Reading Rock SMPAs (41°17.6' N), still in effect as of Dec 5, 2026
     north = group in ("Mendocino", "Humboldt & Del Norte")                       # Del Norte, Humboldt and Mendocino counties
     end = date(d.year, 7, 30) if north else date(d.year, 6, 30)
     return 1 if d >= first_sat_nov(d.year) or d <= end else 0
@@ -68,21 +68,16 @@ known = {2021: 6, 2022: 5, 2023: 4, 2024: 2, 2025: 1, 2026: 7}     # opener date
 op = {y: d for y, d in page["openers"]}
 check("Opener rule reproduces past opening days (2021–2026)", all(op[y] == d for y, d in known.items()), {"page": op, "known": known})
 
-# Regions and the SF Bay (no Dungeness) outline
+# Regions, and the bays (no Dungeness) outline
 wrong = [f"{r['name']}: listed {r['group']}, computed {r['computed']}" for r in page["regions"] if r["group"] != r["computed"]]
 check("Every favorite's region matches the region rules", not wrong, wrong)
-baybad = [r["name"] for r in page["regions"] if r["bay"] != (r["group"] == "SF Bay")]
-check("SF Bay outline contains exactly the SF Bay favorites", not baybad, baybad)
-# Reviewed by hand against a map: these are east of the Golden Gate Bridge, inside SF or San Pablo Bay.
-EXPECTED_BAY = {"Aquatic Park Pier", "Ayala Cove", "Candlestick Point", "Cesar Chavez Park", "China Camp State Park", "Coyote Point",
-  "Crissy Field East Beach", "Crown Memorial State Beach", "Dumbarton Pier", "Elephant Rock Pier", "Fort Mason", "Heron's Head Park",
-  "Keller Beach", "McNears Beach", "Middle Harbor Shoreline Park", "Pier 7", "Point Isabel", "Point Molate Beach", "San Leandro Marina", "Torpedo Wharf"}
-# West of the bridge (ocean side): Dungeness is legal here.
-EXPECTED_OCEAN = {"Baker Beach", "China Beach", "Mile Rock Beach", "Kirby Cove", "Rodeo Beach"}
-inside = {p["name"] for p in page["places"] if p["bay"]}
-outside = {p["name"] for p in page["places"] if not p["bay"]}
-check("SF Bay outline puts the 20 bay-side places inside and Golden Gate ocean beaches outside", inside == EXPECTED_BAY and EXPECTED_OCEAN <= outside,
-      {"unexpectedInside": sorted(inside - EXPECTED_BAY), "missingInside": sorted(EXPECTED_BAY - inside), "oceanWronglyInside": sorted(EXPECTED_OCEAN - outside)})
+check("No favorite is inside the bay outline", not [r["name"] for r in page["regions"] if r["bay"]], [r["name"] for r in page["regions"] if r["bay"]])
+check("No built-in search place is inside the bay outline", not [p["name"] for p in page["places"] if p["bay"]], [p["name"] for p in page["places"] if p["bay"]])
+# Reference points reviewed by hand against a map (see PROBES in astro-dump.cjs): bay side, river arms and Delta inside; Pacific side of the Golden Gate, open coast and the legal bays outside.
+bad_in = [p["name"] for p in page["probes"] if p["expect"] and not p["bay"]]
+bad_out = [p["name"] for p in page["probes"] if not p["expect"] and p["bay"]]
+check("Bay outline puts all bay-side, river-arm and Delta points inside and every Pacific, Tomales, Humboldt and Bodega point outside",
+      not bad_in and not bad_out, {"points": len(page["probes"]), "shouldBeInside": bad_in, "shouldBeOutside": bad_out})
 
 json.dump({"checks": checks}, open(os.path.join(HERE, "results", "astro.json"), "w"), indent=1)
 for c in checks: print("PASS" if c["pass"] else "FAIL", c["label"], json.dumps(c["detail"])[:260])

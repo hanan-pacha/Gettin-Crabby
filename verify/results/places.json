@@ -4,7 +4,7 @@
    "label": "Every built-in place is within 1 mile of its OpenStreetMap location",
    "pass": true,
    "detail": {
-    "places": 66,
+    "places": 46,
     "outside": []
    }
   },
@@ -15,6 +15,11 @@
   },
   {
    "label": "No built-in place is in or next to a protected area that bans snaring",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "No built-in place is inside San Francisco Bay, San Pablo Bay or the waters east of them (Dungeness can't be taken there)",
    "pass": true,
    "detail": []
   }
@@ -61,106 +66,6 @@
    }
   },
   {
-   "name": "Crissy Field East Beach",
-   "area": "San Francisco",
-   "lat": 37.805,
-   "lon": -122.456,
-   "kind": "beach",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "San Francisco (Golden Gate)",
-   "stationMi": 0.5,
-   "mpa": null,
-   "osm": {
-    "name": "Crissy Field Center",
-    "lat": 37.8058,
-    "lon": -122.4491,
-    "src": "photon",
-    "mi": 0.38
-   }
-  },
-  {
-   "name": "Torpedo Wharf",
-   "area": "Presidio, San Francisco",
-   "lat": 37.8075,
-   "lon": -122.47,
-   "kind": "pier",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "pier",
-   "station": "San Francisco (Golden Gate)",
-   "stationMi": 0.2,
-   "mpa": null,
-   "osm": {
-    "name": "Torpedo Wharf",
-    "lat": 37.8088,
-    "lon": -122.4704,
-    "src": "photon",
-    "mi": 0.1
-   }
-  },
-  {
-   "name": "Aquatic Park Pier",
-   "area": "San Francisco",
-   "lat": 37.8085,
-   "lon": -122.4245,
-   "kind": "pier",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "pier",
-   "station": "San Francisco",
-   "stationMi": 0.6,
-   "mpa": null,
-   "osm": {
-    "name": "Aquatic Cove",
-    "lat": 37.8086,
-    "lon": -122.4242,
-    "src": "photon",
-    "mi": 0.02
-   }
-  },
-  {
-   "name": "Fort Mason",
-   "area": "San Francisco",
-   "lat": 37.8065,
-   "lon": -122.431,
-   "kind": "pier",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "pier",
-   "station": "San Francisco",
-   "stationMi": 1,
-   "mpa": null,
-   "osm": {
-    "name": "City College of San Francisco (CCSF) Fort Mason",
-    "lat": 37.8066,
-    "lon": -122.4318,
-    "src": "photon",
-    "mi": 0.04
-   }
-  },
-  {
-   "name": "Pier 7",
-   "area": "San Francisco",
-   "lat": 37.7985,
-   "lon": -122.3975,
-   "kind": "pier",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "pier",
-   "station": "Rincon Point",
-   "stationMi": 0.8,
-   "mpa": null,
-   "osm": {
-    "name": "Pier 7",
-    "lat": 37.7994,
-    "lon": -122.3955,
-    "src": "photon",
-    "mi": 0.13
-   }
-  },
-  {
    "name": "Fort Funston",
    "area": "San Francisco",
    "lat": 37.713,
@@ -201,46 +106,6 @@
    }
   },
   {
-   "name": "Candlestick Point",
-   "area": "San Francisco",
-   "lat": 37.712,
-   "lon": -122.381,
-   "kind": "park",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "jetty",
-   "station": "Hunters Point",
-   "stationMi": 1.8,
-   "mpa": null,
-   "osm": {
-    "name": "Candlestick Innovation District",
-    "lat": 37.7136,
-    "lon": -122.3847,
-    "src": "photon",
-    "mi": 0.23
-   }
-  },
-  {
-   "name": "Heron's Head Park",
-   "area": "San Francisco",
-   "lat": 37.739,
-   "lon": -122.377,
-   "kind": "park",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "Hunters Point",
-   "stationMi": 1.3,
-   "mpa": null,
-   "osm": {
-    "name": "EcoCenter at Heron's Head Park",
-    "lat": 37.7397,
-    "lon": -122.3753,
-    "src": "photon",
-    "mi": 0.1
-   }
-  },
-  {
    "name": "Sharp Park Beach",
    "area": "Pacifica",
    "lat": 37.629,
@@ -254,10 +119,10 @@
    "mpa": null,
    "osm": {
     "name": "Sharp Park Beach",
-    "lat": 37.6284,
-    "lon": -122.4948,
+    "lat": 37.629,
+    "lon": -122.4947,
     "src": "photon",
-    "mi": 0.04
+    "mi": 0.01
    }
   },
   {
@@ -378,26 +243,6 @@
     "lon": -122.4133,
     "src": "photon",
     "mi": 0.21
-   }
-  },
-  {
-   "name": "Coyote Point",
-   "area": "San Mateo",
-   "lat": 37.59,
-   "lon": -122.315,
-   "kind": "park",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "jetty",
-   "station": "Coyote Point Marina",
-   "stationMi": 0.2,
-   "mpa": null,
-   "osm": {
-    "name": "Coyote Point Drive",
-    "lat": 37.5889,
-    "lon": -122.3198,
-    "src": "photon",
-    "mi": 0.27
    }
   },
   {
@@ -758,246 +603,6 @@
     "lon": -122.9656,
     "src": "photon",
     "mi": 0.02
-   }
-  },
-  {
-   "name": "China Camp State Park",
-   "area": "San Rafael",
-   "lat": 38.001,
-   "lon": -122.462,
-   "kind": "park",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "Point San Pedro",
-   "stationMi": 1,
-   "mpa": null,
-   "osm": {
-    "name": "China Camp State Park Museum",
-    "lat": 38.0008,
-    "lon": -122.4612,
-    "src": "photon",
-    "mi": 0.05
-   }
-  },
-  {
-   "name": "McNears Beach",
-   "area": "San Rafael",
-   "lat": 37.995,
-   "lon": -122.452,
-   "kind": "beach",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "Point San Pedro",
-   "stationMi": 0.3,
-   "mpa": null,
-   "osm": {
-    "name": "McNears Beach",
-    "lat": 37.9933,
-    "lon": -122.4533,
-    "src": "photon",
-    "mi": 0.14
-   }
-  },
-  {
-   "name": "Elephant Rock Pier",
-   "area": "Tiburon",
-   "lat": 37.872,
-   "lon": -122.46,
-   "kind": "pier",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "pier",
-   "station": "Angel Island (West Side)",
-   "stationMi": 1.2,
-   "mpa": null,
-   "osm": {
-    "name": "Elephant Rock",
-    "lat": 37.872,
-    "lon": -122.4506,
-    "src": "photon",
-    "mi": 0.51
-   }
-  },
-  {
-   "name": "Ayala Cove",
-   "area": "Angel Island",
-   "lat": 37.868,
-   "lon": -122.435,
-   "kind": "beach",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "Angel Island (West Side)",
-   "stationMi": 0.7,
-   "mpa": null,
-   "osm": {
-    "name": "Ayala Cove",
-    "lat": 37.8681,
-    "lon": -122.4366,
-    "src": "photon",
-    "mi": 0.09
-   }
-  },
-  {
-   "name": "Point Molate Beach",
-   "area": "Richmond",
-   "lat": 37.945,
-   "lon": -122.418,
-   "kind": "beach",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "jetty",
-   "station": "Point Orient",
-   "stationMi": 1,
-   "mpa": null,
-   "osm": {
-    "name": "Point Molate Beach Park",
-    "lat": 37.9418,
-    "lon": -122.4104,
-    "src": "photon",
-    "mi": 0.47
-   }
-  },
-  {
-   "name": "Keller Beach",
-   "area": "Point Richmond",
-   "lat": 37.913,
-   "lon": -122.385,
-   "kind": "beach",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "Chevron Oil Company Pier",
-   "stationMi": 1.3,
-   "mpa": null,
-   "osm": {
-    "name": "Keller Beach Swimming Area",
-    "lat": 37.9206,
-    "lon": -122.3868,
-    "src": "photon",
-    "mi": 0.53
-   }
-  },
-  {
-   "name": "Point Isabel",
-   "area": "Richmond",
-   "lat": 37.899,
-   "lon": -122.322,
-   "kind": "park",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "jetty",
-   "station": "Point Isabel",
-   "stationMi": 0.1,
-   "mpa": null,
-   "osm": {
-    "name": "Point Isabel Dog Park",
-    "lat": 37.899,
-    "lon": -122.3248,
-    "src": "photon",
-    "mi": 0.15
-   }
-  },
-  {
-   "name": "Cesar Chavez Park",
-   "area": "Berkeley",
-   "lat": 37.871,
-   "lon": -122.32,
-   "kind": "park",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "Berkeley",
-   "stationMi": 0.8,
-   "mpa": null,
-   "osm": {
-    "name": "César Chávez Park",
-    "lat": 37.8718,
-    "lon": -122.3189,
-    "src": "photon",
-    "mi": 0.08
-   }
-  },
-  {
-   "name": "Middle Harbor Shoreline Park",
-   "area": "Oakland",
-   "lat": 37.804,
-   "lon": -122.322,
-   "kind": "park",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "harbor",
-   "station": "Oakland",
-   "stationMi": 0.5,
-   "mpa": null,
-   "osm": {
-    "name": "Middle Harbor Shoreline Park",
-    "lat": 37.8032,
-    "lon": -122.3242,
-    "src": "photon",
-    "mi": 0.13
-   }
-  },
-  {
-   "name": "Crown Memorial State Beach",
-   "area": "Alameda",
-   "lat": 37.762,
-   "lon": -122.262,
-   "kind": "beach",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "beach",
-   "station": "Oakland Harbor",
-   "stationMi": 1.6,
-   "mpa": null,
-   "osm": {
-    "name": "Robert W. Crown Memorial State Beach",
-    "lat": 37.7604,
-    "lon": -122.2676,
-    "src": "photon",
-    "mi": 0.33
-   }
-  },
-  {
-   "name": "San Leandro Marina",
-   "area": "San Leandro",
-   "lat": 37.696,
-   "lon": -122.192,
-   "kind": "pier",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "pier",
-   "station": "San Leandro Marina",
-   "stationMi": 0.1,
-   "mpa": null,
-   "osm": {
-    "name": "San Leandro Marina",
-    "lat": 37.6972,
-    "lon": -122.1913,
-    "src": "photon",
-    "mi": 0.09
-   }
-  },
-  {
-   "name": "Dumbarton Pier",
-   "area": "Fremont",
-   "lat": 37.505,
-   "lon": -122.118,
-   "kind": "pier",
-   "region": "SF Bay",
-   "bay": true,
-   "setting": "pier",
-   "station": "Dumbarton Highway Bridge",
-   "stationMi": 0.2,
-   "mpa": null,
-   "osm": {
-    "name": "Dumbarton Pier",
-    "lat": 37.5086,
-    "lon": -122.1141,
-    "src": "photon",
-    "mi": 0.33
    }
   },
   {

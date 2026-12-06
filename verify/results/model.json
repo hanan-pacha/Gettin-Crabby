@@ -4,7 +4,7 @@
    "label": "Every score is a whole number from 0 to 100, over a full year at every favorite",
    "pass": true,
    "detail": {
-    "samples": 1111425,
+    "samples": 846800,
     "outOfRange": 0,
     "windowsOutsideLight": 0,
     "overlapping": 0
@@ -14,7 +14,7 @@
    "label": "Best windows stay between first light and an hour after sunset, and the two never overlap",
    "pass": true,
    "detail": {
-    "samples": 1111425,
+    "samples": 846800,
     "outOfRange": 0,
     "windowsOutsideLight": 0,
     "overlapping": 0
@@ -24,18 +24,18 @@
    "label": "Slack water scores clearly above strong current (daylight, at least 1.4×)",
    "pass": true,
    "detail": {
-    "slack": 52,
-    "strong": 37,
-    "nSlack": 197381,
-    "nStrong": 14992
+    "slack": 35,
+    "strong": 25,
+    "nSlack": 154048,
+    "nStrong": 10685
    }
   },
   {
    "label": "At slack water, dawn scores above midday",
    "pass": true,
    "detail": {
-    "dawn": 55,
-    "noon": 50
+    "dawn": 38,
+    "noon": 34
    }
   },
   {
@@ -60,25 +60,24 @@
    "pass": true,
    "detail": {
     "maxDayScore": 10,
-    "spotDaysChecked": 1991
+    "spotDaysChecked": 2918
    }
   },
   {
-   "label": "The domoic acid closure keeps Shelter Cove at 15 or below all season",
+   "label": "The domoic acid closure (Ten Mile SMR to Reading Rock SMPAs) keeps every favorite inside it at 15 or below all season",
    "pass": true,
    "detail": {
+    "spots": [
+     "Trinidad Pier",
+     "Woodley Island",
+     "North Jetty",
+     "Shelter Cove"
+    ],
     "maxDayScore": 10
    }
   },
   {
-   "label": "Rock crab is open all year, even inside the Dungeness closure",
-   "pass": true,
-   "detail": {
-    "minDayScore": 76
-   }
-  },
-  {
-   "label": "SF Bay spots are always scored for rock crab, whichever crab is selected",
+   "label": "Every favorite outside the closure is open on Dec 6, 2026",
    "pass": true,
    "detail": true
   },
@@ -86,7 +85,7 @@
    "label": "'Why it scores N' stays short: at most 4 reasons of at most 60 characters, never empty",
    "pass": true,
    "detail": {
-    "windows": 9912,
+    "windows": 7552,
     "maxLines": 4,
     "maxLen": 43,
     "empty": 0
@@ -112,31 +111,31 @@
      "change": "wTide ×0.80",
      "medianRho": 0.996,
      "minRho": 0.995,
-     "bestWindowSame": 0.889
+     "bestWindowSame": 0.885
     },
     {
      "change": "wTide ×1.20",
      "medianRho": 0.995,
      "minRho": 0.994,
-     "bestWindowSame": 0.985
+     "bestWindowSame": 0.984
     },
     {
      "change": "exp ×0.80",
      "medianRho": 0.998,
      "minRho": 0.997,
-     "bestWindowSame": 0.997
+     "bestWindowSame": 0.996
     },
     {
      "change": "exp ×1.20",
      "medianRho": 0.998,
      "minRho": 0.997,
-     "bestWindowSame": 0.998
+     "bestWindowSame": 0.996
     },
     {
      "change": "kMove ×0.80",
      "medianRho": 0.999,
      "minRho": 0.998,
-     "bestWindowSame": 0.995
+     "bestWindowSame": 0.994
     },
     {
      "change": "kMove ×1.20",
@@ -148,7 +147,7 @@
      "change": "moveExp ×0.80",
      "medianRho": 0.999,
      "minRho": 0.998,
-     "bestWindowSame": 0.996
+     "bestWindowSame": 0.995
     },
     {
      "change": "moveExp ×1.20",
@@ -160,13 +159,13 @@
      "change": "ebb ×1.03",
      "medianRho": 0.999,
      "minRho": 0.998,
-     "bestWindowSame": 0.988
+     "bestWindowSame": 0.987
     },
     {
      "change": "dayMin ×0.90",
      "medianRho": 0.991,
      "minRho": 0.987,
-     "bestWindowSame": 0.887
+     "bestWindowSame": 0.884
     },
     {
      "change": "darkShore ×0.80",
@@ -185,20 +184,20 @@
  ],
  "details": {
   "range": {
-   "samples": 1111425,
+   "samples": 846800,
    "outOfRange": 0,
    "windowsOutsideLight": 0,
    "overlapping": 0
   },
   "slackVsStrong": {
-   "slack": 52,
-   "strong": 37,
-   "nSlack": 197381,
-   "nStrong": 14992
+   "slack": 35,
+   "strong": 25,
+   "nSlack": 154048,
+   "nStrong": 10685
   },
   "dawnVsNoon": {
-   "dawn": 55,
-   "noon": 50
+   "dawn": 38,
+   "noon": 34
   },
   "shapes": {
    "tideFallsWithCurrent": true,
@@ -214,12 +213,17 @@
    "lightOrder": true
   },
   "closedMax": 10,
-  "closedDaysChecked": 1991,
+  "closedDaysChecked": 2918,
+  "closureSpots": [
+   "Trinidad Pier",
+   "Woodley Island",
+   "North Jetty",
+   "Shelter Cove"
+  ],
   "closureMax": 10,
-  "rockOpenAllYear": 76,
-  "bayAlwaysRock": true,
+  "outsideClosureOpen": true,
   "whyShort": {
-   "windows": 9912,
+   "windows": 7552,
    "maxLines": 4,
    "maxLen": 43,
    "empty": 0
@@ -238,31 +242,31 @@
    "change": "wTide ×0.80",
    "medianRho": 0.996,
    "minRho": 0.995,
-   "bestWindowSame": 0.889
+   "bestWindowSame": 0.885
   },
   {
    "change": "wTide ×1.20",
    "medianRho": 0.995,
    "minRho": 0.994,
-   "bestWindowSame": 0.985
+   "bestWindowSame": 0.984
   },
   {
    "change": "exp ×0.80",
    "medianRho": 0.998,
    "minRho": 0.997,
-   "bestWindowSame": 0.997
+   "bestWindowSame": 0.996
   },
   {
    "change": "exp ×1.20",
    "medianRho": 0.998,
    "minRho": 0.997,
-   "bestWindowSame": 0.998
+   "bestWindowSame": 0.996
   },
   {
    "change": "kMove ×0.80",
    "medianRho": 0.999,
    "minRho": 0.998,
-   "bestWindowSame": 0.995
+   "bestWindowSame": 0.994
   },
   {
    "change": "kMove ×1.20",
@@ -274,7 +278,7 @@
    "change": "moveExp ×0.80",
    "medianRho": 0.999,
    "minRho": 0.998,
-   "bestWindowSame": 0.996
+   "bestWindowSame": 0.995
   },
   {
    "change": "moveExp ×1.20",
@@ -286,13 +290,13 @@
    "change": "ebb ×1.03",
    "medianRho": 0.999,
    "minRho": 0.998,
-   "bestWindowSame": 0.988
+   "bestWindowSame": 0.987
   },
   {
    "change": "dayMin ×0.90",
    "medianRho": 0.991,
    "minRho": 0.987,
-   "bestWindowSame": 0.887
+   "bestWindowSame": 0.884
   },
   {
    "change": "darkShore ×0.80",
