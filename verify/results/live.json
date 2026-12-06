@@ -35,10 +35,10 @@
    "pass": true,
    "detail": {
     "forecast": {
-     "status": 429,
+     "status": 200,
      "cors": "*",
-     "shape": false,
-     "note": "Daily API request limit exceeded. Please try again tomorrow."
+     "shape": true,
+     "note": ""
     },
     "marine": {
      "status": 200,
@@ -52,7 +52,7 @@
      "shape": true,
      "note": ""
     },
-    "note": "HTTP 429 'daily limit' applies to this shared test IP; each visitor's browser has its own limit"
+    "note": ""
    }
   },
   {
@@ -85,13 +85,13 @@
   },
   {
    "label": "End to end: live data indicator turns on and names only the sources that loaded",
-   "pass": false,
+   "pass": true,
    "detail": "Live wind, surf and water data"
   },
   {
    "label": "End to end: Crescent City Harbor shows NOAA's live water reading",
    "pass": true,
-   "detail": "Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 12 min ago"
+   "detail": "Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 13 min ago"
   },
   {
    "label": "End to end: typing 'baker' finds Baker Beach",
@@ -145,10 +145,10 @@
    "note": ""
   },
   "Open-Meteo forecast": {
-   "status": 429,
+   "status": 200,
    "cors": "*",
-   "shape": false,
-   "note": "Daily API request limit exceeded. Please try again tomorrow."
+   "shape": true,
+   "note": ""
   },
   "Open-Meteo marine": {
    "status": 200,
@@ -278,7 +278,7 @@
   },
   "e2e": {
    "live": "Live wind, surf and water data",
-   "nowLine": "Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 12 min ago",
+   "nowLine": "Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 13 min ago",
    "weatherFact": [
     "SURF Sheltered Ocean swell doesn't reach this spot",
     "WEATHER Light wind 5 mph NE · 41°F · 1% rain · 1.0 in rain in 48 h"

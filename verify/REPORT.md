@@ -1,6 +1,6 @@
 # Verification report
 
-Run 2026-12-06 07:42 UTC against the build in `docs/index.html`. **72 of 74 checks passed.** The protocol, sources and criteria are in [README.md](README.md); the model is described in [../METHODOLOGY.md](../METHODOLOGY.md).
+Run 2026-12-06 07:43 UTC against the build in `docs/index.html`. **73 of 74 checks passed.** The protocol, sources and criteria are in [README.md](README.md); the model is described in [../METHODOLOGY.md](../METHODOLOGY.md).
 
 ## 1. Tide predictions vs NOAA
 
@@ -47,11 +47,11 @@ Run 2026-12-06 07:42 UTC against the build in `docs/index.html`. **72 of 74 chec
 | ✅ Pass | NOAA tide predictions: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
 | ✅ Pass | Photon place search: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
 | ✅ Pass | Nominatim place search: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
-| ✅ Pass | Open-Meteo (weather, surf, geocoding): answers in the parsed shape, or is only rate-limiting this test machine | forecast: status: 429; cors: *; shape: false; note: Daily API request limit exceeded. Please try again tomorrow.; marine: status: 200; cors: *; shape: true; geocoding: status: 200; cors: *; shape: true; note: HTTP 429 'daily limit' applies to this shared test IP; each visitor's browser has its own limit |
+| ✅ Pass | Open-Meteo (weather, surf, geocoding): answers in the parsed shape, or is only rate-limiting this test machine | forecast: status: 200; cors: *; shape: true; marine: status: 200; cors: *; shape: true; geocoding: status: 200; cors: *; shape: true |
 | ✅ Pass | NOAA live water data: at least one favorite has water temperature and water level | withTemp: Crescent City Harbor; North Jetty; Point Arena Pier; Drakes Beach; withLevel: Crescent City Harbor; North Jetty; Point Arena Pier; Drakes Beach |
 | ✅ Pass | GitHub Pages serves the committed docs/index.html | status: 200; deployed: a4ce88ae974b3c7e; committed: a4ce88ae974b3c7e; workingCopy: a4ce88ae974b3c7e |
-| ❌ Miss | End to end: live data indicator turns on and names only the sources that loaded | Live wind, surf and water data |
-| ✅ Pass | End to end: Crescent City Harbor shows NOAA's live water reading | Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 12 min ago |
+| ✅ Pass | End to end: live data indicator turns on and names only the sources that loaded | Live wind, surf and water data |
+| ✅ Pass | End to end: Crescent City Harbor shows NOAA's live water reading | Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 13 min ago |
 | ✅ Pass | End to end: typing 'baker' finds Baker Beach | Baker Beach beach · San Francisco Tides 1.3 mi away; Baker-Barry Tunnel tunnel · Marin, CA Bay or Delta: no Dungeness |
 | ✅ Pass | End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results | Ocean Beach San Francisco · favorite 35 Slow; Ocean Beach beach · San Francisco, CA Tides 1.3 mi away; Ocean Beach Climate Change Adaptation Project construction · San Francisco, CA Tides 3.1 mi away |
 | ✅ Pass | End to end: no page errors and no sideways scrolling on a phone | errors: none; scrollWidth: 390 |
