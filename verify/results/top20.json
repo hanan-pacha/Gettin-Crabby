@@ -1,0 +1,458 @@
+{
+ "checks": [
+  {
+   "label": "Top 20: exactly 20 distinct spots, ranked 1 to 20 with scores that never go up, in the same order as the page's own scores",
+   "pass": true,
+   "detail": {
+    "count": 20,
+    "firstFive": [
+     "1. Pescadero State Beach 86",
+     "2. Capitola Wharf 86",
+     "3. Santa Cruz Wharf 86",
+     "4. Cowell Beach 85",
+     "5. Manresa State Beach 85"
+    ]
+   }
+  },
+  {
+   "label": "Top 20: no closed, out-of-season or no-take protected spot is listed, and nothing left out scores higher than number 20",
+   "pass": true,
+   "detail": {
+    "spotsRanked": 61,
+    "favorites": 16,
+    "builtIn": 45,
+    "closedByCdfw": [
+     "Trinidad Pier",
+     "Woodley Island",
+     "North Jetty",
+     "Shelter Cove",
+     "Clam Beach",
+     "Moonstone Beach",
+     "Agate Beach",
+     "Samoa Dunes",
+     "King Salmon"
+    ],
+    "twentieth": 84,
+    "nextBest": 83
+   }
+  },
+  {
+   "label": "Top 20: the list says what it leaves out and that scores use tides and light only when there is no wind or surf forecast",
+   "pass": true,
+   "detail": "Not listed: 9 closed by CDFW's domoic acid delay. Scores use tides, light and season only, because the wind and surf forecasts aren't available."
+  },
+  {
+   "label": "Every spot has its own id, so two favorites on one tide station keep separate wind, surf and scores (a gale at Santa Cruz Wharf doesn't touch Capitola Wharf)",
+   "pass": true,
+   "detail": {
+    "spots": 61,
+    "unique": 61,
+    "sameStation": true,
+    "galeAtSantaCruz": 26,
+    "calmAtCapitola": 86
+   }
+  },
+  {
+   "label": "Wind and surf: once the favorites have their forecast, built-in places still waiting for theirs are held back, with 'still checking' while loading and 'left out' once it has failed",
+   "pass": true,
+   "detail": {
+    "loading": "Not listed: 9 closed by CDFW's domoic acid delay. Still checking wind and surf at 40 more spots…",
+    "done": "Not listed: 9 closed by CDFW's domoic acid delay. 40 spots are left out because their wind or surf forecast isn't available right now.",
+    "listed": 12
+   }
+  },
+  {
+   "label": "Wind and surf: with every spot forecast, the list mixes favorites and built-in places and the 'still checking' note is gone",
+   "pass": true,
+   "detail": {
+    "fromFavorites": 7,
+    "fromBuiltIn": 13,
+    "note": "Not listed: 9 closed by CDFW's domoic acid delay."
+   }
+  },
+  {
+   "label": "Wind and surf move the ranking: a 30 mph gale drops the top spot out of first place, and 12 ft surf pushes every open beach out of the top 20",
+   "pass": true,
+   "detail": {
+    "gale": "at-37265n-122412w-s9413878-pescadero-state-beach went from 1 to off the list",
+    "beachesInTop20Calm": 11,
+    "beachesInTop20BigSurf": 0
+   }
+  },
+  {
+   "label": "Tapping a favorite opens it and scrolls up to its details",
+   "pass": true,
+   "detail": {
+    "sel": "capitola-wharf-capitola",
+    "place": false,
+    "name": "Capitola Wharf",
+    "eyebrow": "SF & South Coast · Dungeness",
+    "hash": "capitola-wharf-capitola",
+    "detailTop": 0
+   }
+  },
+  {
+   "label": "Tapping a built-in beach or pier opens it, labels it 'Beach or pier', updates the link and scrolls up",
+   "pass": true,
+   "detail": {
+    "sel": "at-38327n-123058w-s9415625-spud-point-marina",
+    "place": true,
+    "name": "Spud Point Marina",
+    "eyebrow": "Beach or pier · Marin & Sonoma · Dungeness",
+    "hash": "at-38327n-123058w-s9415625-spud-point-marina",
+    "detailTop": 0,
+    "via": "top"
+   }
+  },
+  {
+   "label": "Out of season: the list says the season is closed, offers 'Show opening day', and that button shows 20 spots on opening day; the date arrows re-rank it",
+   "pass": true,
+   "detail": {
+    "off": {
+     "text": "Top 20 spots on Wed, Sep 15\nBest two-hour window of the day, across the favorites and built-in beaches and piers\nz\nz\nDungeness season is closed on this date. It opens Sat, Nov 6.\nShow opening day",
+     "button": true,
+     "rows": 0
+    },
+    "opening": {
+     "ymd": "2027-11-06",
+     "rows": 20,
+     "title": "Top 20 spots on Sat, Nov 6"
+    },
+    "next": {
+     "title": "Top 20 spots on Sun, Nov 7",
+     "rows": 20
+    }
+   }
+  },
+  {
+   "label": "Phone (390 px): the list is one column, shows 20 rows and nothing scrolls sideways",
+   "pass": true,
+   "detail": {
+    "scrollWidth": 390,
+    "columns": 1,
+    "listWidth": 316,
+    "rows": 20,
+    "rowsOverflow": 0
+   }
+  },
+  {
+   "label": "No page errors during any of these steps",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "info": {
+  "tidesOnly": {
+   "title": "Top 20 spots on Tue, Dec 8",
+   "note": "Not listed: 9 closed by CDFW's domoic acid delay. Scores use tides, light and season only, because the wind and surf forecasts aren't available.",
+   "rows": [
+    {
+     "slug": "at-37265n-122412w-s9413878-pescadero-state-beach",
+     "rank": 1,
+     "name": "Pescadero State Beach",
+     "score": 86
+    },
+    {
+     "slug": "capitola-wharf-capitola",
+     "rank": 2,
+     "name": "Capitola Wharf",
+     "score": 86
+    },
+    {
+     "slug": "santa-cruz-wharf-santa-cruz",
+     "rank": 3,
+     "name": "Santa Cruz Wharf",
+     "score": 86
+    },
+    {
+     "slug": "at-36962n-122023w-s9413745-cowell-beach",
+     "rank": 4,
+     "name": "Cowell Beach",
+     "score": 85
+    },
+    {
+     "slug": "at-36930n-121862w-s9413745-manresa-state-beach",
+     "rank": 5,
+     "name": "Manresa State Beach",
+     "score": 85
+    },
+    {
+     "slug": "at-36969n-121905w-s9413745-rio-del-mar-beach",
+     "rank": 6,
+     "name": "Rio Del Mar Beach",
+     "score": 85
+    },
+    {
+     "slug": "at-36963n-122008w-s9413745-seabright-beach",
+     "rank": 7,
+     "name": "Seabright Beach",
+     "score": 85
+    },
+    {
+     "slug": "at-36972n-121915w-s9413745-seacliff-state-beach",
+     "rank": 8,
+     "name": "Seacliff State Beach",
+     "score": 85
+    },
+    {
+     "slug": "at-36962n-121998w-s9413745-twin-lakes-state-beach",
+     "rank": 9,
+     "name": "Twin Lakes State Beach",
+     "score": 85
+    },
+    {
+     "slug": "at-38327n-123058w-s9415625-spud-point-marina",
+     "rank": 10,
+     "name": "Spud Point Marina",
+     "score": 84
+    },
+    {
+     "slug": "at-38443n-123127w-s9416024-goat-rock-beach",
+     "rank": 11,
+     "name": "Goat Rock Beach",
+     "score": 84
+    },
+    {
+     "slug": "at-38027n-122882w-s9415020-limantour-beach",
+     "rank": 12,
+     "name": "Limantour Beach",
+     "score": 84
+    },
+    {
+     "slug": "drakes-beach-point-reyes",
+     "rank": 13,
+     "name": "Drakes Beach",
+     "score": 84
+    },
+    {
+     "slug": "pacifica-pier-pacifica",
+     "rank": 14,
+     "name": "Pacifica Pier",
+     "score": 84
+    },
+    {
+     "slug": "bodega-bay-bodega-harbor-entrance",
+     "rank": 15,
+     "name": "Bodega Bay",
+     "score": 84
+    },
+    {
+     "slug": "at-38306n-123059w-s9415625-campbell-cove",
+     "rank": 16,
+     "name": "Campbell Cove",
+     "score": 84
+    },
+    {
+     "slug": "at-38313n-123042w-s9415625-doran-beach",
+     "rank": 17,
+     "name": "Doran Beach",
+     "score": 84
+    },
+    {
+     "slug": "at-38351n-123068w-s9415625-salmon-creek-beach",
+     "rank": 18,
+     "name": "Salmon Creek Beach",
+     "score": 84
+    },
+    {
+     "slug": "point-arena-pier-arena-cove",
+     "rank": 19,
+     "name": "Point Arena Pier",
+     "score": 84
+    },
+    {
+     "slug": "pillar-point-harbor-half-moon-bay",
+     "rank": 20,
+     "name": "Pillar Point Harbor",
+     "score": 84
+    }
+   ],
+   "truth": {
+    "spots": 61,
+    "favorites": 16,
+    "builtIn": 45,
+    "expected": [
+     "at-37265n-122412w-s9413878-pescadero-state-beach",
+     "capitola-wharf-capitola",
+     "santa-cruz-wharf-santa-cruz",
+     "at-36962n-122023w-s9413745-cowell-beach",
+     "at-36930n-121862w-s9413745-manresa-state-beach",
+     "at-36969n-121905w-s9413745-rio-del-mar-beach",
+     "at-36963n-122008w-s9413745-seabright-beach",
+     "at-36972n-121915w-s9413745-seacliff-state-beach",
+     "at-36962n-121998w-s9413745-twin-lakes-state-beach",
+     "at-38327n-123058w-s9415625-spud-point-marina",
+     "at-38443n-123127w-s9416024-goat-rock-beach",
+     "at-38027n-122882w-s9415020-limantour-beach",
+     "drakes-beach-point-reyes",
+     "pacifica-pier-pacifica",
+     "bodega-bay-bodega-harbor-entrance",
+     "at-38306n-123059w-s9415625-campbell-cove",
+     "at-38313n-123042w-s9415625-doran-beach",
+     "at-38351n-123068w-s9415625-salmon-creek-beach",
+     "point-arena-pier-arena-cove",
+     "pillar-point-harbor-half-moon-bay"
+    ],
+    "notEligible": [
+     "trinidad-pier-trinidad",
+     "woodley-island-humboldt-bay",
+     "north-jetty-humboldt-bay-entrance",
+     "shelter-cove-lost-coast",
+     "at-40994n-124115w-s9419059-clam-beach",
+     "at-41030n-124111w-s9419059-moonstone-beach",
+     "at-41153n-124138w-s9419059-agate-beach",
+     "at-40768n-124222w-s9418767-samoa-dunes",
+     "at-40739n-124219w-s9418723-king-salmon"
+    ],
+    "twentieth": 84,
+    "nextBest": 83,
+    "closureNames": [
+     "Trinidad Pier",
+     "Woodley Island",
+     "North Jetty",
+     "Shelter Cove",
+     "Clam Beach",
+     "Moonstone Beach",
+     "Agate Beach",
+     "Samoa Dunes",
+     "King Salmon"
+    ]
+   }
+  },
+  "ids": {
+   "spots": 61,
+   "unique": 61,
+   "sameStation": true,
+   "galeAtSantaCruz": 26,
+   "calmAtCapitola": 86
+  },
+  "partial": {
+   "favorites": [
+    "crescent-city-harbor-crescent-city",
+    "trinidad-pier-trinidad",
+    "woodley-island-humboldt-bay",
+    "north-jetty-humboldt-bay-entrance",
+    "shelter-cove-lost-coast",
+    "noyo-harbor-fort-bragg",
+    "point-arena-pier-arena-cove",
+    "bodega-bay-bodega-harbor-entrance",
+    "lawson-s-landing-tomales-bay",
+    "marshall-tomales-bay",
+    "drakes-beach-point-reyes",
+    "ocean-beach-san-francisco",
+    "pacifica-pier-pacifica",
+    "pillar-point-harbor-half-moon-bay",
+    "santa-cruz-wharf-santa-cruz",
+    "capitola-wharf-capitola"
+   ],
+   "loading": {
+    "names": [
+     "capitola-wharf-capitola",
+     "santa-cruz-wharf-santa-cruz",
+     "drakes-beach-point-reyes",
+     "pacifica-pier-pacifica",
+     "bodega-bay-bodega-harbor-entrance",
+     "point-arena-pier-arena-cove",
+     "pillar-point-harbor-half-moon-bay",
+     "ocean-beach-san-francisco",
+     "noyo-harbor-fort-bragg",
+     "lawson-s-landing-tomales-bay",
+     "crescent-city-harbor-crescent-city",
+     "marshall-tomales-bay"
+    ],
+    "note": "Not listed: 9 closed by CDFW's domoic acid delay. Still checking wind and surf at 40 more spots…"
+   },
+   "done": {
+    "names": [
+     "capitola-wharf-capitola",
+     "santa-cruz-wharf-santa-cruz",
+     "drakes-beach-point-reyes",
+     "pacifica-pier-pacifica",
+     "bodega-bay-bodega-harbor-entrance",
+     "point-arena-pier-arena-cove",
+     "pillar-point-harbor-half-moon-bay",
+     "ocean-beach-san-francisco",
+     "noyo-harbor-fort-bragg",
+     "lawson-s-landing-tomales-bay",
+     "crescent-city-harbor-crescent-city",
+     "marshall-tomales-bay"
+    ],
+    "note": "Not listed: 9 closed by CDFW's domoic acid delay. 40 spots are left out because their wind or surf forecast isn't available right now."
+   }
+  },
+  "mixed": {
+   "calmList": [
+    "at-37265n-122412w-s9413878-pescadero-state-beach",
+    "capitola-wharf-capitola",
+    "santa-cruz-wharf-santa-cruz",
+    "at-36962n-122023w-s9413745-cowell-beach",
+    "at-36930n-121862w-s9413745-manresa-state-beach",
+    "at-36969n-121905w-s9413745-rio-del-mar-beach",
+    "at-36963n-122008w-s9413745-seabright-beach",
+    "at-36972n-121915w-s9413745-seacliff-state-beach",
+    "at-36962n-121998w-s9413745-twin-lakes-state-beach",
+    "at-38327n-123058w-s9415625-spud-point-marina",
+    "at-38443n-123127w-s9416024-goat-rock-beach",
+    "at-38027n-122882w-s9415020-limantour-beach",
+    "drakes-beach-point-reyes",
+    "pacifica-pier-pacifica",
+    "bodega-bay-bodega-harbor-entrance",
+    "at-38306n-123059w-s9415625-campbell-cove",
+    "at-38313n-123042w-s9415625-doran-beach",
+    "at-38351n-123068w-s9415625-salmon-creek-beach",
+    "point-arena-pier-arena-cove",
+    "pillar-point-harbor-half-moon-bay"
+   ],
+   "note": "Not listed: 9 closed by CDFW's domoic acid delay.",
+   "victim": "at-37265n-122412w-s9413878-pescadero-state-beach",
+   "victimAfterGale": -1,
+   "roughBeachesListed": 0,
+   "roughBeachesCalm": 11,
+   "fromBuiltIn": 13,
+   "fromFavorites": 7
+  },
+  "clicks": {
+   "fav": {
+    "sel": "capitola-wharf-capitola",
+    "place": false,
+    "name": "Capitola Wharf",
+    "eyebrow": "SF & South Coast · Dungeness",
+    "hash": "capitola-wharf-capitola",
+    "detailTop": 0
+   },
+   "bi": {
+    "sel": "at-38327n-123058w-s9415625-spud-point-marina",
+    "place": true,
+    "name": "Spud Point Marina",
+    "eyebrow": "Beach or pier · Marin & Sonoma · Dungeness",
+    "hash": "at-38327n-123058w-s9415625-spud-point-marina",
+    "detailTop": 0,
+    "via": "top"
+   }
+  },
+  "dates": {
+   "off": {
+    "text": "Top 20 spots on Wed, Sep 15\nBest two-hour window of the day, across the favorites and built-in beaches and piers\nz\nz\nDungeness season is closed on this date. It opens Sat, Nov 6.\nShow opening day",
+    "button": true,
+    "rows": 0
+   },
+   "opening": {
+    "ymd": "2027-11-06",
+    "rows": 20,
+    "title": "Top 20 spots on Sat, Nov 6"
+   },
+   "next": {
+    "title": "Top 20 spots on Sun, Nov 7",
+    "rows": 20
+   }
+  },
+  "phone": {
+   "scrollWidth": 390,
+   "columns": 1,
+   "listWidth": 316,
+   "rows": 20,
+   "rowsOverflow": 0
+  },
+  "errors": []
+ }
+}

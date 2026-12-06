@@ -12,4 +12,5 @@ node verify/live.cjs
 node verify/model.cjs
 node verify/scene.cjs
 node verify/dungeness.cjs
+node verify/top20.cjs
 node verify/report.cjs

@@ -262,6 +262,14 @@ dl.gloss dt { font-weight: 600; }
 dl.gloss dd { margin: 0; color: var(--muted); }
 @media (min-width: 641px) { dl.gloss { grid-template-columns: 9rem minmax(0, 1fr); } }
 
+.top20 .sectionhead { margin-bottom: 4px; }
+.topnote { margin: 0 0 8px; font-size: 13px; color: var(--muted); max-width: 80ch; }
+.toplist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(10, auto); grid-auto-flow: column; column-gap: 28px; }
+@media (max-width: 760px) { .toplist { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }
+.toprow { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 10px 6px; border-radius: 0; }
+.toprow:hover { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+.topmore { padding: 18px 8px; color: var(--muted); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topmore svg { width: 64px; height: auto; flex: none; overflow: visible; }
 footer { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; max-width: 90ch; }
 footer a { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { .row, .day, .chip, .btn { transition: background-color .15s, border-color .15s; } }
@@ -327,6 +335,8 @@ footer a { color: var(--accent); }
 
     <section class="detail" id="detail" aria-live="polite"></section>
   </div>
+
+  <section class="card top20" id="top20" aria-label="Top 20 spots"></section>
 
   <footer>
     <div><b>How the score works.</b> Every 10 minutes of the day gets a score from 0 to 100 for crab snaring. It weighs how fast the water is moving (snares drag in strong current), how high the water is (high water brings crabs within casting range), the light (crabs feed most at dawn and dusk), the season, and, when forecasts are available, surf at spots open to the ocean, wind for casting, rain, and muddy water after heavy rain. The best window is the strongest two hours between first light and an hour after sunset. <a href="https://github.com/hanan-pacha/Gettin-Crabby/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">Full methodology and verification</a>.</div>
@@ -442,7 +452,9 @@ function ring(n) {
 }
 
 const slug = s => (s.name + " " + s.area.split(",").pop()).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-STATIONS.forEach(s => { s.slug = slug(s); s.state = s.area.split(",").pop().trim(); s.search = (s.name + " " + s.area + " " + s.group).toLowerCase(); });
+// A favorite's id is unique to the spot, like a searched place's, because two favorites can share one NOAA tide station
+// (Ocean Beach and Pacifica Pier; Santa Cruz and Capitola wharves) but not wind, surf or scores. `noaa` is the tide station.
+STATIONS.forEach(s => { s.slug = slug(s); s.noaa = s.id; s.id = s.slug; s.state = s.area.split(",").pop().trim(); s.search = (s.name + " " + s.area + " " + s.group).toLowerCase(); });
 
 /* ---------- small storage helpers (per viewer, optional) ---------- */
 const store = {
@@ -554,9 +566,9 @@ function wxFrom(d) {
   const h = d && d.hourly; if (!h || !h.time) return null;
   return { t0: h.time[0] * 1000, n: h.time.length, temp: h.temperature_2m, rain: h.precipitation_probability, precip: h.precipitation || [], wind: h.wind_speed_10m, gust: h.wind_gusts_10m, dir: h.wind_direction_10m };
 }
+const wxUrl = list => `https://api.open-meteo.com/v1/forecast?latitude=${list.map(s => s.lat).join(",")}&longitude=${list.map(s => s.lon).join(",")}&hourly=temperature_2m,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timeformat=unixtime&timezone=GMT&past_days=2&forecast_days=8`;
 async function loadWeather() {
-  const lat = STATIONS.map(s => s.lat).join(","), lon = STATIONS.map(s => s.lon).join(",");
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timeformat=unixtime&timezone=GMT&past_days=2&forecast_days=8`;
+  const url = wxUrl(STATIONS);
   try {
     const data = await getJSON(url, 30000);
     const arr = Array.isArray(data) ? data : [data];
@@ -574,8 +586,8 @@ function wxAt(s, t) {
   return { wind: w.wind[i], gust: w.gust[i], dir: w.dir[i], temp: w.temp[i], rain: w.rain[i], r48 };
 }
 // Ocean swell from Open-Meteo Marine, for spots open to the ocean.
-async function loadSurf(list) {
-  list = list.filter(s => exposedOf(s) && !LIVE.sea[s.id] && !s.seaLoading);
+async function loadSurf(list, force) {
+  list = list.filter(s => exposedOf(s) && (force || !LIVE.sea[s.id]) && !s.seaLoading);
   if (!list.length) return;
   list.forEach(s => { s.seaLoading = true; });
   const url = `https://marine-api.open-meteo.com/v1/marine?latitude=${list.map(s => s.lat).join(",")}&longitude=${list.map(s => s.lon).join(",")}&hourly=wave_height,wave_period&length_unit=imperial&timeformat=unixtime&timezone=GMT&past_days=1&forecast_days=8`;
@@ -583,7 +595,7 @@ async function loadSurf(list) {
     const data = await getJSON(url, 20000);
     (Array.isArray(data) ? data : [data]).forEach((d, i) => { const h = d && d.hourly; if (h && h.time && list[i]) LIVE.sea[list[i].id] = { t0: h.time[0] * 1000, n: h.time.length, h: h.wave_height || [], p: h.wave_period || [] }; });
     for (const k of [...dayCache.keys()]) if (list.some(s => k.startsWith(s.id + "|"))) dayCache.delete(k);
-    setLive(); renderList(); renderDetail(); renderBubble();
+    setLive(); renderList(); renderDetail(); renderBubble(); renderTop();
   } catch (e) {} finally { list.forEach(s => { s.seaLoading = false; }); }
 }
 function surfAt(s, t) {
@@ -732,12 +744,12 @@ function dayData(s, ymd) {
   for (const cnd of cands) { if (wins.every(w => Math.abs(w.i - cnd.i) >= W + 6)) wins.push(cnd); if (wins.length === 2) break; }
   const windows = wins.map(w => {
     const mid = samples[w.i + W / 2];
-    return { start: samples[w.i].t, end: samples[w.i + W - 1].t + 600000, score: Math.round(w.avg), stage: stageName(mid.c), c: mid.c, mv: mid.mv, light: mid.L.name, T: mid.T, L: mid.L.v, wx: mid.wx, sea: mid.sea, p: mid };
+    return { start: samples[w.i].t, end: samples[w.i + W - 1].t + 600000, score: Math.round(w.avg), raw: w.avg, stage: stageName(mid.c), c: mid.c, mv: mid.mv, light: mid.L.name, T: mid.T, L: mid.L.v, wx: mid.wx, sea: mid.sea, p: mid };
   }).sort((a, b) => b.score - a.score);
   const out = { s, ymd, setting, exposed, mpa, noTake, start, end, ext, inDay, samples, sun, rangeFt, ratio, S, season, month: m - 1, windows, hasWx,
     dayScore: windows[0] ? windows[0].score : Math.max(...samples.map(x => x.score)), moon: moon((start + end) / 2, start, end) };
   dayCache.set(key, out);
-  if (dayCache.size > 400) dayCache.delete(dayCache.keys().next().value);
+  if (dayCache.size > 900) dayCache.delete(dayCache.keys().next().value);
   return out;
 }
 const sampleAt = (dd, t) => dd.samples[Math.max(0, Math.min(dd.samples.length - 1, Math.round((t - dd.start) / 600000)))];
@@ -922,7 +934,7 @@ function makePlace(p) {
   const s = {
     place: true, name: p.name, area: p.area || `Near ${st.name}`, lat: p.lat, lon: p.lon, tz: st.tz, off: ref.off, gt: st.gt || ref.gt,
     hc: refHc(ref), offsets: st.offsets, group, setting: p.setting || guessSetting(p.name, p.kind),
-    noaa: st.id, stationName: st.name, stationMi: pickSt.mi, near, kind: p.kind || "", state: p.state || "",
+    noaa: st.id, stationName: st.name, stationMi: pickSt.mi, near, kind: p.kind || "", state: p.state || "", via: p.via || "",
     raw: { name: p.name, area: p.area || "", lat: p.lat, lon: p.lon, state: p.state || "", kind: p.kind || "", setting: p.setting || "", stationId: st.id },
   };
   s.id = "p" + st.id + "_" + p.lat.toFixed(3) + "_" + p.lon.toFixed(3);
@@ -1290,7 +1302,7 @@ function renderDetail() {
   $("detail").innerHTML = `
     <div class="card hero">
       <div>
-        <span class="eyebrow">${s.place ? "Your search · " : ""}${esc(s.group)} · Dungeness</span>
+        <span class="eyebrow">${s.place ? (s.via === "top" ? "Beach or pier · " : "Your search · ") : ""}${esc(s.group)} · Dungeness</span>
         <div class="titlerow"><h2>${esc(s.name)}</h2><button class="star" data-star="${s.slug}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Remove from" : "Add to"} saved spots" title="${isSaved ? "Saved" : "Save this spot"}">${STAR}</button></div>
         <div class="where">${esc(s.area)} · ${ymdLabel(state.ymd, { weekday: "long", month: "long", day: "numeric" })}</div>
         <div class="stationline" style="margin-top:6px"><label><span class="eyebrow" style="margin-right:6px">Spot type</span><select id="settingpick" aria-label="Spot type">${Object.entries(SETTINGS).map(([k, v]) => `<option value="${k}" ${k === setting ? "selected" : ""}>${v}</option>`).join("")}</select></label><span>${dd.exposed ? "Open to ocean swell" : "Sheltered from ocean swell"}</span></div>
@@ -1372,12 +1384,72 @@ function renderBubble() {
 }
 $("bubble").onclick = () => { const b = $("bubble"), sl = b.dataset.slug; if (!sl) return; if (state.region !== "All" && state.region !== "Saved") state.region = "All"; if (b.dataset.ymd && b.dataset.ymd !== state.ymd) { state.ymd = b.dataset.ymd; state.weekAnchor = null; render(); } else renderFilters(); pick(sl, true); };
 
+/* ---------- top 20: every favorite and built-in beach or pier, ranked for the chosen day ---------- */
+let TOP_PLACES = null, topLive = "idle", topTimer = 0;      // topLive: idle, loading or done (wind and surf for the built-in places)
+const topSpots = () => STATIONS.concat(TOP_PLACES || []);
+function buildTopPlaces() {
+  if (TOP_PLACES) return Promise.resolve();
+  return loadDB().then(() => {
+    TOP_PLACES = LOCAL_PLACES.filter(p => !inBayWaters(p.lat, p.lon) && !STATIONS.some(f => f.name === p.name || distMi(f, p) < .25))
+      .map(p => { try { return makePlace({ name: p.name, area: p.area, lat: p.lat, lon: p.lon, kind: p.kind }); } catch (e) { return null; } }).filter(Boolean);
+  });
+}
+// Wind and surf for the built-in places, in groups of 16 so each answer stays small.
+async function loadPlacesLive() {
+  if (!TOP_PLACES || topLive === "loading") return;
+  topLive = "loading";
+  const groups = []; for (let i = 0; i < TOP_PLACES.length; i += 16) groups.push(TOP_PLACES.slice(i, i + 16));
+  await Promise.all(groups.map(async g => {
+    let data = null;
+    for (let k = 0; k < 2 && !data; k++) { try { data = await getJSON(wxUrl(g), 30000); } catch (e) { await new Promise(r => setTimeout(r, 1500)); } }      // one retry for a dropped connection
+    (Array.isArray(data) ? data : data ? [data] : []).forEach((d, i) => { const w = wxFrom(d); if (w && g[i]) { LIVE.wx = LIVE.wx || {}; LIVE.wx[g[i].id] = w; if (!LIVE.wxAt) LIVE.wxAt = Date.now(); } });
+    await loadSurf(g, true);
+  }));
+  for (const k of [...dayCache.keys()]) if (TOP_PLACES.some(s => k.startsWith(s.id + "|"))) dayCache.delete(k);
+  topLive = "done"; setLive(); renderTop();
+}
+function renderTop() {
+  clearTimeout(topTimer);
+  topTimer = setTimeout(() => { if (TOP_PLACES) paintTop(); else buildTopPlaces().then(paintTop).catch(paintTop); }, 30);
+}
+function paintTop() {
+  const box = $("top20"), when = isToday() ? "today" : "on " + ymdLabel(state.ymd, { weekday: "short", month: "short", day: "numeric" });
+  const head = `<div class="sectionhead"><h3>Top 20 spots ${when}</h3><small>Best two-hour window of the day, across the favorites and built-in beaches and piers</small></div>`;
+  const all = topSpots().map(s => ({ s, dd: dayData(s, state.ymd) }));
+  const open = all.filter(r => r.dd.season.open && !r.dd.noTake);
+  // Rank like with like: once any spot has its wind and surf forecast, spots still waiting for theirs are held back.
+  const full = r => r.dd.hasWx && (!r.dd.exposed || !!LIVE.sea[r.s.id]);
+  const anyFull = open.some(full), pool = anyFull ? open.filter(full) : open;
+  if (!open.length) {
+    const next = all.map(r => r.dd.season.opensYmd).filter(Boolean).sort()[0];
+    box.innerHTML = head + `<div class="topmore">${crab("sleepy", 70)}<span>${next ? `Dungeness season is closed on this date. It opens ${ymdLabel(next, { weekday: "short", month: "short", day: "numeric" })}.` : "Every spot is closed for Dungeness on this date (CDFW's domoic acid delay)."}</span>${next ? `<button class="btn" data-topgo="${next}">Show opening day</button>` : ""}</div>`;
+    return;
+  }
+  if (!anyFull && topLive !== "done") { box.innerHTML = head + `<div class="topmore">${crab("ok", 70)}<span>Checking wind and surf at every spot…</span></div>`; return; }
+  const fine = r => r.dd.windows[0] ? r.dd.windows[0].raw : r.dd.dayScore;      // unrounded, so near-ties order sensibly
+  const top = pool.sort((a, b) => fine(b) - fine(a) || a.s.name.localeCompare(b.s.name)).slice(0, 20);
+  const notes = [];
+  const closure = all.filter(r => r.dd.season.closure).length, off = all.filter(r => !r.dd.season.open && !r.dd.season.closure).length, mpa = all.filter(r => r.dd.season.open && r.dd.noTake).length;
+  if (closure) notes.push(`${closure} closed by CDFW's domoic acid delay`);
+  if (off) notes.push(`${off} closed for the season`);
+  if (mpa) notes.push(`${mpa} in no-take protected areas`);
+  const waiting = open.length - pool.length;
+  const foot = [];
+  if (notes.length) foot.push(`Not listed: ${notes.join(", ")}.`);
+  if (waiting) foot.push(topLive === "loading" ? `Still checking wind and surf at ${waiting} more spots…` : `${waiting} spots are left out because their wind or surf forecast isn't available right now.`);
+  else if (!anyFull) foot.push("Scores use tides, light and season only, because the wind and surf forecasts aren't available.");
+  box.innerHTML = head + (foot.length ? `<p class="topnote">${foot.join(" ")}</p>` : "") + `<ol class="toplist">` + top.map(({ s, dd }, i) => {
+    const w = dd.windows[0];
+    return `<li><button class="toprow" data-top="${s.slug}"><span class="rank">${i + 1}</span><span class="rname"><b>${esc(s.name)}</b><small>${esc(s.area)} · ${SETTINGS[settingOf(s)]}</small></span>${pill(dd.dayScore)}<span class="rmeta"><span>Best <span class="mono">${w ? fmtRange(w.start, w.end, s.tz) : "—"}</span></span><span>${esc(s.group)}</span></span></button></li>`;
+  }).join("") + `</ol>`;
+}
+
 function render() {
   $("date").value = state.ymd;
   $("today").classList.toggle("on", isToday());
   if (state.sort === "now" && !isToday()) state.sort = "day";
   ["sortDay", "sortNow", "sortAz"].forEach(id => $(id).setAttribute("aria-pressed", { sortDay: "day", sortNow: "now", sortAz: "az" }[id] === state.sort));
-  renderFilters(); renderList(); renderDetail(); renderBubble();
+  renderFilters(); renderList(); renderDetail(); renderBubble(); renderTop();
 }
 
 /* ---------- events ---------- */
@@ -1415,6 +1487,15 @@ $("places").onclick = e => {
   if (inBayWaters(r.lat, r.lon)) { $("msg").textContent = `${r.name} is in San Francisco Bay or the waters east of it. ${BAY_NOTE}`; return; }
   if (r.near.mi > FAR_MI) { $("msg").textContent = `${r.name} is ${Math.round(r.near.mi)} mi from the nearest tide station, so it may not be tidal water.`; return; }
   $("msg").textContent = ""; openPlace(r);
+};
+$("top20").onclick = e => {
+  const go = e.target.closest("[data-topgo]"); if (go) { setDate(go.dataset.topgo); return; }
+  const b = e.target.closest("[data-top]"); if (!b) return;
+  const s = topSpots().find(x => x.slug === b.dataset.top); if (!s) return;
+  $("msg").textContent = "";
+  if (!s.place) { if (state.region !== "All" && state.region !== "Saved") { state.region = "All"; renderFilters(); } pick(s.slug, false); }
+  else openPlace({ ...s.raw, via: "top" }, false);
+  $("detail").scrollIntoView({ behavior: smooth(), block: "start" });
 };
 $("filters").onclick = e => { const b = e.target.closest("[data-region]"); if (!b) return; state.region = b.dataset.region; store.set("pt-region", state.region); render(); };
 function toggleSave(sl) {
@@ -1498,6 +1579,7 @@ setLive();
 if (state.sel) loadWater(state.sel);
 loadWeather();
 loadSurf(STATIONS);
+buildTopPlaces().then(() => { renderTop(); loadPlacesLive(); }).catch(() => renderTop());
 restorePlaces().then(() => {
   if (startSlug && (!state.sel || state.sel.slug !== startSlug) && !STATIONS.some(s => s.slug === startSlug)) openSlug(startSlug, false);
   render();
@@ -1508,7 +1590,7 @@ setInterval(() => {
   const t = localToday();
   if (t !== lastToday) { if (state.ymd === lastToday) state.ymd = t; lastToday = t; dayCache.clear(); render(); return; }
   if (isToday()) { renderList(); renderDetail(); }
-  if (LIVE.wx && Date.now() - LIVE.wxAt > 30 * 60000) { loadWeather(); LIVE.sea = {}; loadSurf(STATIONS); if (state.sel && state.sel.place) loadSurf([state.sel]); }
+  if (LIVE.wx && Date.now() - LIVE.wxAt > 30 * 60000) { loadWeather(); loadSurf(STATIONS, true); if (state.sel && state.sel.place) loadSurf([state.sel], true); loadPlacesLive(); }
   if (state.sel && isToday()) loadWater(state.sel);
 }, 60000);
 </script>

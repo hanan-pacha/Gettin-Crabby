@@ -61,7 +61,7 @@
    "pass": true,
    "detail": {
     "moved": true,
-    "pixelsChanged": 7794,
+    "pixelsChanged": 7911,
     "errors": []
    }
   },
@@ -175,7 +175,7 @@
   ],
   "running": {
    "moved": true,
-   "pixelsChanged": 7794,
+   "pixelsChanged": 7911,
    "errors": []
   },
   "motion": {

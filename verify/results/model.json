@@ -27,7 +27,7 @@
     "slack": 35,
     "strong": 25,
     "nSlack": 154048,
-    "nStrong": 10685
+    "nStrong": 10686
    }
   },
   {
@@ -165,7 +165,7 @@
      "change": "dayMin ×0.90",
      "medianRho": 0.991,
      "minRho": 0.987,
-     "bestWindowSame": 0.884
+     "bestWindowSame": 0.885
     },
     {
      "change": "darkShore ×0.80",
@@ -193,7 +193,7 @@
    "slack": 35,
    "strong": 25,
    "nSlack": 154048,
-   "nStrong": 10685
+   "nStrong": 10686
   },
   "dawnVsNoon": {
    "dawn": 38,
@@ -296,7 +296,7 @@
    "change": "dayMin ×0.90",
    "medianRho": 0.991,
    "minRho": 0.987,
-   "bestWindowSame": 0.884
+   "bestWindowSame": 0.885
   },
   {
    "change": "darkShore ×0.80",

@@ -33,7 +33,7 @@ const sha = s => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16
 
   // 4b. Which favorites have live NOAA water temperature and water level.
   const site0 = await openSite();
-  const favs = await site0.page.evaluate(() => STATIONS.map(s => ({ name: s.name, id: s.id })));
+  const favs = await site0.page.evaluate(() => STATIONS.map(s => ({ name: s.name, id: s.noaa })));
   await site0.close();
   const water = [];
   for (const f of favs) {

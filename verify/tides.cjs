@@ -41,7 +41,7 @@ function compare(noaa, ours) {
 (async () => {
   const site = await openSite();
   const { page } = site;
-  const favs = await page.evaluate(() => STATIONS.map(s => ({ slug: s.slug, name: s.name, id: s.id, sub: !!s.offsets })));
+  const favs = await page.evaluate(() => STATIONS.map(s => ({ slug: s.slug, name: s.name, id: s.noaa, sub: !!s.offsets })));
   const periods = [["2026-11-06", "2026-12-05"], ["2027-03-01", "2027-03-31"]];   // March includes the DST change (Mar 14)
   const oursFav = (slug, days) => page.evaluate(({ slug, days }) => {
     const s = STATIONS.find(x => x.slug === slug), ev = []; let t0, t1;

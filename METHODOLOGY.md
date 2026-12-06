@@ -76,6 +76,14 @@ The same calculation drives three other places:
 - **The chart readout** names what's holding back whatever time you tap.
 - **Each 7-day card** names its day's biggest drag, if it costs 6 points or more.
 
+## The Top 20 list
+
+The list at the bottom of the page ranks every favorite and every built-in beach or pier (61 spots today: 16 favorites and 45 built-in places) for the day shown at the top, using the same score as everything else: each spot's best two-hour window. Near-ties are ordered by the unrounded score. Rules:
+
+- **Closed and protected spots are left out.** Spots closed by CDFW's domoic acid delay, spots whose season is closed, and spots in no-take protected areas aren't ranked; the list says how many were left out and why. If every spot is closed on that date, the list says so and offers a button to jump to opening day.
+- **Like is compared with like.** Wind and surf come from live forecasts fetched for each spot. Once any spot has its forecast, a spot still waiting for its own (or one whose forecast failed) is held back rather than ranked on tides and light alone, which would flatter it. The list says "Still checking wind and surf at N more spots" while the forecasts load, and how many were left out if they can't be had. If no spot has a forecast (for example a date beyond the 8-day forecast), all spots are ranked on tides, light and season, and the list says so.
+- **Each spot has its own identity.** Favorites that share a NOAA tide station (Ocean Beach and Pacifica Pier, Santa Cruz and Capitola wharves) still get their own wind, surf and score.
+
 ## Spot types and swell
 
 Each spot is a **beach**, a **jetty or rocks**, a **pier**, or a **harbor or bay**. A spot is open to ocean swell unless it is:
