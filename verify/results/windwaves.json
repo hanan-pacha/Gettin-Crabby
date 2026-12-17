@@ -1,0 +1,551 @@
+{
+ "checks": [
+  {
+   "label": "The chart sits between the tide chart and 'Next 7 days', with a wind panel and a waves panel",
+   "pass": true,
+   "detail": {
+    "chart": true,
+    "title": "Wind and waves through the day",
+    "panels": [
+     "Wind (mph)",
+     "Waves (ft)"
+    ],
+    "heading": "Tide and score through the day",
+    "next": "Next 7 days",
+    "aria": "Wind speed and wave height through the day. Tap or hover for details."
+   }
+  },
+  {
+   "label": "Plotted wind, gust and wave points match the forecast at all 25 hour marks, to within 0.6 px of where the axis labels put them",
+   "pass": true,
+   "detail": {
+    "counts": {
+     "wind": 25,
+     "gust": 25,
+     "sea": 25
+    },
+    "worstPx": {
+     "wind": 0.04000000000000625,
+     "gust": 0.040000000000020464,
+     "sea": 0.040000000000020464,
+     "x": 0.05000000000001137
+    },
+    "ticks": 10
+   }
+  },
+  {
+   "label": "Best-time bands and dark hours line up with the time axis, in both panels",
+   "pass": true,
+   "detail": {
+    "windows": 2,
+    "winOk": true,
+    "nightOk": true,
+    "both": true
+   }
+  },
+  {
+   "label": "Hover shows the right clock time, wind speed, direction, gusts, wave height and period for five different hours, with a guide line and two dots",
+   "pass": true,
+   "detail": {
+    "reads": [
+     "3: ok 3:00 AM · wind 13 mph S, gusts 21 (windy) · waves 4.4 ft @ 10 s (moderate surf)",
+     "8: ok 8:00 AM · wind 17 mph SW, gusts 25 (very windy) · waves 6.4 ft @ 15 s (big surf)",
+     "13: ok 1:00 PM · wind 22 mph NW, gusts 30 (too windy) · waves 8.4 ft @ 11 s (dangerous surf)",
+     "17: ok 5:00 PM · wind 4 mph N, gusts 12 (breezy) · waves 3.2 ft @ 15 s (small surf)",
+     "22: ok 10:00 PM · wind 8 mph E, gusts 16 (breezy) · waves 5.2 ft @ 11 s (moderate surf)"
+    ],
+    "guide": {
+     "vis": "visible",
+     "dots": [
+      "visible",
+      "visible"
+     ]
+    }
+   }
+  },
+  {
+   "label": "Moving the pointer away hides the guide and returns to the default line",
+   "pass": true,
+   "detail": {
+    "vis": "hidden",
+    "text": "Tap or hover on the chart to see the wind and waves at any hour."
+   }
+  },
+  {
+   "label": "Wave threshold lines match surfFactor for every spot type: full points below the first line, fewer at it, and 40% or more lost at the 'rough' line",
+   "pass": true,
+   "detail": [
+    {
+     "setting": "beach",
+     "slip": 2,
+     "rough": 5,
+     "justBelowSlip": 1,
+     "atSlip": 0.95,
+     "justBelowRough": 0.72,
+     "atRough": 0.6
+    },
+    {
+     "setting": "jetty",
+     "slip": 3,
+     "rough": 6,
+     "justBelowSlip": 1,
+     "atSlip": 0.9,
+     "justBelowRough": 0.65,
+     "atRough": 0.4
+    },
+    {
+     "setting": "pier",
+     "slip": 4,
+     "rough": 8,
+     "justBelowSlip": 1,
+     "atSlip": 0.9,
+     "justBelowRough": 0.75,
+     "atRough": 0.6
+    },
+    {
+     "setting": "harbor",
+     "slip": 2,
+     "rough": 5,
+     "justBelowSlip": 1,
+     "atSlip": 0.95,
+     "justBelowRough": 0.72,
+     "atRough": 0.6
+    }
+   ]
+  },
+  {
+   "label": "With 10 ft waves the 'Starts to cost points' and 'Rough' lines are drawn at the right heights for a beach (2 and 5 ft) and for a pier (4 and 8 ft)",
+   "pass": true,
+   "detail": {
+    "beach": {
+     "marks": {
+      "slip": 2,
+      "rough": 5
+     },
+     "slipY": 279.2,
+     "roughY": 248
+    },
+    "pier": {
+     "marks": {
+      "slip": 4,
+      "rough": 8
+     },
+     "slipY": 258.4,
+     "roughY": 216.8
+    }
+   }
+  },
+  {
+   "label": "Long-period swell (15 s, 6 ft) is flagged on every period label and in the legend; short-period (10 s) or small (3 ft) swell is not",
+   "pass": true,
+   "detail": {
+    "longSw": {
+     "labels": 9,
+     "flagged": 9,
+     "legend": true
+    },
+    "shortSw": {
+     "labels": 9,
+     "flagged": 0,
+     "legend": false
+    },
+    "smallLong": {
+     "labels": 9,
+     "flagged": 0,
+     "legend": false
+    }
+   }
+  },
+  {
+   "label": "A sheltered spot shows only the wind panel and says ocean swell doesn't reach it",
+   "pass": true,
+   "detail": {
+    "name": "Crescent City Harbor",
+    "wind": true,
+    "waves": false,
+    "note": "Sheltered: ocean swell doesn't reach this spot, so waves aren't plotted or counted in the score.",
+    "height": 204
+   }
+  },
+  {
+   "label": "If only the wind forecast arrived, the chart shows wind alone and says the wave forecast isn't available",
+   "pass": true,
+   "detail": {
+    "chart": true,
+    "waves": false,
+    "note": "The wave forecast isn't available right now, so the score leaves surf out. Check the surf before you go."
+   }
+  },
+  {
+   "label": "A date beyond the forecast shows no chart and says forecasts reach about a week ahead, instead of drawing nothing or guessing",
+   "pass": true,
+   "detail": {
+    "chart": false,
+    "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season."
+   }
+  },
+  {
+   "label": "Clock-change days: 23 hours (Mar 14, 2027) and 25 hours (Nov 7, 2027) give 24 and 26 points that end at the right edge",
+   "pass": true,
+   "detail": {
+    "spring": {
+     "hours": 23,
+     "points": 24,
+     "spacing": 29.1,
+     "last": 708,
+     "labels": [
+      "12a",
+      "4a",
+      "7a",
+      "10a",
+      "1p",
+      "4p",
+      "7p",
+      "10p"
+     ]
+    },
+    "fall": {
+     "hours": 25,
+     "points": 26,
+     "spacing": 26.8,
+     "last": 708,
+     "labels": [
+      "12a",
+      "2a",
+      "5a",
+      "8a",
+      "11a",
+      "2p",
+      "5p",
+      "8p",
+      "11p"
+     ]
+    }
+   }
+  },
+  {
+   "label": "The glossary explains swell, surf, wave period and gusts, and says how this page's surf figure relates to swell",
+   "pass": true,
+   "detail": {
+    "summary": "Tide, wind and wave words explained",
+    "terms": [
+     "Incoming tide",
+     "Outgoing tide",
+     "Tide turn",
+     "Big tides",
+     "Small tides",
+     "Crab snare",
+     "Feet above low water",
+     "Swell",
+     "Surf",
+     "Wave period",
+     "Gusts"
+    ],
+    "surf": "The waves breaking at the shore: swell plus any local wind waves, shaped by the beach, jetty or pier. The surf figure on this page is the total wave height from a marine forecast, so it counts swell and wind waves together.",
+    "swell": "Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell."
+   }
+  },
+  {
+   "label": "Chart colors are readable in light and dark mode: lines at least 3:1 against the card, text labels at least 4.5:1",
+   "pass": true,
+   "detail": [
+    "light: wind 5.86, waves 4.43, line 4.32, hot text 6.47, warm text 5.77, muted 5.39",
+    "dark: wind 6.85, waves 7.56, line 7.71, hot text 6.69, warm text 7.71, muted 6.26"
+   ]
+  },
+  {
+   "label": "Phone (390 px): with no forecast the card explains why; with a forecast the chart scrolls inside its card and the page doesn't scroll sideways",
+   "pass": true,
+   "detail": {
+    "none": {
+     "chart": false,
+     "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.",
+     "scrollWidth": 390
+    },
+    "withData": {
+     "chart": true,
+     "scrollWidth": 390,
+     "wrapScrolls": true,
+     "cardWidth": 358
+    },
+    "errors": []
+   }
+  },
+  {
+   "label": "No page errors during any of these steps",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "info": {
+  "spot": {
+   "slug": "ocean-beach-san-francisco",
+   "exposed": true,
+   "setting": "beach"
+  },
+  "shape": {
+   "chart": true,
+   "title": "Wind and waves through the day",
+   "panels": [
+    "Wind (mph)",
+    "Waves (ft)"
+   ],
+   "heading": "Tide and score through the day",
+   "next": "Next 7 days",
+   "aria": "Wind speed and wave height through the day. Tap or hover for details."
+  },
+  "geometry": {
+   "counts": {
+    "wind": 25,
+    "gust": 25,
+    "sea": 25
+   },
+   "worstPx": {
+    "wind": 0.04000000000000625,
+    "gust": 0.040000000000020464,
+    "sea": 0.040000000000020464,
+    "x": 0.05000000000001137
+   },
+   "ticks": 10
+  },
+  "shade": {
+   "windows": 2,
+   "winOk": true,
+   "nightOk": true,
+   "both": true
+  },
+  "hover": {
+   "reads": [
+    {
+     "h": 3,
+     "ok": true,
+     "text": "3:00 AM · wind 13 mph S, gusts 21 (windy) · waves 4.4 ft @ 10 s (moderate surf)"
+    },
+    {
+     "h": 8,
+     "ok": true,
+     "text": "8:00 AM · wind 17 mph SW, gusts 25 (very windy) · waves 6.4 ft @ 15 s (big surf)"
+    },
+    {
+     "h": 13,
+     "ok": true,
+     "text": "1:00 PM · wind 22 mph NW, gusts 30 (too windy) · waves 8.4 ft @ 11 s (dangerous surf)"
+    },
+    {
+     "h": 17,
+     "ok": true,
+     "text": "5:00 PM · wind 4 mph N, gusts 12 (breezy) · waves 3.2 ft @ 15 s (small surf)"
+    },
+    {
+     "h": 22,
+     "ok": true,
+     "text": "10:00 PM · wind 8 mph E, gusts 16 (breezy) · waves 5.2 ft @ 11 s (moderate surf)"
+    }
+   ],
+   "guide": {
+    "vis": "visible",
+    "dots": [
+     "visible",
+     "visible"
+    ]
+   },
+   "after": {
+    "vis": "hidden",
+    "text": "Tap or hover on the chart to see the wind and waves at any hour."
+   }
+  },
+  "marks": [
+   {
+    "setting": "beach",
+    "slip": 2,
+    "rough": 5,
+    "justBelowSlip": 1,
+    "atSlip": 0.95,
+    "justBelowRough": 0.72,
+    "atRough": 0.6
+   },
+   {
+    "setting": "jetty",
+    "slip": 3,
+    "rough": 6,
+    "justBelowSlip": 1,
+    "atSlip": 0.9,
+    "justBelowRough": 0.65,
+    "atRough": 0.4
+   },
+   {
+    "setting": "pier",
+    "slip": 4,
+    "rough": 8,
+    "justBelowSlip": 1,
+    "atSlip": 0.9,
+    "justBelowRough": 0.75,
+    "atRough": 0.6
+   },
+   {
+    "setting": "harbor",
+    "slip": 2,
+    "rough": 5,
+    "justBelowSlip": 1,
+    "atSlip": 0.95,
+    "justBelowRough": 0.72,
+    "atRough": 0.6
+   }
+  ],
+  "lines": {
+   "beach": {
+    "marks": {
+     "slip": 2,
+     "rough": 5
+    },
+    "slipY": 279.2,
+    "roughY": 248
+   },
+   "pier": {
+    "marks": {
+     "slip": 4,
+     "rough": 8
+    },
+    "slipY": 258.4,
+    "roughY": 216.8
+   }
+  },
+  "longSwell": {
+   "longSw": {
+    "labels": 9,
+    "flagged": 9,
+    "legend": true
+   },
+   "shortSw": {
+    "labels": 9,
+    "flagged": 0,
+    "legend": false
+   },
+   "smallLong": {
+    "labels": 9,
+    "flagged": 0,
+    "legend": false
+   }
+  },
+  "sheltered": {
+   "name": "Crescent City Harbor",
+   "wind": true,
+   "waves": false,
+   "note": "Sheltered: ocean swell doesn't reach this spot, so waves aren't plotted or counted in the score.",
+   "height": 204
+  },
+  "noWaves": {
+   "chart": true,
+   "waves": false,
+   "note": "The wave forecast isn't available right now, so the score leaves surf out. Check the surf before you go."
+  },
+  "far": {
+   "chart": false,
+   "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season."
+  },
+  "clockChange": {
+   "spring": {
+    "hours": 23,
+    "points": 24,
+    "spacing": 29.1,
+    "last": 708,
+    "labels": [
+     "12a",
+     "4a",
+     "7a",
+     "10a",
+     "1p",
+     "4p",
+     "7p",
+     "10p"
+    ]
+   },
+   "fall": {
+    "hours": 25,
+    "points": 26,
+    "spacing": 26.8,
+    "last": 708,
+    "labels": [
+     "12a",
+     "2a",
+     "5a",
+     "8a",
+     "11a",
+     "2p",
+     "5p",
+     "8p",
+     "11p"
+    ]
+   }
+  },
+  "gloss": {
+   "summary": "Tide, wind and wave words explained",
+   "terms": [
+    "Incoming tide",
+    "Outgoing tide",
+    "Tide turn",
+    "Big tides",
+    "Small tides",
+    "Crab snare",
+    "Feet above low water",
+    "Swell",
+    "Surf",
+    "Wave period",
+    "Gusts"
+   ],
+   "surf": "The waves breaking at the shore: swell plus any local wind waves, shaped by the beach, jetty or pier. The surf figure on this page is the total wave height from a marine forecast, so it counts swell and wind waves together.",
+   "swell": "Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell."
+  },
+  "colors": [
+   {
+    "scheme": "light",
+    "surface": "#fbfcfc",
+    "windc": "#7b4fa3",
+    "seac": "#14847a",
+    "fair": "#a86a0c",
+    "hot": "#9c3f2b",
+    "warm": "#8a5a00",
+    "muted": "#5a6b74",
+    "ink": "#12202a",
+    "wind": 5.86,
+    "sea": 4.43,
+    "fairLine": 4.32,
+    "hotText": 6.47,
+    "warmText": 5.77,
+    "mutedText": 5.39
+   },
+   {
+    "scheme": "dark",
+    "surface": "#13212a",
+    "windc": "#b99ae0",
+    "seac": "#4cc2b2",
+    "fair": "#e2a748",
+    "hot": "#f08a6c",
+    "warm": "#e2a748",
+    "muted": "#8fa3ad",
+    "ink": "#e3ecef",
+    "wind": 6.85,
+    "sea": 7.56,
+    "fairLine": 7.71,
+    "hotText": 6.69,
+    "warmText": 7.71,
+    "mutedText": 6.26
+   }
+  ],
+  "phone": {
+   "none": {
+    "chart": false,
+    "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.",
+    "scrollWidth": 390
+   },
+   "withData": {
+    "chart": true,
+    "scrollWidth": 390,
+    "wrapScrolls": true,
+    "cardWidth": 358
+   },
+   "errors": []
+  },
+  "errors": []
+ }
+}

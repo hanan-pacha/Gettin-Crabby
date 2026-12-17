@@ -1,6 +1,6 @@
 # Verification report
 
-Run 2026-12-06 07:43 UTC against the build in `docs/index.html`. **73 of 74 checks passed.** The protocol, sources and criteria are in [README.md](README.md); the model is described in [../METHODOLOGY.md](../METHODOLOGY.md).
+Run 2026-12-17 16:07 UTC against the build in `docs/index.html`. **95 of 96 checks passed.** The protocol, sources and criteria are in [README.md](README.md); the model is described in [../METHODOLOGY.md](../METHODOLOGY.md).
 
 ## 1. Tide predictions vs NOAA
 
@@ -47,13 +47,13 @@ Run 2026-12-06 07:43 UTC against the build in `docs/index.html`. **73 of 74 chec
 | ✅ Pass | NOAA tide predictions: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
 | ✅ Pass | Photon place search: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
 | ✅ Pass | Nominatim place search: answers, matches the parsed shape, allows browser access (CORS) | status: 200; cors: *; shape: true |
-| ✅ Pass | Open-Meteo (weather, surf, geocoding): answers in the parsed shape, or is only rate-limiting this test machine | forecast: status: 200; cors: *; shape: true; marine: status: 200; cors: *; shape: true; geocoding: status: 200; cors: *; shape: true |
+| ✅ Pass | Open-Meteo (weather, surf, geocoding): answers in the parsed shape, or is only rate-limiting this test machine | forecast: status: 429; cors: *; shape: false; note: Daily API request limit exceeded. Please try again tomorrow.; marine: status: 200; cors: *; shape: true; geocoding: status: 200; cors: *; shape: true; note: HTTP 429 'daily limit' applies to this shared test IP; each visitor's browser has its own limit |
 | ✅ Pass | NOAA live water data: at least one favorite has water temperature and water level | withTemp: Crescent City Harbor; North Jetty; Point Arena Pier; Drakes Beach; withLevel: Crescent City Harbor; North Jetty; Point Arena Pier; Drakes Beach |
-| ✅ Pass | GitHub Pages serves the committed docs/index.html | status: 200; deployed: a4ce88ae974b3c7e; committed: a4ce88ae974b3c7e; workingCopy: a4ce88ae974b3c7e |
-| ✅ Pass | End to end: live data indicator turns on and names only the sources that loaded | Live wind, surf and water data |
-| ✅ Pass | End to end: Crescent City Harbor shows NOAA's live water reading | Right now: 64, fair (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 11 min (2:53 AM). Water is running close to the prediction. Water temperature 59°F. NOAA, 13 min ago |
+| ✅ Pass | GitHub Pages serves the committed docs/index.html | status: 200; deployed: 2e3fd41ebe9ccf4b; committed: 2e3fd41ebe9ccf4b; workingCopy: 2e3fd41ebe9ccf4b |
+| ✅ Pass | End to end: live data indicator turns on and names only the sources that loaded | indicator: Live wind, surf and water data; pageHasWind: true; pageHasSurf: true; testCallWind: 429; testCallSurf: 200 |
+| ✅ Pass | End to end: Crescent City Harbor shows NOAA's live water reading | Right now: 71, good (held back by current). Outgoing tide at 4.8 ft, slow current. Low tide in 3 hr 47 min (11:54 AM). Water is running 0.4 ft above the prediction (often onshore wind or rain runoff). Water temperature 56°F. NOAA, 14 min ago |
 | ✅ Pass | End to end: typing 'baker' finds Baker Beach | Baker Beach beach · San Francisco Tides 1.3 mi away; Baker-Barry Tunnel tunnel · Marin, CA Bay or Delta: no Dungeness |
-| ✅ Pass | End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results | Ocean Beach San Francisco · favorite 35 Slow; Ocean Beach beach · San Francisco, CA Tides 1.3 mi away; Ocean Beach Climate Change Adaptation Project construction · San Francisco, CA Tides 3.1 mi away |
+| ✅ Pass | End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results | Ocean Beach San Francisco · favorite 43 Slow; Ocean Beach beach · San Francisco, CA Tides 1.3 mi away; Ocean Beach Climate Change Adaptation Project construction · San Francisco, CA Tides 3.1 mi away |
 | ✅ Pass | End to end: no page errors and no sideways scrolling on a phone | errors: none; scrollWidth: 390 |
 
 ## 5. Snaring score behavior
@@ -78,7 +78,7 @@ Run 2026-12-06 07:43 UTC against the build in `docs/index.html`. **73 of 74 chec
 |---|---|---|
 | ✅ Pass | Loop seam: at the start and end of the loop no scene part is visible, and the two frames differ only by anti-aliasing noise (≤ 24 of 255 levels), phone and desktop, light and dark | width 1280, scheme light, cycleSeconds 14.82, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0; width 1280, scheme dark, cycleSeconds 14.82, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0; width 390, scheme light, cycleSeconds 12.76, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0; width 390, scheme dark, cycleSeconds 12.76, visibleAtStart , visibleAtEnd , pixelsOverNoise 0, noisePixels 0, maxDifference 0 |
 | ✅ Pass | Handoffs: no pose value jumps between steps (position ≤ 1 px, angles ≤ 3°) at all 13 boundaries | 1280px light: 175 compared, 0 jumps ; 1280px dark: 175 compared, 0 jumps ; 390px light: 175 compared, 0 jumps ; 390px dark: 175 compared, 0 jumps  |
-| ✅ Pass | Real time: the scene moves on its own and raises no page errors | moved: true; pixelsChanged: 7911; errors: none |
+| ✅ Pass | Real time: the scene moves on its own and raises no page errors | moved: true; pixelsChanged: 7897; errors: none |
 | ✅ Pass | Reduced motion: the scene stands still and offers 'Play Pinchy', which starts it | reducedLabel: Play Pinchy; reducedStill: true; playLabel: Pause Pinchy; playMoves: true; pausedLabel: Play Pinchy; pauseHolds: true; saved: off; afterReload: Play Pinchy |
 | ✅ Pass | Pause control: 'Pause Pinchy' freezes the scene, and the choice is remembered after a reload | reducedLabel: Play Pinchy; reducedStill: true; playLabel: Pause Pinchy; playMoves: true; pausedLabel: Play Pinchy; pauseHolds: true; saved: off; afterReload: Play Pinchy |
 | ✅ Pass | The scene never captures clicks (every scene element ignores the pointer) | none |
@@ -99,24 +99,60 @@ Run 2026-12-06 07:43 UTC against the build in `docs/index.html`. **73 of 74 chec
 | ✅ Pass | Near me: inside the bay it says so and picks the closest Pacific-coast favorite; on the coast it opens your location | bayNear: msg: You're by San Francisco Bay, where Dungeness can't be taken. The closest Pacific coast spot is Ocean Beach, 15 mi away.; sel: Ocean Beach; isFavorite: true; places: 1; coastNear: msg: Tides from NOAA Santa Cruz, 0.5 mi from you.; sel: Near you; place: true |
 | ✅ Pass | No page errors during any of these steps | none |
 
-## 8. Top 20 list
+## 8. Spot list (top 20)
 
 | Result | Check | Measured |
 |---|---|---|
-| ✅ Pass | Top 20: exactly 20 distinct spots, ranked 1 to 20 with scores that never go up, in the same order as the page's own scores | count: 20; firstFive: 1. Pescadero State Beach 86; 2. Capitola Wharf 86; 3. Santa Cruz Wharf 86; 4. Cowell Beach 85; 5. Manresa State Beach 85 |
-| ✅ Pass | Top 20: no closed, out-of-season or no-take protected spot is listed, and nothing left out scores higher than number 20 | spotsRanked: 61; favorites: 16; builtIn: 45; closedByCdfw: Trinidad Pier; Woodley Island; North Jetty; Shelter Cove; Clam Beach; Moonstone Beach … (9); twentieth: 84; nextBest: 83 |
-| ✅ Pass | Top 20: the list says what it leaves out and that scores use tides and light only when there is no wind or surf forecast | Not listed: 9 closed by CDFW's domoic acid delay. Scores use tides, light and season only, because the wind and surf forecasts aren't available. |
-| ✅ Pass | Every spot has its own id, so two favorites on one tide station keep separate wind, surf and scores (a gale at Santa Cruz Wharf doesn't touch Capitola Wharf) | spots: 61; unique: 61; sameStation: true; galeAtSantaCruz: 26; calmAtCapitola: 86 |
+| ✅ Pass | Top 20: exactly 20 distinct spots, ranked 1 to 20 with scores that never go up, in the same order as the page's own scores | title: Top 20 spots on Sat, Dec 19; count: 20; firstFive: 1. Marshall 89; 2. Nick's Cove 89; 3. Heart's Desire Beach 88; 4. Bolinas Beach 88; 5. Chicken Ranch Beach 88 |
+| ✅ Pass | Top 20: no closed, out-of-season or no-take protected spot is listed, and nothing left out scores higher than number 20 | spotsRanked: 61; favorites: 16; builtIn: 45; closedByCdfw: Trinidad Pier; Woodley Island; North Jetty; Shelter Cove; Clam Beach; Moonstone Beach … (9); twentieth: 83; nextBest: 83 |
+| ✅ Pass | Top 20: the list says what it leaves out, and that scores use tides and light only when there is no wind or surf forecast | Not listed: 9 closed by CDFW's domoic acid delay. Scores use tides, light and season only, because the wind and surf forecasts aren't available. |
+| ✅ Pass | One list only: the page has a single ranked list of spots, with no second 'best spots' section and no spot shown twice | oldSection: false; oldRows: 0; rankedHeadings: 1; rowsOnPage: 20; distinct: 20 |
+| ✅ Pass | 'Show all' lists every ranked spot in score order, 'Show the top 20 only' goes back, and the title follows | button: Show all 52 spots; rowsAll: 52; titleAll: Best spots on Sat, Dec 19; buttonAll: Show the top 20 only; distinct: 52; sorted: true; rowsBack: 20; titleBack: Top 20 spots on Sat, Dec 19 |
+| ✅ Pass | Every spot has its own id, so two favorites on one tide station keep separate wind, surf and scores (a gale at Santa Cruz Wharf doesn't touch Capitola Wharf) | spots: 61; unique: 61; sameStation: true; galeAtSantaCruz: 24; calmAtCapitola: 79 |
 | ✅ Pass | Wind and surf: once the favorites have their forecast, built-in places still waiting for theirs are held back, with 'still checking' while loading and 'left out' once it has failed | loading: Not listed: 9 closed by CDFW's domoic acid delay. Still checking wind and surf at 40 more spots…; done: Not listed: 9 closed by CDFW's domoic acid delay. 40 spots are left out because their wind or surf forecast isn't available right now.; listed: 12 |
-| ✅ Pass | Wind and surf: with every spot forecast, the list mixes favorites and built-in places and the 'still checking' note is gone | fromFavorites: 7; fromBuiltIn: 13; note: Not listed: 9 closed by CDFW's domoic acid delay. |
-| ✅ Pass | Wind and surf move the ranking: a 30 mph gale drops the top spot out of first place, and 12 ft surf pushes every open beach out of the top 20 | gale: at-37265n-122412w-s9413878-pescadero-state-beach went from 1 to off the list; beachesInTop20Calm: 11; beachesInTop20BigSurf: 0 |
-| ✅ Pass | Tapping a favorite opens it and scrolls up to its details | sel: capitola-wharf-capitola; place: false; name: Capitola Wharf; eyebrow: SF & South Coast · Dungeness; hash: capitola-wharf-capitola; detailTop: 0 |
-| ✅ Pass | Tapping a built-in beach or pier opens it, labels it 'Beach or pier', updates the link and scrolls up | sel: at-38327n-123058w-s9415625-spud-point-marina; place: true; name: Spud Point Marina; eyebrow: Beach or pier · Marin & Sonoma · Dungeness; hash: at-38327n-123058w-s9415625-spud-point-marina; detailTop: 0; via: top |
-| ✅ Pass | Out of season: the list says the season is closed, offers 'Show opening day', and that button shows 20 spots on opening day; the date arrows re-rank it | off: text: Top 20 spots on Wed, Sep 15
-Best two-hour window of the day, across the favorites and built-in beaches and piers
+| ✅ Pass | Wind and surf: with every spot forecast, the list mixes favorites and built-in places and the 'still checking' note is gone | fromFavorites: 3; fromBuiltIn: 17; note: Not listed: 9 closed by CDFW's domoic acid delay. |
+| ✅ Pass | Wind and surf move the ranking: a 30 mph gale drops the top spot out of first place, and 12 ft surf pushes every open beach out of the top 20 | gale: marshall-tomales-bay went from 1 to off the list; beachesInTop20Calm: 11; beachesInTop20BigSurf: 0 |
+| ✅ Pass | Pinchy's pick is the same spot as number 1 in the list | bubble: marshall-tomales-bay; first: marshall-tomales-bay; text: PINCHY'S PICK SATURDAY Marshall, Tomales Bay · 6:20–8:20 AM · score 89 |
+| ✅ Pass | Region chips count favorites and built-in places together, and a region shows only its own spots | all: 61; regionTotal: 61; listSpots: 61; mendocinoChip: 5; mendocinoRows: 5; mendocinoOnly: true; title: Best spots on Sat, Dec 19 |
+| ✅ Pass | Search 'doran' finds Doran Beach in the list (once) and in the results panel under the search box | rows: Doran Beach; panelRows: Doran Beach; title: Best spots on Sat, Dec 19 |
+| ✅ Pass | Saving a built-in place: it joins ★ Saved, is still there after a reload (listed once), and un-saving removes it from Saved but not from the coast list | star: slug: at-38199n-122923w-s9415396-nick-s-cove; saved: at-38199n-122923w-s9415396-nick-s-cove; chip: All61 spots; ★ Saved1; SF & South Coast22; Marin & Sonoma21; Mendocino5; Humboldt & Del Norte13; star2: rows: at-38199n-122923w-s9415396-nick-s-cove; listedOnce: 1; star3: saved: 0; regionNow: All; stillInList: true |
+| ✅ Pass | Tapping a favorite opens it and scrolls up to its details | sel: marshall-tomales-bay; place: false; name: Marshall; eyebrow: Marin & Sonoma · Dungeness; hash: marshall-tomales-bay; detailTop: 0 |
+| ✅ Pass | Tapping a built-in beach or pier opens it, labels it 'Beach or pier', updates the link and scrolls up | sel: at-38199n-122923w-s9415396-nick-s-cove; place: true; name: Nick's Cove; eyebrow: Beach or pier · Marin & Sonoma · Dungeness; hash: at-38199n-122923w-s9415396-nick-s-cove; detailTop: 0; via: top |
+| ✅ Pass | Phone (390 px): the list shows 20 rows with a 'Show all' button and nothing scrolls sideways | scrollWidth: 390; listWidth: 356; rows: 20; rowsOverflow: 0; moreButton: true |
+| ✅ Pass | Out of season: the list says the season is closed and offers 'Show opening day', which shows 20 spots on opening day; the date arrows re-rank it | off: text: z
 z
-z
-Dungeness season is closed on this date. It opens Sat, Nov 6.
-Show opening day; button: true; rows: 0; opening: ymd: 2027-11-06; rows: 20; title: Top 20 spots on Sat, Nov 6; next: title: Top 20 spots on Sun, Nov 7; rows: 20 |
-| ✅ Pass | Phone (390 px): the list is one column, shows 20 rows and nothing scrolls sideways | scrollWidth: 390; columns: 1; listWidth: 316; rows: 20; rowsOverflow: 0 |
+Dungeness season is closed on this date. It opens Sat, Nov 6. Scores are a tide guide until then.
+Show opening day
+1
+Pescadero State Beach
+Pescadero · Beach
+9
+Slow
+Best 9:40–11:40 AM
+2
+Albion River
+Albion · Beach
+8
+S; button: true; title: Top 20 spots on Wed, Sep 15; rows: 20; opening: ymd: 2027-11-06; rows: 20; title: Top 20 spots on Sat, Nov 6; banner: false; next: title: Top 20 spots on Sun, Nov 7; rows: 20 |
+| ✅ Pass | No page errors during any of these steps | none |
+
+## 9. Wind and waves chart
+
+| Result | Check | Measured |
+|---|---|---|
+| ✅ Pass | The chart sits between the tide chart and 'Next 7 days', with a wind panel and a waves panel | chart: true; title: Wind and waves through the day; panels: Wind (mph); Waves (ft); heading: Tide and score through the day; next: Next 7 days; aria: Wind speed and wave height through the day. Tap or hover for details. |
+| ✅ Pass | Plotted wind, gust and wave points match the forecast at all 25 hour marks, to within 0.6 px of where the axis labels put them | counts: wind: 25; gust: 25; sea: 25; worstPx: wind: 0.04000000000000625; gust: 0.040000000000020464; sea: 0.040000000000020464; x: 0.05000000000001137; ticks: 10 |
+| ✅ Pass | Best-time bands and dark hours line up with the time axis, in both panels | windows: 2; winOk: true; nightOk: true; both: true |
+| ✅ Pass | Hover shows the right clock time, wind speed, direction, gusts, wave height and period for five different hours, with a guide line and two dots | reads: 3: ok 3:00 AM · wind 13 mph S, gusts 21 (windy) · waves 4.4 ft @ 10 s (moderate surf); 8: ok 8:00 AM · wind 17 mph SW, gusts 25 (very windy) · waves 6.4 ft @ 15 s (big surf); 13: ok 1:00 PM · wind 22 mph NW, gusts 30 (too windy) · waves 8.4 ft @ 11 s (dangerous surf); 17: ok 5:00 PM · wind 4 mph N, gusts 12 (breezy) · waves 3.2 ft @ 15 s (small surf); 22: ok 10:00 PM · wind 8 mph E, gusts 16 (breezy) · waves 5.2 ft @ 11 s (moderate surf); guide: vis: visible; dots: visible; visible |
+| ✅ Pass | Moving the pointer away hides the guide and returns to the default line | vis: hidden; text: Tap or hover on the chart to see the wind and waves at any hour. |
+| ✅ Pass | Wave threshold lines match surfFactor for every spot type: full points below the first line, fewer at it, and 40% or more lost at the 'rough' line | setting beach, slip 2, rough 5, justBelowSlip 1, atSlip 0.95, justBelowRough 0.72, atRough 0.6; setting jetty, slip 3, rough 6, justBelowSlip 1, atSlip 0.9, justBelowRough 0.65, atRough 0.4; setting pier, slip 4, rough 8, justBelowSlip 1, atSlip 0.9, justBelowRough 0.75, atRough 0.6; setting harbor, slip 2, rough 5, justBelowSlip 1, atSlip 0.95, justBelowRough 0.72, atRough 0.6 |
+| ✅ Pass | With 10 ft waves the 'Starts to cost points' and 'Rough' lines are drawn at the right heights for a beach (2 and 5 ft) and for a pier (4 and 8 ft) | beach: marks: slip: 2; rough: 5; slipY: 279.2; roughY: 248; pier: marks: slip: 4; rough: 8; slipY: 258.4; roughY: 216.8 |
+| ✅ Pass | Long-period swell (15 s, 6 ft) is flagged on every period label and in the legend; short-period (10 s) or small (3 ft) swell is not | longSw: labels: 9; flagged: 9; legend: true; shortSw: labels: 9; flagged: 0; legend: false; smallLong: labels: 9; flagged: 0; legend: false |
+| ✅ Pass | A sheltered spot shows only the wind panel and says ocean swell doesn't reach it | name: Crescent City Harbor; wind: true; waves: false; note: Sheltered: ocean swell doesn't reach this spot, so waves aren't plotted or counted in the score.; height: 204 |
+| ✅ Pass | If only the wind forecast arrived, the chart shows wind alone and says the wave forecast isn't available | chart: true; waves: false; note: The wave forecast isn't available right now, so the score leaves surf out. Check the surf before you go. |
+| ✅ Pass | A date beyond the forecast shows no chart and says forecasts reach about a week ahead, instead of drawing nothing or guessing | chart: false; text: Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season. |
+| ✅ Pass | Clock-change days: 23 hours (Mar 14, 2027) and 25 hours (Nov 7, 2027) give 24 and 26 points that end at the right edge | spring: hours: 23; points: 24; spacing: 29.1; last: 708; labels: 12a; 4a; 7a; 10a; 1p; 4p … (8); fall: hours: 25; points: 26; spacing: 26.8; last: 708; labels: 12a; 2a; 5a; 8a; 11a; 2p … (9) |
+| ✅ Pass | The glossary explains swell, surf, wave period and gusts, and says how this page's surf figure relates to swell | summary: Tide, wind and wave words explained; terms: Incoming tide; Outgoing tide; Tide turn; Big tides; Small tides; Crab snare … (11); surf: The waves breaking at the shore: swell plus any local wind waves, shaped by the beach, jetty or pier. The surf figure on this page is the total wave height from a marine forecast, so it counts swell and wind waves together.; swell: Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell. |
+| ✅ Pass | Chart colors are readable in light and dark mode: lines at least 3:1 against the card, text labels at least 4.5:1 | light: wind 5.86, waves 4.43, line 4.32, hot text 6.47, warm text 5.77, muted 5.39; dark: wind 6.85, waves 7.56, line 7.71, hot text 6.69, warm text 7.71, muted 6.26 |
+| ✅ Pass | Phone (390 px): with no forecast the card explains why; with a forecast the chart scrolls inside its card and the page doesn't scroll sideways | none: chart: false; text: Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.; scrollWidth: 390; withData: chart: true; scrollWidth: 390; wrapScrolls: true; cardWidth: 358; errors: none |
 | ✅ Pass | No page errors during any of these steps | none |
