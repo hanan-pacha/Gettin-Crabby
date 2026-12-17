@@ -76,13 +76,27 @@ The same calculation drives three other places:
 - **The chart readout** names what's holding back whatever time you tap.
 - **Each 7-day card** names its day's biggest drag, if it costs 6 points or more.
 
-## The Top 20 list
+## The spot list
 
-The list at the bottom of the page ranks every favorite and every built-in beach or pier (61 spots today: 16 favorites and 45 built-in places) for the day shown at the top, using the same score as everything else: each spot's best two-hour window. Near-ties are ordered by the unrounded score. Rules:
+There is one ranked list of spots. It covers every favorite and every built-in beach or pier (61 spots today: 16 favorites and 45 built-in places) plus any places you have saved, for the day shown at the top, using the same score as everything else: each spot's best two-hour window. Near-ties are ordered by the unrounded score. By default it shows the top 20, with a "Show all" button for the rest. Region chips, search, Saved, A–Z, Near me and Right now all work on the same list, and Pinchy's pick is number 1 of the same ranking (or the best of your saved spots). While you are on the default view:
 
-- **Closed and protected spots are left out.** Spots closed by CDFW's domoic acid delay, spots whose season is closed, and spots in no-take protected areas aren't ranked; the list says how many were left out and why. If every spot is closed on that date, the list says so and offers a button to jump to opening day.
+- **Closed and protected spots are left out.** Spots closed by CDFW's domoic acid delay, spots whose season is closed, and spots in no-take protected areas aren't ranked; the list says how many were left out and why. If every spot is closed on that date, the list says so, still shows the spots with tide-only scores, and offers a button to jump to opening day. Searching, A–Z, Near me and the Saved filter show every matching spot, closed or not.
 - **Like is compared with like.** Wind and surf come from live forecasts fetched for each spot. Once any spot has its forecast, a spot still waiting for its own (or one whose forecast failed) is held back rather than ranked on tides and light alone, which would flatter it. The list says "Still checking wind and surf at N more spots" while the forecasts load, and how many were left out if they can't be had. If no spot has a forecast (for example a date beyond the 8-day forecast), all spots are ranked on tides, light and season, and the list says so.
 - **Each spot has its own identity.** Favorites that share a NOAA tide station (Ocean Beach and Pacifica Pier, Santa Cruz and Capitola wharves) still get their own wind, surf and score.
+
+An earlier version showed the best spots twice at the bottom of the page: the favorites list and a separate Top 20 section. They are now one list, and `verify/top20.cjs` checks that no second list or repeated spot comes back.
+
+## The wind and waves chart
+
+Each spot's page has a "Wind and waves through the day" chart under the tide chart, on the same time axis (midnight to midnight, local time, 23 or 25 hours on clock-change days). It plots the same hourly forecasts the score uses, so the chart and the score can't disagree:
+
+- **Wind (mph):** steady wind as a solid line and gusts as a dashed line, with arrows and compass letters every three hours showing where the wind is blowing to. Tinted bands mark 12 mph ("windy") and 20 mph ("too windy"). Casting is scored on the steady wind or 70% of the gusts, whichever is higher (see "Wind (for casting)" in the score table above), and the score loses points from 8 mph.
+- **Waves (ft):** the total wave height from Open-Meteo's marine forecast, with the wave period (seconds between crests) under the chart every three hours. Two dashed or shaded lines are read from the surf factor for that spot type, so they move if the model does: where the spot starts to lose points to surf (2 ft for a beach, 3 for a jetty, 4 for a pier) and where it loses 40% or more (5, 6 and 8 ft). A period of 14 s or more with waves of 5 ft or more is flagged, because the score takes a further 15% off for long-period swell.
+- **Sheltered spots** show only the wind panel, because ocean swell doesn't reach them and the score ignores it.
+- **Best times, dark hours and "now"** are marked as on the tide chart. Tapping or hovering shows that hour's wind and waves.
+- If a forecast isn't available (offline, or a date more than about a week ahead), the card says so instead of drawing an empty chart.
+
+**Swell and surf are related but not the same.** Swell is the long, smooth wave train made by distant storms. Surf is what actually breaks at the shore: swell plus local wind waves, shaped by the beach, jetty or pier. The figure this page calls surf (and the chart calls waves) is the total wave height and period from the marine forecast, so it includes both swell and wind waves. It isn't split into swell alone; Open-Meteo can give swell separately, but the page doesn't fetch it, and the score doesn't need it. The forecast is for open water near the coast, not a buoy at the beach, so waves inside a cove or behind a jetty can be smaller.
 
 ## Spot types and swell
 

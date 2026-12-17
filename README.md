@@ -1,6 +1,6 @@
 # Gettin’ Crabby!
 
-A Dungeness crab snaring forecast for the Northern California coast, from Santa Cruz to Crescent City, hosted by Pinchy the Dungeness crab. Search any beach, pier or harbor on the Pacific, or pick one of 16 local favorites. Each spot shows the best hours to snare, a tide chart you can tap, and a 7-day outlook. A Top 20 list at the bottom ranks every favorite and built-in beach or pier for the chosen day.
+A Dungeness crab snaring forecast for the Northern California coast, from Santa Cruz to Crescent City, hosted by Pinchy the Dungeness crab. Search any beach, pier or harbor on the Pacific, or pick one of 16 local favorites. Each spot shows the best hours to snare, a tide chart and a wind-and-waves chart you can tap, and a 7-day outlook. One ranked list covers every favorite and built-in beach or pier, showing the top 20 for the chosen day with a "Show all" button for the rest.
 
 Scores follow California's rules:
 

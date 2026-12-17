@@ -21,7 +21,7 @@
   --accent: #1d5f8a;      /* blue-crab claw blue */
   --accent-ink: #ffffff;
   --water: #2b7aa8;
-  --night: rgba(18, 32, 42, .07);
+  --night: rgba(18, 32, 42, .07); --windc: #7b4fa3; --seac: #14847a; --hot: #9c3f2b; --warm: #8a5a00;
   --star: #c7781a;        /* steamed-shell orange, used only for saved spots */
   --excellent: #1f7a4d;
   --good: #1d5f8a;
@@ -47,12 +47,12 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0d171d; --surface: #13212a; --ink: #e3ecef; --muted: #8fa3ad; --line: #24353f;
-  --accent: #6fb3dd; --accent-ink: #0d171d; --water: #5aa9d6; --night: rgba(0, 0, 0, .28); --star: #f0a54a;
+  --accent: #6fb3dd; --accent-ink: #0d171d; --water: #5aa9d6; --night: rgba(0, 0, 0, .28); --windc: #b99ae0; --seac: #4cc2b2; --hot: #f08a6c; --warm: #e2a748; --star: #f0a54a;
   --excellent: #5ccb92; --good: #6fb3dd; --fair: #e2a748; --slow: #6f8590; --deep: #0b2a3c; --deep-ink: #e3ecef; --wave: #143749; --crab: #e0714f; --crab-dark: #a8482f; --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -18px rgba(0, 0, 0, .6); --bubble: #20394a; --cage: #6c8591; --sand: #b9a97f; color-scheme: dark;
 } }
 :root[data-theme="dark"] {
   --bg: #0d171d; --surface: #13212a; --ink: #e3ecef; --muted: #8fa3ad; --line: #24353f;
-  --accent: #6fb3dd; --accent-ink: #0d171d; --water: #5aa9d6; --night: rgba(0, 0, 0, .28); --star: #f0a54a;
+  --accent: #6fb3dd; --accent-ink: #0d171d; --water: #5aa9d6; --night: rgba(0, 0, 0, .28); --windc: #b99ae0; --seac: #4cc2b2; --hot: #f08a6c; --warm: #e2a748; --star: #f0a54a;
   --excellent: #5ccb92; --good: #6fb3dd; --fair: #e2a748; --slow: #6f8590; --deep: #0b2a3c; --deep-ink: #e3ecef; --wave: #143749; --crab: #e0714f; --crab-dark: #a8482f; --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -18px rgba(0, 0, 0, .6); --bubble: #20394a; --cage: #6c8591; --sand: #b9a97f; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -262,14 +262,12 @@ dl.gloss dt { font-weight: 600; }
 dl.gloss dd { margin: 0; color: var(--muted); }
 @media (min-width: 641px) { dl.gloss { grid-template-columns: 9rem minmax(0, 1fr); } }
 
-.top20 .sectionhead { margin-bottom: 4px; }
-.topnote { margin: 0 0 8px; font-size: 13px; color: var(--muted); max-width: 80ch; }
-.toplist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(10, auto); grid-auto-flow: column; column-gap: 28px; }
-@media (max-width: 760px) { .toplist { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }
-.toprow { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 10px 6px; border-radius: 0; }
-.toprow:hover { background: color-mix(in oklab, var(--accent) 7%, transparent); }
-.topmore { padding: 18px 8px; color: var(--muted); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.listnote { margin: 0; padding: 8px 14px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.topmore { padding: 16px 14px; color: var(--muted); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 .topmore svg { width: 64px; height: auto; flex: none; overflow: visible; }
+.listmore { padding: 10px 14px; display: flex; justify-content: center; border-top: 1px solid var(--line); }
+.wnote { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); max-width: 80ch; }
+.legend .dash { height: 0; border-top: 2px dashed var(--windc); background: none; }
 footer { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; max-width: 90ch; }
 footer a { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { .row, .day, .chip, .btn { transition: background-color .15s, border-color .15s; } }
@@ -330,13 +328,12 @@ footer a { color: var(--accent); }
           <button id="sortAz" aria-pressed="false">A–Z</button>
         </div>
       </div>
+      <p class="listnote" id="listnote" hidden></p>
       <ul class="rows" id="rows" role="listbox" aria-label="Spots"></ul>
     </section>
 
     <section class="detail" id="detail" aria-live="polite"></section>
   </div>
-
-  <section class="card top20" id="top20" aria-label="Top 20 spots"></section>
 
   <footer>
     <div><b>How the score works.</b> Every 10 minutes of the day gets a score from 0 to 100 for crab snaring. It weighs how fast the water is moving (snares drag in strong current), how high the water is (high water brings crabs within casting range), the light (crabs feed most at dawn and dusk), the season, and, when forecasts are available, surf at spots open to the ocean, wind for casting, rain, and muddy water after heavy rain. The best window is the strongest two hours between first light and an hour after sunset. <a href="https://github.com/hanan-pacha/Gettin-Crabby/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">Full methodology and verification</a>.</div>
@@ -595,7 +592,7 @@ async function loadSurf(list, force) {
     const data = await getJSON(url, 20000);
     (Array.isArray(data) ? data : [data]).forEach((d, i) => { const h = d && d.hourly; if (h && h.time && list[i]) LIVE.sea[list[i].id] = { t0: h.time[0] * 1000, n: h.time.length, h: h.wave_height || [], p: h.wave_period || [] }; });
     for (const k of [...dayCache.keys()]) if (list.some(s => k.startsWith(s.id + "|"))) dayCache.delete(k);
-    setLive(); renderList(); renderDetail(); renderBubble(); renderTop();
+    setLive(); renderDetail(); refreshLists();
   } catch (e) {} finally { list.forEach(s => { s.seaLoading = false; }); }
 }
 function surfAt(s, t) {
@@ -944,7 +941,11 @@ function makePlace(p) {
 }
 let PLACES = [];
 const spots = () => STATIONS.concat(PLACES);
-const spotBySlug = sl => spots().find(s => s.slug === sl) || (state.sel && state.sel.slug === sl ? state.sel : null);
+// The built-in beaches and piers (built by buildTopPlaces) join the favorites and your saved places in one ranked list.
+// topLive: idle, loading or done (wind and surf forecasts for the built-in places).
+let TOP_PLACES = null, topLive = "idle";
+const listSpots = () => { const mine = spots(), have = new Set(mine.map(x => x.slug)); return mine.concat((TOP_PLACES || []).filter(x => !have.has(x.slug))); };
+const spotBySlug = sl => listSpots().find(s => s.slug === sl) || (state.sel && state.sel.slug === sl ? state.sel : null);
 function restorePlaces() {
   const stored = store.get("pt-places", []).filter(p => inNorCal(p.lat, p.lon) && !inBayWaters(p.lat, p.lon));
   if (!stored.length) return Promise.resolve();
@@ -1110,7 +1111,7 @@ function openSlug(sl, scroll) {
 }
 
 /* ---------- state ---------- */
-const state = { ymd: localToday(), region: store.get("pt-region", "All"), sort: "day", sel: null, q: "", weekAnchor: null, here: null, hover: null };
+const state = { ymd: localToday(), region: store.get("pt-region", "All"), sort: "day", sel: null, q: "", weekAnchor: null, here: null, hover: null, listAll: false };
 if (state.region !== "All" && state.region !== "Saved" && !REGIONS.includes(state.region)) state.region = "All";
 let saved = new Set(store.get("pt-saved", []).filter(sl => sl.startsWith("at-") || STATIONS.some(x => x.slug === sl)));
 const fromHash = () => STATIONS.find(s => s.slug === location.hash.slice(1));
@@ -1129,36 +1130,66 @@ function distMi(a, b) {
 
 /* ---------- render: filters + list ---------- */
 function renderFilters() {
-  const opts = ["All", ...(saved.size ? ["Saved"] : []), ...REGIONS];
+  const all = listSpots(), opts = ["All", ...(saved.size ? ["Saved"] : []), ...REGIONS];
   $("filters").innerHTML = opts.map(r => {
-    const sp = r === "All" ? STATIONS.length + " spots" : r === "Saved" ? saved.size : STATIONS.filter(x => x.group === r).length;
+    const sp = r === "All" ? all.length + " spots" : r === "Saved" ? saved.size : all.filter(x => x.group === r).length;
     return `<button class="chip" data-region="${r}" aria-pressed="${state.region === r}">${r === "Saved" ? "★ Saved" : r}<span class="sp">${sp}</span></button>`;
   }).join("");
 }
 function visible() {
   const q = state.q.trim().toLowerCase();
-  return spots().filter(s => (state.region === "All" || (state.region === "Saved" ? saved.has(s.slug) : s.group === state.region)) && (!q || q.split(/\s+/).every(w => s.search.includes(w))));
+  return listSpots().filter(s => (state.region === "All" || (state.region === "Saved" ? saved.has(s.slug) : s.group === state.region)) && (!q || q.split(/\s+/).every(w => s.search.includes(w))));
 }
+// Ranking rules shared by the list and Pinchy's pick. While any spot is open, closed and protected spots are set aside.
+// Once any spot has its wind and surf forecast, spots still waiting for theirs are held back, so every ranked spot is judged on the same information.
+const rankKey = dd => dd.windows[0] ? dd.windows[0].raw : dd.dayScore;      // unrounded, so near-ties order sensibly
+function rankPool(rows) {
+  const open = rows.filter(r => r.dd.season.open && !r.dd.noTake), base = open.length ? open : rows;
+  const full = r => r.dd.hasWx && (!r.dd.exposed || !!LIVE.sea[r.s.id]);
+  const anyFull = base.some(full);
+  return { open, base, anyFull, pool: anyFull ? base.filter(full) : base };
+}
+let listTimer = 0;
+function refreshLists() { clearTimeout(listTimer); listTimer = setTimeout(() => { renderFilters(); renderList(); renderBubble(); }, 30); }
+const TOP_N = 20;
 function renderList() {
-  const now = Date.now();
-  const items = visible().map(s => { const dd = dayData(s, state.ymd); return { s, dd, nowScore: isToday() ? sampleAt(dd, now).score : null, mi: state.here ? distMi(state.here, s) : null }; });
-  if (state.sort === "now" && isToday()) items.sort((a, b) => b.nowScore - a.nowScore);
+  const now = Date.now(), qq = state.q.trim(), ranked = state.sort === "day" || state.sort === "now";
+  // The "best spots" view (no search, not the Saved filter): closed spots set aside, forecasts compared like with like, top 20 unless you ask for all.
+  const curated = ranked && !qq && state.region !== "Saved";
+  let rows = visible().map(s => ({ s, dd: dayData(s, state.ymd) })), banner = "", foot = [], capped = false, total = rows.length;
+  if (curated && rows.length) {
+    const { open, base, anyFull, pool } = rankPool(rows), waiting = base.length - pool.length;
+    if (open.length) {
+      const closure = rows.filter(r => r.dd.season.closure).length, off = rows.filter(r => !r.dd.season.open && !r.dd.season.closure).length, mpa = rows.filter(r => r.dd.season.open && r.dd.noTake).length, notes = [];
+      if (closure) notes.push(`${closure} closed by CDFW's domoic acid delay`);
+      if (off) notes.push(`${off} closed for the season`);
+      if (mpa) notes.push(`${mpa} in no-take protected areas`);
+      if (notes.length) foot.push(`Not listed: ${notes.join(", ")}.`);
+    } else {
+      const next = rows.map(r => r.dd.season.opensYmd).filter(Boolean).sort()[0];
+      banner = `<li class="topmore">${crab("sleepy", 70)}<span>${next ? `Dungeness season is closed on this date. It opens ${ymdLabel(next, { weekday: "short", month: "short", day: "numeric" })}. Scores are a tide guide until then.` : "Every spot is closed for Dungeness on this date (CDFW's domoic acid delay)."}</span>${next ? `<button class="btn" data-topgo="${next}">Show opening day</button>` : ""}</li>`;
+    }
+    if (waiting) foot.push(topLive === "loading" ? `Still checking wind and surf at ${waiting} more spots…` : `${waiting} spots are left out because their wind or surf forecast isn't available right now.`);
+    else if (!anyFull && topLive === "done") foot.push("Scores use tides, light and season only, because the wind and surf forecasts aren't available.");
+    rows = pool; total = rows.length;
+  }
+  const items = rows.map(({ s, dd }) => ({ s, dd, nowScore: isToday() ? sampleAt(dd, now).score : null, mi: state.here ? distMi(state.here, s) : null }));
+  if (state.sort === "now" && isToday()) items.sort((a, b) => b.nowScore - a.nowScore || rankKey(b.dd) - rankKey(a.dd) || a.s.name.localeCompare(b.s.name));
   else if (state.sort === "near" && state.here) items.sort((a, b) => a.mi - b.mi);
   else if (state.sort === "az") items.sort((a, b) => a.s.name.localeCompare(b.s.name));
-  else items.sort((a, b) => b.dd.dayScore - a.dd.dayScore);
+  else items.sort((a, b) => rankKey(b.dd) - rankKey(a.dd) || a.s.name.localeCompare(b.s.name));
   if (!state.sel && items.length) state.sel = items[0].s;
+  if (curated && !state.listAll && items.length > TOP_N) { items.length = TOP_N; capped = true; }
   $("sortNow").disabled = !isToday();
   $("sortNow").title = isToday() ? "" : "Switch to today to rank by right now";
-  const when = isToday() ? "today" : ymdLabel(state.ymd, { weekday: "short", month: "short", day: "numeric" });
-  $("listtitle").textContent = state.sort === "now" && isToday() ? "Best spots right now" : state.sort === "near" ? "Closest to you" : state.sort === "az" ? "All spots A–Z" : "Best spots " + (isToday() ? "today" : "on " + when);
-  const qq = state.q.trim();
-  const finder = false ? `<li><button class="findrow" id="findplace"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Search beaches and places for “${esc(qq)}”</button></li>` : "";
+  const span = state.sort === "now" && isToday() ? "right now" : isToday() ? "today" : "on " + ymdLabel(state.ymd, { weekday: "short", month: "short", day: "numeric" });
+  $("listtitle").textContent = state.sort === "near" ? "Closest to you" : state.sort === "az" ? "All spots A–Z" : (capped ? "Top 20 spots " : "Best spots ") + span;
+  const note = $("listnote"); note.textContent = foot.join(" "); note.hidden = !foot.length;
   if (!items.length) {
-    $("rows").innerHTML = finder + `<li class="empty">${crab("puzzled", 90)}None of the ${STATIONS.length} built-in spots match “${esc(state.q)}”${state.region !== "All" ? ` in ${esc(state.region)}` : ""}.${qq.length >= 3 ? "<br>Pick one of the beaches and places above." : ""}<br><button class="btn" id="clearq" style="margin-top:10px">Show all spots</button></li>`;
+    $("rows").innerHTML = banner + `<li class="empty">${crab("puzzled", 90)}None of the ${listSpots().length} spots match “${esc(state.q)}”${state.region !== "All" ? ` in ${esc(state.region)}` : ""}.${qq.length >= 3 ? "<br>Pick one of the beaches and places above." : ""}<br><button class="btn" id="clearq" style="margin-top:10px">Show all spots</button></li>`;
     return;
   }
-  const ranked = state.sort === "day" || state.sort === "now";
-  $("rows").innerHTML = finder + items.map(({ s, dd, nowScore, mi }, i) => {
+  $("rows").innerHTML = banner + items.map(({ s, dd, nowScore, mi }, i) => {
     const nh = Math.max(1, Math.round((dd.samples.length - 1) / 6)), hours = [];   // 23 or 25 hours on clock-change days
     for (let h = 0; h < nh; h++) { const sl = dd.samples.slice(h * 6, h * 6 + 6); hours.push(Math.round(sl.reduce((a, x) => a + x.score, 0) / (sl.length || 1))); }
     const w = dd.windows[0];
@@ -1171,7 +1202,7 @@ function renderList() {
       <span class="strip" aria-hidden="true" style="grid-template-columns:repeat(${hours.length},1fr)">${hours.map(n => `<i style="background:${heat(n)}"></i>`).join("")}</span>
       <span class="rmeta"><span>Best <span class="mono">${w ? fmtRange(w.start, w.end, s.tz) : "—"}</span></span><span>${right}</span></span>
     </li>`;
-  }).join("");
+  }).join("") + (curated && total > TOP_N ? `<li class="listmore"><button class="btn" data-showall="1">${capped ? `Show all ${total} spots` : `Show the top ${TOP_N} only`}</button></li>` : "");
 }
 
 /* ---------- render: detail ---------- */
@@ -1256,6 +1287,126 @@ function hideGuide() {
   if ($("readout") && state.sel) $("readout").innerHTML = defaultReadout(dayData(state.sel, state.ymd));
 }
 
+/* ---------- wind and waves through the day ---------- */
+const WCH = { W: 720, L: 38, R: 12, T1: 26, H1: 112, GAP: 58, H2: 104 };
+// Hourly wind and (for spots open to the ocean) wave forecasts for one day: one point per clock hour, from midnight to the next midnight.
+function windPoints(dd) {
+  const n = Math.round((dd.end - dd.start) / 3600e3), pts = [];
+  for (let h = 0; h <= n; h++) { const t = dd.start + h * 3600e3; pts.push({ t, wx: wxAt(dd.s, t), sea: dd.exposed ? surfAt(dd.s, t) : null }); }
+  return pts;
+}
+// Wave heights where this kind of spot starts to lose points to surf, and where it loses 40% or more. Read from surfFactor itself so the chart can't drift from the score.
+function surfMarks(setting) {
+  let slip = null, rough = null;
+  for (let h = .5; h <= 20 && rough == null; h += .5) { const f = surfFactor(setting, { h, p: 0 }); if (slip == null && f < 1) slip = h; if (f <= .6) rough = h; }
+  return { slip, rough };
+}
+const longSwell = x => !!x && x.p >= 14 && x.h >= 5;      // the long-period swell that surfFactor takes another 15% off for
+function windReadout(dd, p) {
+  let t = `<b>${fmtTime(p.t, dd.s.tz)}</b>`;
+  t += p.wx ? ` · wind ${wxText(p.wx)} (${windWord(p.wx).toLowerCase()})` : " · no wind forecast";
+  if (dd.exposed) t += p.sea ? ` · waves ${surfText(p.sea)} (${surfWord(p.sea).toLowerCase()})` : " · no wave forecast";
+  return t;
+}
+function defaultWindReadout(dd) {
+  const w = dd.wchart, now = Date.now();
+  if (w && now >= dd.start && now < dd.end) { const p = w.pts[Math.min(w.pts.length - 1, Math.round((now - dd.start) / 3600e3))]; if (p && (p.wx || p.sea)) return windReadout(dd, p); }
+  return "Tap or hover on the chart to see the wind and waves at any hour.";
+}
+function windChartSvg(dd, pts, showSea) {
+  const s = dd.s, { W, L, R, T1, H1, GAP, H2 } = WCH, T2 = T1 + H1 + GAP, wBot = T1 + H1;
+  const axisTop = showSea ? T2 + H2 + 20 : wBot + 38, H = axisTop + 28;
+  const span = dd.end - dd.start, x = t => L + (t - dd.start) / span * (W - L - R);
+  const wmax = Math.max(0, ...pts.map(p => p.wx ? Math.max(p.wx.wind, p.wx.gust || 0) : 0));
+  const wTop = Math.max(25, Math.ceil(wmax / 5) * 5), wStep = wTop <= 30 ? 5 : 10, yw = v => T1 + (wTop - v) / wTop * H1;
+  const hmax = Math.max(0, ...pts.map(p => p.sea ? p.sea.h : 0));
+  const hTop = Math.max(6, Math.ceil(hmax / 2) * 2), hStep = hTop <= 12 ? 2 : 4, yh = v => T2 + (hTop - v) / hTop * H2;
+  const marks = surfMarks(dd.setting), pw = W - L - R;
+  const shade = (y0, h) => {      // dark hours and the best windows, behind the lines
+    let g = `<rect x="${L}" y="${y0}" width="${Math.max(0, x(dd.sun.rise) - L)}" height="${h}" fill="var(--night)"/><rect x="${x(dd.sun.set)}" y="${y0}" width="${Math.max(0, W - R - x(dd.sun.set))}" height="${h}" fill="var(--night)"/>`;
+    dd.windows.forEach((w, i) => { g += `<rect x="${x(w.start)}" y="${y0}" width="${x(w.end) - x(w.start)}" height="${h}" fill="var(--accent)" opacity="${i ? .08 : .16}"/>`; });
+    return g;
+  };
+  const vgrid = (y0, h) => { let g = ""; for (let hr = 3; hr < 24; hr += 3) { const t = dd.start + hr * 3600e3; if (t < dd.end) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${y0}" y2="${y0 + h}" stroke="var(--line)" stroke-width="1" opacity=".7"/>`; } return g; };
+  const runs = get => { const out = []; let cur = null; for (const p of pts) { const v = get(p); if (v == null) { cur = null; continue; } if (!cur) out.push(cur = []); cur.push([p.t, v]); } return out; };
+  const pathOf = (run, y) => "M" + run.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join("L");
+  let g = "";
+  // wind panel
+  g += `<text x="${L}" y="${T1 - 9}" style="fill:var(--ink);font-weight:600">Wind (mph)</text>`;
+  g += `<rect x="${L}" y="${yw(20)}" width="${pw}" height="${yw(12) - yw(20)}" fill="var(--fair)" opacity=".11"/><rect x="${L}" y="${T1}" width="${pw}" height="${yw(20) - T1}" fill="var(--crab)" opacity=".13"/>`;
+  g += shade(T1, H1) + vgrid(T1, H1);
+  for (let v = 0; v <= wTop; v += wStep) g += `<line x1="${L}" x2="${W - R}" y1="${yw(v)}" y2="${yw(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${yw(v) + 4}" text-anchor="end">${v}</text>`;
+  g += `<text x="${W - R - 4}" y="${yw(12) - 4}" text-anchor="end" style="fill:var(--warm)">Windy</text><text x="${W - R - 4}" y="${yw(20) - 4}" text-anchor="end" style="fill:var(--hot)">Too windy</text>`;
+  runs(p => p.wx && p.wx.gust != null ? p.wx.gust : null).forEach(r => { g += `<path d="${pathOf(r, yw)}" fill="none" stroke="var(--windc)" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round" opacity=".8"/>`; });
+  runs(p => p.wx ? p.wx.wind : null).forEach(r => { g += `<path d="${pathOf(r, yw)}" fill="none" stroke="var(--windc)" stroke-width="2.4" stroke-linejoin="round"/>`; });
+  for (let i = 0; i < pts.length; i += 3) {      // which way it is blowing, every three hours
+    const p = pts[i]; if (!p.wx) continue;
+    g += `<g transform="translate(${x(p.t).toFixed(1)} ${wBot + 13}) rotate(${Math.round(p.wx.dir + 180)})"><path d="M0 -6L4.5 5L0 2.5L-4.5 5Z" fill="var(--windc)"/></g><text x="${x(p.t)}" y="${wBot + 31}" text-anchor="${i === 0 ? "start" : i >= pts.length - 2 ? "end" : "middle"}">${compass(p.wx.dir)}</text>`;
+  }
+  // wave panel
+  if (showSea) {
+    g += `<text x="${L}" y="${T2 - 9}" style="fill:var(--ink);font-weight:600">Waves (ft)</text>`;
+    if (marks.rough != null && marks.rough < hTop) g += `<rect x="${L}" y="${T2}" width="${pw}" height="${yh(marks.rough) - T2}" fill="var(--crab)" opacity=".13"/>`;
+    g += shade(T2, H2) + vgrid(T2, H2);
+    for (let v = 0; v <= hTop; v += hStep) g += `<line x1="${L}" x2="${W - R}" y1="${yh(v)}" y2="${yh(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${yh(v) + 4}" text-anchor="end">${v}</text>`;
+    if (marks.slip != null && marks.slip < hTop) g += `<line x1="${L}" x2="${W - R}" y1="${yh(marks.slip)}" y2="${yh(marks.slip)}" stroke="var(--fair)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${W - R - 4}" y="${yh(marks.slip) - 4}" text-anchor="end" style="fill:var(--warm)">Starts to cost points</text>`;
+    if (marks.rough != null && marks.rough < hTop) g += `<text x="${W - R - 4}" y="${yh(marks.rough) - 4}" text-anchor="end" style="fill:var(--hot)">Rough</text>`;
+    runs(p => p.sea ? p.sea.h : null).forEach(r => {
+      g += `<path d="${pathOf(r, yh)}L${x(r.at(-1)[0]).toFixed(1)},${yh(0)}L${x(r[0][0]).toFixed(1)},${yh(0)}Z" fill="var(--seac)" opacity=".16"/><path d="${pathOf(r, yh)}" fill="none" stroke="var(--seac)" stroke-width="2.4" stroke-linejoin="round"/>`;
+    });
+    for (let i = 0; i < pts.length; i += 3) {      // seconds between wave crests, every three hours
+      const p = pts[i]; if (!p.sea || !p.sea.p) continue;
+      g += `<text x="${x(p.t)}" y="${T2 + H2 + 14}" text-anchor="${i === 0 ? "start" : i >= pts.length - 2 ? "end" : "middle"}" ${longSwell(p.sea) ? 'style="fill:var(--hot);font-weight:600"' : ""}>${Math.round(p.sea.p)} s</text>`;
+    }
+  }
+  // shared time axis
+  for (let hr = 0; hr <= 24; hr += 3) {
+    const t = dd.start + hr * 3600e3; if (t > dd.end) break;
+    g += `<line x1="${x(t)}" x2="${x(t)}" y1="${axisTop}" y2="${axisTop + 5}" stroke="var(--muted)"/><text x="${x(t)}" y="${axisTop + 19}" text-anchor="${hr === 0 ? "start" : hr === 24 ? "end" : "middle"}">${fmtHour(t, s.tz)}</text>`;
+  }
+  const now = Date.now();
+  if (now >= dd.start && now < dd.end) g += `<line x1="${x(now)}" x2="${x(now)}" y1="${T1}" y2="${axisTop}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${x(now) + 6}" y="${T1 + 12}" class="ext">Now</text>`;
+  g += `<g id="wguide" visibility="hidden"><line id="wgl" y1="${T1}" y2="${axisTop}" stroke="var(--accent)" stroke-width="1.5"/><circle id="wgw" r="4.5" fill="var(--windc)" stroke="var(--surface)" stroke-width="2"/>${showSea ? `<circle id="wgh" r="4.5" fill="var(--seac)" stroke="var(--surface)" stroke-width="2"/>` : ""}</g>`;
+  g += `<rect id="whit" x="${L}" y="0" width="${pw}" height="${H}" fill="transparent"/>`;
+  dd.wchart = { x, yw, yh, pts, showSea };
+  return `<svg class="chart" id="wchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wind speed${showSea ? " and wave height" : ""} through the day. Tap or hover for details.">${g}</svg>`;
+}
+function windCardHtml(dd) {
+  const s = dd.s, pts = windPoints(dd), anyWind = pts.some(p => p.wx), anyWaves = pts.some(p => p.sea);
+  const head = `<div class="sectionhead"><h3>Wind and waves through the day</h3><small>${anyWind || anyWaves ? "Forecast every hour · " : ""}${tzAbbr(dd.start + 43200e3, s.tz)}</small></div>`;
+  if (!anyWind && !anyWaves) {
+    const loading = s.wxLoading || s.seaLoading;
+    return `<div class="card" id="windcard">${head}<p class="wnote" style="margin:0">${loading ? "Loading the wind and wave forecast…" : "No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season."}</p></div>`;
+  }
+  const showSea = dd.exposed && anyWaves;
+  const svg = windChartSvg(dd, pts, showSea);
+  const long = pts.some(p => longSwell(p.sea));
+  const legend = `<span><i style="background:var(--windc)"></i>Wind</span><span><i class="dash"></i>Gusts</span>${showSea ? `<span><i style="background:var(--seac);opacity:.7"></i>Wave height</span>` : ""}<span><i style="background:var(--fair);opacity:.35"></i>Windy</span><span><i style="background:var(--crab);opacity:.4"></i>Too windy${showSea ? " or rough" : ""}</span><span><i style="background:var(--accent);opacity:.35"></i>Best times</span><span><i style="background:var(--night)"></i>Dark</span>${long ? `<span><b style="color:var(--hot);font-family:var(--font-data);font-weight:600">14 s</b>Long swell breaks harder</span>` : ""}`;
+  const note = !dd.exposed ? "Sheltered: ocean swell doesn't reach this spot, so waves aren't plotted or counted in the score."
+    : !anyWaves ? "The wave forecast isn't available right now, so the score leaves surf out. Check the surf before you go."
+    : "Waves are the total sea state from a marine forecast (ocean swell plus local wind waves), the same surf figure the score uses. The seconds under the chart are the time between wave crests: longer means more powerful swell. Arrows show where the wind is blowing to.";
+  return `<div class="card" id="windcard">${head}<div class="readout" id="wreadout" aria-live="off">${defaultWindReadout(dd)}</div><div class="chartwrap">${svg}</div><div class="legend">${legend}</div><p class="wnote">${note}</p></div>`;
+}
+function moveWindGuide(ev) {
+  const svg = $("wchart"); if (!svg || !state.sel) return;
+  const dd = dayData(state.sel, state.ymd), w = dd.wchart; if (!w) return;
+  const r = svg.getBoundingClientRect(), vx = (ev.clientX - r.left) / r.width * WCH.W;
+  const t = dd.start + (vx - WCH.L) / (WCH.W - WCH.L - WCH.R) * (dd.end - dd.start);
+  if (t < dd.start - 1800e3 || t > dd.end + 1800e3) return;
+  const p = w.pts[Math.max(0, Math.min(w.pts.length - 1, Math.round((t - dd.start) / 3600e3)))];
+  if (!p || (!p.wx && !p.sea)) return;
+  const gx = w.x(p.t);
+  $("wguide").setAttribute("visibility", "visible");
+  $("wgl").setAttribute("x1", gx); $("wgl").setAttribute("x2", gx);
+  const dot = (id, y) => { const c = $(id); if (!c) return; if (y == null) c.setAttribute("visibility", "hidden"); else { c.setAttribute("visibility", "visible"); c.setAttribute("cx", gx); c.setAttribute("cy", y); } };
+  dot("wgw", p.wx ? w.yw(p.wx.wind) : null); dot("wgh", p.sea ? w.yh(p.sea.h) : null);
+  $("wreadout").innerHTML = windReadout(dd, p);
+}
+function hideWindGuide() {
+  const g = $("wguide"); if (g) g.setAttribute("visibility", "hidden");
+  if ($("wreadout") && state.sel) $("wreadout").innerHTML = defaultWindReadout(dayData(state.sel, state.ymd));
+}
+
 function renderDetail() {
   const s = state.sel;
   if (!s) { $("detail").innerHTML = `<div class="card">Pick a spot from the list to see its best crabbing times.</div>`; return; }
@@ -1326,6 +1477,7 @@ function renderDetail() {
       <div class="chartwrap">${chartSvg(dd)}</div>
       <div class="legend"><span><i style="background:var(--water);opacity:.5"></i>Tide height</span><span><i style="background:var(--accent);opacity:.35"></i>Best times</span><span><i style="background:var(--night)"></i>Dark</span><span><i style="background:linear-gradient(90deg, ${heat(30)}, ${heat(85)})"></i>Score, low to high</span></div>
     </div>
+    ${windCardHtml(dd)}
     <div class="card">
       <div class="sectionhead"><h3>Next 7 days</h3><small>Best day: ${bestDay.ymd === localToday() ? "today" : ymdLabel(bestDay.ymd, { weekday: "long" })}. Tap a day to see it.</small></div>
       <div class="week">${week.map(w => { const [k, l] = quality(w.dayScore); const bw = w.windows[0]; return `<button class="day" data-ymd="${w.ymd}" aria-pressed="${w.ymd === state.ymd}" aria-label="${ymdLabel(w.ymd, { weekday: "long", month: "long", day: "numeric" })}, score ${w.dayScore}, ${l}"><span class="dow">${w.ymd === localToday() ? "Today" : ymdLabel(w.ymd, { weekday: "short" })}</span><span class="dt">${ymdLabel(w.ymd, { month: "short", day: "numeric" })}</span><span class="ds q-${k}">${w.dayScore}</span><span class="dq q-${k}">${l}</span><span class="dbar q-${k}"><i style="width:${w.dayScore}%"></i></span><span class="dw">${bw ? fmtTime(bw.start, s.tz).replace(" ", "").toLowerCase() : "—"}</span>${(() => { const d = bw ? mainDrag(explain(w, bw.p, bw.score), 6) : w.noTake ? "protected area" : ""; return `<span class="dwhy${d ? "" : " ok"}">${d || "✓ top conditions"}</span>`; })()}${moonSvg(w.moon)}</button>`; }).join("")}</div>
@@ -1346,7 +1498,7 @@ function renderDetail() {
       </div>
     </div>
     <details class="card explain" id="gloss">
-      <summary>Tide words explained</summary>
+      <summary>Tide, wind and wave words explained</summary>
       <dl class="gloss">
         <dt>Incoming tide</dt><dd>Water is rising toward high tide. Also called the flood.</dd>
         <dt>Outgoing tide</dt><dd>Water is falling toward low tide. Also called the ebb.</dd>
@@ -1355,26 +1507,30 @@ function renderDetail() {
         <dt>Small tides</dt><dd>Gentler tides with weaker currents, near the half moons (neap tides).</dd>
         <dt>Crab snare</dt><dd>A bait cage covered in nylon loops, cast on a rod and reel. The loops cinch around a crab's legs as you reel in. California calls it a crab loop trap and allows up to six loops.</dd>
         <dt>Feet above low water</dt><dd>Heights are measured from the average of the lowest daily tide (MLLW), the zero on nautical charts. A negative number means an extra-low tide.</dd>
+        <dt>Swell</dt><dd>Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell.</dd>
+        <dt>Surf</dt><dd>The waves breaking at the shore: swell plus any local wind waves, shaped by the beach, jetty or pier. The surf figure on this page is the total wave height from a marine forecast, so it counts swell and wind waves together.</dd>
+        <dt>Wave period</dt><dd>Seconds between wave crests. Short (under 8 s) means choppy local wind waves. Long (12 s or more) means powerful ocean swell that hits harder than its height suggests.</dd>
+        <dt>Gusts</dt><dd>Short bursts of stronger wind. For casting, the score uses the steady wind or 70% of the gusts, whichever is higher.</dd>
       </dl>
     </details>`;
   if (state.glossOpen) $("gloss").open = true;
 }
 
 function renderBubble() {
-  const savedSpots = spots().filter(s => saved.has(s.slug));
-  const pool = savedSpots.length ? savedSpots : STATIONS;
-  const bestOn = ymd => pool.map(s => dayData(s, ymd)).reduce((a, b) => b.dayScore > a.dayScore ? b : a);
+  const mine = listSpots().filter(s => saved.has(s.slug)), pool = mine.length ? mine : listSpots();
+  // Pinchy's pick is number 1 in the same ranking as the list, or the best of your saved spots.
+  const bestOn = ymd => { const rows = pool.map(s => ({ s, dd: dayData(s, ymd) })); return (mine.length ? rows : rankPool(rows).pool).reduce((a, b) => rankKey(b.dd) > rankKey(a.dd) ? b : a).dd; };
   let best = bestOn(state.ymd), eyebrow, label;
   const bub = $("bubble");
   if (!best.season.open && best.season.opensYmd) {
     // Season closed: look ahead to opening day.
     const oy = best.season.opensYmd; best = bestOn(oy);
     eyebrow = `Season opens ${ymdLabel(oy, { weekday: "short", month: "short", day: "numeric" })}`;
-    label = `${savedSpots.length ? "Your best saved spot" : "Pinchy's pick"} for opening day: `;
+    label = `${mine.length ? "Your best saved spot" : "Pinchy's pick"} for opening day: `;
     bub.dataset.ymd = oy;
   } else {
     const when = isToday() ? "today" : ymdLabel(state.ymd, { weekday: "long" });
-    eyebrow = `${savedSpots.length ? "Your best saved spot" : "Pinchy's pick"} ${when}`;
+    eyebrow = `${mine.length ? "Your best saved spot" : "Pinchy's pick"} ${when}`;
     label = ""; delete bub.dataset.ymd;
   }
   const w = best.windows[0];
@@ -1384,14 +1540,13 @@ function renderBubble() {
 }
 $("bubble").onclick = () => { const b = $("bubble"), sl = b.dataset.slug; if (!sl) return; if (state.region !== "All" && state.region !== "Saved") state.region = "All"; if (b.dataset.ymd && b.dataset.ymd !== state.ymd) { state.ymd = b.dataset.ymd; state.weekAnchor = null; render(); } else renderFilters(); pick(sl, true); };
 
-/* ---------- top 20: every favorite and built-in beach or pier, ranked for the chosen day ---------- */
-let TOP_PLACES = null, topLive = "idle", topTimer = 0;      // topLive: idle, loading or done (wind and surf for the built-in places)
-const topSpots = () => STATIONS.concat(TOP_PLACES || []);
+/* ---------- built-in beaches and piers, ranked together with the favorites ---------- */
+// Everything in LOCAL_PLACES that isn't a favorite or in the bays, so the list can rank the whole coast and not only the favorites.
 function buildTopPlaces() {
   if (TOP_PLACES) return Promise.resolve();
   return loadDB().then(() => {
     TOP_PLACES = LOCAL_PLACES.filter(p => !inBayWaters(p.lat, p.lon) && !STATIONS.some(f => f.name === p.name || distMi(f, p) < .25))
-      .map(p => { try { return makePlace({ name: p.name, area: p.area, lat: p.lat, lon: p.lon, kind: p.kind }); } catch (e) { return null; } }).filter(Boolean);
+      .map(p => { try { return makePlace({ name: p.name, area: p.area, lat: p.lat, lon: p.lon, kind: p.kind, via: "top" }); } catch (e) { return null; } }).filter(Boolean);
   });
 }
 // Wind and surf for the built-in places, in groups of 16 so each answer stays small.
@@ -1406,42 +1561,7 @@ async function loadPlacesLive() {
     await loadSurf(g, true);
   }));
   for (const k of [...dayCache.keys()]) if (TOP_PLACES.some(s => k.startsWith(s.id + "|"))) dayCache.delete(k);
-  topLive = "done"; setLive(); renderTop();
-}
-function renderTop() {
-  clearTimeout(topTimer);
-  topTimer = setTimeout(() => { if (TOP_PLACES) paintTop(); else buildTopPlaces().then(paintTop).catch(paintTop); }, 30);
-}
-function paintTop() {
-  const box = $("top20"), when = isToday() ? "today" : "on " + ymdLabel(state.ymd, { weekday: "short", month: "short", day: "numeric" });
-  const head = `<div class="sectionhead"><h3>Top 20 spots ${when}</h3><small>Best two-hour window of the day, across the favorites and built-in beaches and piers</small></div>`;
-  const all = topSpots().map(s => ({ s, dd: dayData(s, state.ymd) }));
-  const open = all.filter(r => r.dd.season.open && !r.dd.noTake);
-  // Rank like with like: once any spot has its wind and surf forecast, spots still waiting for theirs are held back.
-  const full = r => r.dd.hasWx && (!r.dd.exposed || !!LIVE.sea[r.s.id]);
-  const anyFull = open.some(full), pool = anyFull ? open.filter(full) : open;
-  if (!open.length) {
-    const next = all.map(r => r.dd.season.opensYmd).filter(Boolean).sort()[0];
-    box.innerHTML = head + `<div class="topmore">${crab("sleepy", 70)}<span>${next ? `Dungeness season is closed on this date. It opens ${ymdLabel(next, { weekday: "short", month: "short", day: "numeric" })}.` : "Every spot is closed for Dungeness on this date (CDFW's domoic acid delay)."}</span>${next ? `<button class="btn" data-topgo="${next}">Show opening day</button>` : ""}</div>`;
-    return;
-  }
-  if (!anyFull && topLive !== "done") { box.innerHTML = head + `<div class="topmore">${crab("ok", 70)}<span>Checking wind and surf at every spot…</span></div>`; return; }
-  const fine = r => r.dd.windows[0] ? r.dd.windows[0].raw : r.dd.dayScore;      // unrounded, so near-ties order sensibly
-  const top = pool.sort((a, b) => fine(b) - fine(a) || a.s.name.localeCompare(b.s.name)).slice(0, 20);
-  const notes = [];
-  const closure = all.filter(r => r.dd.season.closure).length, off = all.filter(r => !r.dd.season.open && !r.dd.season.closure).length, mpa = all.filter(r => r.dd.season.open && r.dd.noTake).length;
-  if (closure) notes.push(`${closure} closed by CDFW's domoic acid delay`);
-  if (off) notes.push(`${off} closed for the season`);
-  if (mpa) notes.push(`${mpa} in no-take protected areas`);
-  const waiting = open.length - pool.length;
-  const foot = [];
-  if (notes.length) foot.push(`Not listed: ${notes.join(", ")}.`);
-  if (waiting) foot.push(topLive === "loading" ? `Still checking wind and surf at ${waiting} more spots…` : `${waiting} spots are left out because their wind or surf forecast isn't available right now.`);
-  else if (!anyFull) foot.push("Scores use tides, light and season only, because the wind and surf forecasts aren't available.");
-  box.innerHTML = head + (foot.length ? `<p class="topnote">${foot.join(" ")}</p>` : "") + `<ol class="toplist">` + top.map(({ s, dd }, i) => {
-    const w = dd.windows[0];
-    return `<li><button class="toprow" data-top="${s.slug}"><span class="rank">${i + 1}</span><span class="rname"><b>${esc(s.name)}</b><small>${esc(s.area)} · ${SETTINGS[settingOf(s)]}</small></span>${pill(dd.dayScore)}<span class="rmeta"><span>Best <span class="mono">${w ? fmtRange(w.start, w.end, s.tz) : "—"}</span></span><span>${esc(s.group)}</span></span></button></li>`;
-  }).join("") + `</ol>`;
+  topLive = "done"; setLive(); refreshLists();
 }
 
 function render() {
@@ -1449,7 +1569,7 @@ function render() {
   $("today").classList.toggle("on", isToday());
   if (state.sort === "now" && !isToday()) state.sort = "day";
   ["sortDay", "sortNow", "sortAz"].forEach(id => $(id).setAttribute("aria-pressed", { sortDay: "day", sortNow: "now", sortAz: "az" }[id] === state.sort));
-  renderFilters(); renderList(); renderDetail(); renderBubble(); renderTop();
+  renderFilters(); renderList(); renderDetail(); renderBubble();
 }
 
 /* ---------- events ---------- */
@@ -1488,15 +1608,6 @@ $("places").onclick = e => {
   if (r.near.mi > FAR_MI) { $("msg").textContent = `${r.name} is ${Math.round(r.near.mi)} mi from the nearest tide station, so it may not be tidal water.`; return; }
   $("msg").textContent = ""; openPlace(r);
 };
-$("top20").onclick = e => {
-  const go = e.target.closest("[data-topgo]"); if (go) { setDate(go.dataset.topgo); return; }
-  const b = e.target.closest("[data-top]"); if (!b) return;
-  const s = topSpots().find(x => x.slug === b.dataset.top); if (!s) return;
-  $("msg").textContent = "";
-  if (!s.place) { if (state.region !== "All" && state.region !== "Saved") { state.region = "All"; renderFilters(); } pick(s.slug, false); }
-  else openPlace({ ...s.raw, via: "top" }, false);
-  $("detail").scrollIntoView({ behavior: smooth(), block: "start" });
-};
 $("filters").onclick = e => { const b = e.target.closest("[data-region]"); if (!b) return; state.region = b.dataset.region; store.set("pt-region", state.region); render(); };
 function toggleSave(sl) {
   const sp = spotBySlug(sl);
@@ -1517,6 +1628,8 @@ $("rows").onclick = e => {
   const st = e.target.closest("[data-star]"); if (st) { e.stopPropagation(); toggleSave(st.dataset.star); return; }
   if (e.target.closest("#clearq")) { state.q = ""; $("q").value = ""; state.region = "All"; render(); return; }
   if (e.target.closest("#findplace")) { searchPlaces(state.q); renderList(); return; }
+  const go = e.target.closest("[data-topgo]"); if (go) { setDate(go.dataset.topgo); return; }
+  if (e.target.closest("[data-showall]")) { state.listAll = !state.listAll; renderList(); return; }
   const r = e.target.closest("[data-slug]"); if (r) pick(r.dataset.slug);
 };
 $("rows").onkeydown = e => {
@@ -1547,9 +1660,9 @@ $("detail").addEventListener("change", e => {
   renderList(); renderDetail(); renderBubble(); loadWater(s); loadPlaceWeather(s);
 });
 $("detail").addEventListener("toggle", e => { if (e.target.id === "gloss") state.glossOpen = e.target.open; }, true);
-$("detail").addEventListener("pointermove", e => { if (e.target.closest("#chart")) moveGuide(e); });
-$("detail").addEventListener("pointerdown", e => { if (e.target.closest("#chart")) moveGuide(e); });
-$("detail").addEventListener("pointerleave", e => { if (e.target.id === "chart" && e.pointerType === "mouse") hideGuide(); }, true);
+$("detail").addEventListener("pointermove", e => { if (e.target.closest("#chart")) moveGuide(e); else if (e.target.closest("#wchart")) moveWindGuide(e); });
+$("detail").addEventListener("pointerdown", e => { if (e.target.closest("#chart")) moveGuide(e); else if (e.target.closest("#wchart")) moveWindGuide(e); });
+$("detail").addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; if (e.target.id === "chart") hideGuide(); else if (e.target.id === "wchart") hideWindGuide(); }, true);
 addEventListener("hashchange", () => { const sl = location.hash.slice(1); if (sl && (!state.sel || sl !== state.sel.slug)) { if (state.region !== "All") state.region = "All"; renderFilters(); openSlug(sl, false); } });
 
 $("near").onclick = () => {
@@ -1579,7 +1692,7 @@ setLive();
 if (state.sel) loadWater(state.sel);
 loadWeather();
 loadSurf(STATIONS);
-buildTopPlaces().then(() => { renderTop(); loadPlacesLive(); }).catch(() => renderTop());
+buildTopPlaces().then(() => { loadPlacesLive(); refreshLists(); }).catch(() => {});
 restorePlaces().then(() => {
   if (startSlug && (!state.sel || state.sel.slug !== startSlug) && !STATIONS.some(s => s.slug === startSlug)) openSlug(startSlug, false);
   render();

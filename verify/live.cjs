@@ -71,6 +71,7 @@ const sha = s => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16
   for (const [src, word] of [[omWx, "wind"], [omSea, "surf"]]) if (src.status === 200) await page.waitForFunction(w => new RegExp(w).test(document.getElementById("live").textContent), word, { timeout: 25000 }).catch(() => {});
   const e2e = {};
   e2e.live = await page.textContent("#live");
+  e2e.hasWx = await page.evaluate(() => !!LIVE.wx && Object.keys(LIVE.wx).length > 0); e2e.hasSea = await page.evaluate(() => Object.keys(LIVE.sea).length > 0);
   e2e.nowLine = await page.$eval(".nowline", e => e.innerText.replace(/\s+/g, " ")).catch(() => "");
   e2e.weatherFact = await page.$$eval(".fact", a => a.map(e => e.innerText.replace(/\s+/g, " ")).filter(t => /WEATHER|SURF/i.test(t)));
   await page.click("#q"); await page.type("#q", "baker", { delay: 40 }); await page.waitForTimeout(3500);
@@ -84,7 +85,7 @@ const sha = s => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16
   await page.screenshot({ path: path.join(__dirname, "results", "e2e-phone.png") });
   await site.close();
   info.e2e = e2e;
-  checks.push(check("End to end: live data indicator turns on and names only the sources that loaded", /^Live/.test(e2e.live) && (/wind/.test(e2e.live) === (omWx.status === 200)) && (/surf/.test(e2e.live) === (omSea.status === 200)), e2e.live));
+  checks.push(check("End to end: live data indicator turns on and names only the sources that loaded", /^Live/.test(e2e.live) && (/wind/.test(e2e.live) === e2e.hasWx) && (/surf/.test(e2e.live) === e2e.hasSea) && (omWx.status !== 200 || e2e.hasWx) && (omSea.status !== 200 || e2e.hasSea), { indicator: e2e.live, pageHasWind: e2e.hasWx, pageHasSurf: e2e.hasSea, testCallWind: omWx.status, testCallSurf: omSea.status }));
   checks.push(check("End to end: Crescent City Harbor shows NOAA's live water reading", /Water (temperature|is running)/.test(e2e.nowLine), e2e.nowLine));
   checks.push(check("End to end: typing 'baker' finds Baker Beach", e2e.searchBaker.some(t => /Baker Beach/.test(t)), e2e.searchBaker));
   checks.push(check("End to end: typing 'ocean beach' finds San Francisco's Ocean Beach and no out-of-area results", e2e.searchOcean.some(t => /Ocean Beach/.test(t) && /San Francisco/.test(t)) && !e2e.searchOcean.some(t => /San Diego|, NY|, NJ/.test(t)), e2e.searchOcean));
