@@ -1,40 +1,43 @@
 {
  "checks": [
   {
-   "label": "The chart sits between the tide chart and 'Next 7 days', with a wind panel and a waves panel",
+   "label": "The chart sits between the tide chart and 'Next 7 days', with a wind panel, a waves panel and a wave energy panel",
    "pass": true,
    "detail": {
     "chart": true,
-    "title": "Wind and waves through the day",
+    "title": "Wind, waves and wave energy through the day",
     "panels": [
      "Wind (mph)",
-     "Waves (ft)"
+     "Waves (ft)",
+     "Wave energy (kW per m of shore)"
     ],
     "heading": "Tide and score through the day",
     "next": "Next 7 days",
-    "aria": "Wind speed and wave height through the day. Tap or hover for details."
+    "aria": "Wind speed, wave height and wave energy through the day, with sunrise and sunset. Tap or hover for details."
    }
   },
   {
-   "label": "Plotted wind, gust and wave points match the forecast at all 25 hour marks, to within 0.6 px of where the axis labels put them",
+   "label": "Plotted wind, gust, wave height and wave energy points match the forecast at all 25 hour marks, to within 0.6 px of where the axis labels put them",
    "pass": true,
    "detail": {
     "counts": {
      "wind": 25,
      "gust": 25,
-     "sea": 25
+     "sea": 25,
+     "energy": 25
     },
     "worstPx": {
      "wind": 0.04000000000000625,
      "gust": 0.040000000000020464,
      "sea": 0.040000000000020464,
+     "energy": 0.048944243916821506,
      "x": 0.05000000000001137
     },
-    "ticks": 10
+    "ticks": 15
    }
   },
   {
-   "label": "Best-time bands and dark hours line up with the time axis, in both panels",
+   "label": "Best-time bands and dark hours line up with the time axis, in all three panels",
    "pass": true,
    "detail": {
     "windows": 2,
@@ -44,22 +47,23 @@
    }
   },
   {
-   "label": "Hover shows the right clock time, wind speed, direction, gusts, wave height and period for five different hours, with a guide line and two dots",
+   "label": "Hover shows the right clock time, wind speed, direction, gusts, wave height, period and wave energy for five different hours, with a guide line and a dot on each of the three lines",
    "pass": true,
    "detail": {
     "reads": [
-     "3: ok 3:00 AM · wind 13 mph S, gusts 21 (windy) · waves 4.4 ft @ 10 s (moderate surf)",
-     "8: ok 8:00 AM · wind 17 mph SW, gusts 25 (very windy) · waves 6.4 ft @ 15 s (big surf)",
-     "13: ok 1:00 PM · wind 22 mph NW, gusts 30 (too windy) · waves 8.4 ft @ 11 s (dangerous surf)",
-     "17: ok 5:00 PM · wind 4 mph N, gusts 12 (breezy) · waves 3.2 ft @ 15 s (small surf)",
-     "22: ok 10:00 PM · wind 8 mph E, gusts 16 (breezy) · waves 5.2 ft @ 11 s (moderate surf)"
+     "3: ok 3:00 AM · wind 13 mph S, gusts 21 (windy) · waves 4.4 ft @ 10 s (moderate surf) · wave energy 8.8 kW/m (moderate)",
+     "8: ok 8:00 AM · wind 17 mph SW, gusts 25 (very windy) · waves 6.4 ft @ 15 s (big surf) · wave energy 28 kW/m (strong)",
+     "13: ok 1:00 PM · wind 22 mph NW, gusts 30 (too windy) · waves 8.4 ft @ 11 s (dangerous surf) · wave energy 35 kW/m (strong)",
+     "17: ok 5:00 PM · wind 4 mph N, gusts 12 (breezy) · waves 3.2 ft @ 15 s (small surf) · wave energy 7.0 kW/m (moderate)",
+     "22: ok 10:00 PM · wind 8 mph E, gusts 16 (breezy) · waves 5.2 ft @ 11 s (moderate surf) · wave energy 14 kW/m (moderate)"
     ],
     "guide": {
      "vis": "visible",
      "dots": [
       "visible",
       "visible"
-     ]
+     ],
+     "third": "visible"
     }
    }
   },
@@ -68,7 +72,7 @@
    "pass": true,
    "detail": {
     "vis": "hidden",
-    "text": "Tap or hover on the chart to see the wind and waves at any hour."
+    "text": "7:00 PM · wind 6 mph NE, gusts 14 (breezy) · waves 4.0 ft @ 8 s (moderate surf) · wave energy 5.8 kW/m (moderate)"
    }
   },
   {
@@ -157,6 +161,76 @@
    }
   },
   {
+   "label": "Wave energy follows the formula: 5 ft at 13 s is about 14.8 kW/m, doubling the height quadruples it, doubling the period doubles it, no period gives no figure, and the class words switch at 5, 20 and 50",
+   "pass": true,
+   "detail": {
+    "five13": 14.79480817313226,
+    "double": 59.17923269252904,
+    "longer": 29.58961634626452,
+    "noPeriod": null,
+    "none": null,
+    "words": [
+     "gentle",
+     "moderate",
+     "moderate",
+     "strong",
+     "strong",
+     "very powerful"
+    ],
+    "e0": 14.79480912
+   }
+  },
+  {
+   "label": "With 64 kW/m waves the 'Moderate', 'Strong' and 'Very powerful' lines are drawn at 5, 20 and 50 on the energy axis; with 1.5 kW/m waves only lines inside the scale appear",
+   "pass": true,
+   "detail": {
+    "big": {
+     "5": 417.25,
+     "20": 403,
+     "50": 374.5
+    },
+    "calm": {
+     "5": 384,
+     "20": null,
+     "50": null
+    }
+   }
+  },
+  {
+   "label": "Sunrise and sunset appear on the tide chart and on the wind chart: a dotted line and sun at the right time on the axis, the dark shading ends there, and the times match the Light figure",
+   "pass": true,
+   "detail": {
+    "light": "LIGHT Dusk Sunrise 7:20 AM · Sunset 4:53 PM",
+    "tide": [
+     "Sunrise 7:20 AM",
+     "Sunset 4:53 PM"
+    ],
+    "wind": [
+     "Sunrise 7:20 AM",
+     "Sunset 4:53 PM"
+    ]
+   }
+  },
+  {
+   "label": "The sunrise and sunset labels never touch another label or leave the chart, on the shortest and longest days and both equinoxes, on both charts",
+   "pass": true,
+   "detail": [
+    "2026-12-21: tide clear, wind clear",
+    "2027-03-20: tide clear, wind clear",
+    "2027-06-21: tide clear, wind clear",
+    "2027-09-22: tide clear, wind clear"
+   ]
+  },
+  {
+   "label": "The Conditions card's Surf figure includes the wave energy for the best window",
+   "pass": true,
+   "detail": {
+    "text": "SURF Small surf 3.2 ft @ 15 s · 7.0 kW/m wave energy · beach",
+    "h": 3.2,
+    "p": 15
+   }
+  },
+  {
    "label": "A sheltered spot shows only the wind panel and says ocean swell doesn't reach it",
    "pass": true,
    "detail": {
@@ -181,7 +255,7 @@
    "pass": true,
    "detail": {
     "chart": false,
-    "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season."
+    "text": "Wind, waves and wave energy through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.  Sunrise 7:17 AM · Sunset 5:28 PM"
    }
   },
   {
@@ -224,7 +298,7 @@
    }
   },
   {
-   "label": "The glossary explains swell, surf, wave period and gusts, and says how this page's surf figure relates to swell",
+   "label": "The glossary explains swell, surf, wave period, wave energy and gusts, and says how this page's surf figure relates to swell",
    "pass": true,
    "detail": {
     "summary": "Tide, wind and wave words explained",
@@ -239,10 +313,12 @@
      "Swell",
      "Surf",
      "Wave period",
+     "Wave energy",
      "Gusts"
     ],
     "surf": "The waves breaking at the shore: swell plus any local wind waves, shaped by the beach, jetty or pier. The surf figure on this page is the total wave height from a marine forecast, so it counts swell and wind waves together.",
-    "swell": "Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell."
+    "swell": "Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell.",
+    "energy": "The power the waves carry, in kilowatts per meter of wave crest (kW/m). It grows with the square of the height and in direct proportion to the period, so a 6 ft wave carries four times the energy of a 3 ft wave, and long swell carries far more than short chop of the same height. Under 5 is gentle, 5 to 20 moderate, 20 to 50 strong, over 50 very powerful."
    }
   },
   {
@@ -254,12 +330,12 @@
    ]
   },
   {
-   "label": "Phone (390 px): with no forecast the card explains why; with a forecast the chart scrolls inside its card and the page doesn't scroll sideways",
+   "label": "Phone (390 px): with no forecast the card explains why and still gives sunrise and sunset; with a forecast the chart scrolls inside its card and the page doesn't scroll sideways",
    "pass": true,
    "detail": {
     "none": {
      "chart": false,
-     "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.",
+     "text": "Wind, waves and wave energy through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.  Sunrise 7:24 AM · Sunset 4:54 PM",
      "scrollWidth": 390
     },
     "withData": {
@@ -285,28 +361,31 @@
   },
   "shape": {
    "chart": true,
-   "title": "Wind and waves through the day",
+   "title": "Wind, waves and wave energy through the day",
    "panels": [
     "Wind (mph)",
-    "Waves (ft)"
+    "Waves (ft)",
+    "Wave energy (kW per m of shore)"
    ],
    "heading": "Tide and score through the day",
    "next": "Next 7 days",
-   "aria": "Wind speed and wave height through the day. Tap or hover for details."
+   "aria": "Wind speed, wave height and wave energy through the day, with sunrise and sunset. Tap or hover for details."
   },
   "geometry": {
    "counts": {
     "wind": 25,
     "gust": 25,
-    "sea": 25
+    "sea": 25,
+    "energy": 25
    },
    "worstPx": {
     "wind": 0.04000000000000625,
     "gust": 0.040000000000020464,
     "sea": 0.040000000000020464,
+    "energy": 0.048944243916821506,
     "x": 0.05000000000001137
    },
-   "ticks": 10
+   "ticks": 15
   },
   "shade": {
    "windows": 2,
@@ -319,27 +398,27 @@
     {
      "h": 3,
      "ok": true,
-     "text": "3:00 AM · wind 13 mph S, gusts 21 (windy) · waves 4.4 ft @ 10 s (moderate surf)"
+     "text": "3:00 AM · wind 13 mph S, gusts 21 (windy) · waves 4.4 ft @ 10 s (moderate surf) · wave energy 8.8 kW/m (moderate)"
     },
     {
      "h": 8,
      "ok": true,
-     "text": "8:00 AM · wind 17 mph SW, gusts 25 (very windy) · waves 6.4 ft @ 15 s (big surf)"
+     "text": "8:00 AM · wind 17 mph SW, gusts 25 (very windy) · waves 6.4 ft @ 15 s (big surf) · wave energy 28 kW/m (strong)"
     },
     {
      "h": 13,
      "ok": true,
-     "text": "1:00 PM · wind 22 mph NW, gusts 30 (too windy) · waves 8.4 ft @ 11 s (dangerous surf)"
+     "text": "1:00 PM · wind 22 mph NW, gusts 30 (too windy) · waves 8.4 ft @ 11 s (dangerous surf) · wave energy 35 kW/m (strong)"
     },
     {
      "h": 17,
      "ok": true,
-     "text": "5:00 PM · wind 4 mph N, gusts 12 (breezy) · waves 3.2 ft @ 15 s (small surf)"
+     "text": "5:00 PM · wind 4 mph N, gusts 12 (breezy) · waves 3.2 ft @ 15 s (small surf) · wave energy 7.0 kW/m (moderate)"
     },
     {
      "h": 22,
      "ok": true,
-     "text": "10:00 PM · wind 8 mph E, gusts 16 (breezy) · waves 5.2 ft @ 11 s (moderate surf)"
+     "text": "10:00 PM · wind 8 mph E, gusts 16 (breezy) · waves 5.2 ft @ 11 s (moderate surf) · wave energy 14 kW/m (moderate)"
     }
    ],
    "guide": {
@@ -347,11 +426,12 @@
     "dots": [
      "visible",
      "visible"
-    ]
+    ],
+    "third": "visible"
    },
    "after": {
     "vis": "hidden",
-    "text": "Tap or hover on the chart to see the wind and waves at any hour."
+    "text": "7:00 PM · wind 6 mph NE, gusts 14 (breezy) · waves 4.0 ft @ 8 s (moderate surf) · wave energy 5.8 kW/m (moderate)"
    }
   },
   "marks": [
@@ -427,6 +507,98 @@
     "legend": false
    }
   },
+  "energy": {
+   "known": {
+    "five13": 14.79480817313226,
+    "double": 59.17923269252904,
+    "longer": 29.58961634626452,
+    "noPeriod": null,
+    "none": null,
+    "words": [
+     "gentle",
+     "moderate",
+     "moderate",
+     "strong",
+     "strong",
+     "very powerful"
+    ]
+   },
+   "expected": 14.79480912
+  },
+  "energyClasses": {
+   "big": {
+    "5": 417.25,
+    "20": 403,
+    "50": 374.5
+   },
+   "calm": {
+    "5": 384,
+    "20": null,
+    "50": null
+   }
+  },
+  "sun": {
+   "light": "LIGHT Dusk Sunrise 7:20 AM · Sunset 4:53 PM",
+   "tide": [
+    "Sunrise 7:20 AM",
+    "Sunset 4:53 PM"
+   ],
+   "wind": [
+    "Sunrise 7:20 AM",
+    "Sunset 4:53 PM"
+   ]
+  },
+  "labelOverlap": [
+   {
+    "date": "2026-12-21",
+    "tide": {
+     "texts": 26,
+     "bad": []
+    },
+    "wind": {
+     "texts": 53,
+     "bad": []
+    }
+   },
+   {
+    "date": "2027-03-20",
+    "tide": {
+     "texts": 25,
+     "bad": []
+    },
+    "wind": {
+     "texts": 53,
+     "bad": []
+    }
+   },
+   {
+    "date": "2027-06-21",
+    "tide": {
+     "texts": 23,
+     "bad": []
+    },
+    "wind": {
+     "texts": 53,
+     "bad": []
+    }
+   },
+   {
+    "date": "2027-09-22",
+    "tide": {
+     "texts": 24,
+     "bad": []
+    },
+    "wind": {
+     "texts": 53,
+     "bad": []
+    }
+   }
+  ],
+  "fact": {
+   "text": "SURF Small surf 3.2 ft @ 15 s · 7.0 kW/m wave energy · beach",
+   "h": 3.2,
+   "p": 15
+  },
   "sheltered": {
    "name": "Crescent City Harbor",
    "wind": true,
@@ -441,7 +613,7 @@
   },
   "far": {
    "chart": false,
-   "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season."
+   "text": "Wind, waves and wave energy through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.  Sunrise 7:17 AM · Sunset 5:28 PM"
   },
   "clockChange": {
    "spring": {
@@ -491,10 +663,12 @@
     "Swell",
     "Surf",
     "Wave period",
+    "Wave energy",
     "Gusts"
    ],
    "surf": "The waves breaking at the shore: swell plus any local wind waves, shaped by the beach, jetty or pier. The surf figure on this page is the total wave height from a marine forecast, so it counts swell and wind waves together.",
-   "swell": "Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell."
+   "swell": "Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell.",
+   "energy": "The power the waves carry, in kilowatts per meter of wave crest (kW/m). It grows with the square of the height and in direct proportion to the period, so a 6 ft wave carries four times the energy of a 3 ft wave, and long swell carries far more than short chop of the same height. Under 5 is gentle, 5 to 20 moderate, 20 to 50 strong, over 50 very powerful."
   },
   "colors": [
    {
@@ -535,7 +709,7 @@
   "phone": {
    "none": {
     "chart": false,
-    "text": "Wind and waves through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.",
+    "text": "Wind, waves and wave energy through the day PST  No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season.  Sunrise 7:24 AM · Sunset 4:54 PM",
     "scrollWidth": 390
    },
    "withData": {

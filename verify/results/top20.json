@@ -4,14 +4,14 @@
    "label": "Top 20: exactly 20 distinct spots, ranked 1 to 20 with scores that never go up, in the same order as the page's own scores",
    "pass": true,
    "detail": {
-    "title": "Top 20 spots on Sat, Dec 19",
+    "title": "Top 20 spots on Mon, Dec 21",
     "count": 20,
     "firstFive": [
-     "1. Marshall 89",
-     "2. Nick's Cove 89",
-     "3. Heart's Desire Beach 88",
-     "4. Bolinas Beach 88",
-     "5. Chicken Ranch Beach 88"
+     "1. Spud Point Marina 88",
+     "2. Bodega Bay 88",
+     "3. Dillon Beach 88",
+     "4. Pacifica Pier 88",
+     "5. Campbell Cove 88"
     ]
    }
   },
@@ -33,8 +33,8 @@
      "Samoa Dunes",
      "King Salmon"
     ],
-    "twentieth": 83,
-    "nextBest": 83
+    "twentieth": 87,
+    "nextBest": 87
    }
   },
   {
@@ -59,12 +59,12 @@
    "detail": {
     "button": "Show all 52 spots",
     "rowsAll": 52,
-    "titleAll": "Best spots on Sat, Dec 19",
+    "titleAll": "Best spots on Mon, Dec 21",
     "buttonAll": "Show the top 20 only",
     "distinct": 52,
     "sorted": true,
     "rowsBack": 20,
-    "titleBack": "Top 20 spots on Sat, Dec 19"
+    "titleBack": "Top 20 spots on Mon, Dec 21"
    }
   },
   {
@@ -74,8 +74,8 @@
     "spots": 61,
     "unique": 61,
     "sameStation": true,
-    "galeAtSantaCruz": 24,
-    "calmAtCapitola": 79
+    "galeAtSantaCruz": 26,
+    "calmAtCapitola": 87
    }
   },
   {
@@ -91,8 +91,8 @@
    "label": "Wind and surf: with every spot forecast, the list mixes favorites and built-in places and the 'still checking' note is gone",
    "pass": true,
    "detail": {
-    "fromFavorites": 3,
-    "fromBuiltIn": 17,
+    "fromFavorites": 9,
+    "fromBuiltIn": 11,
     "note": "Not listed: 9 closed by CDFW's domoic acid delay."
    }
   },
@@ -100,8 +100,8 @@
    "label": "Wind and surf move the ranking: a 30 mph gale drops the top spot out of first place, and 12 ft surf pushes every open beach out of the top 20",
    "pass": true,
    "detail": {
-    "gale": "marshall-tomales-bay went from 1 to off the list",
-    "beachesInTop20Calm": 11,
+    "gale": "at-38327n-123058w-s9415625-spud-point-marina went from 1 to off the list",
+    "beachesInTop20Calm": 8,
     "beachesInTop20BigSurf": 0
    }
   },
@@ -109,9 +109,9 @@
    "label": "Pinchy's pick is the same spot as number 1 in the list",
    "pass": true,
    "detail": {
-    "bubble": "marshall-tomales-bay",
-    "first": "marshall-tomales-bay",
-    "text": "PINCHY'S PICK SATURDAY Marshall, Tomales Bay · 6:20–8:20 AM · score 89"
+    "bubble": "at-38327n-123058w-s9415625-spud-point-marina",
+    "first": "at-38327n-123058w-s9415625-spud-point-marina",
+    "text": "PINCHY'S PICK MONDAY Spud Point Marina, Bodega Bay · 6:30–8:30 AM · score 88"
    }
   },
   {
@@ -124,7 +124,7 @@
     "mendocinoChip": 5,
     "mendocinoRows": 5,
     "mendocinoOnly": true,
-    "title": "Best spots on Sat, Dec 19"
+    "title": "Best spots on Mon, Dec 21"
    }
   },
   {
@@ -137,7 +137,7 @@
     "panelRows": [
      "Doran Beach"
     ],
-    "title": "Best spots on Sat, Dec 19"
+    "title": "Best spots on Mon, Dec 21"
    }
   },
   {
@@ -145,9 +145,9 @@
    "pass": true,
    "detail": {
     "star": {
-     "slug": "at-38199n-122923w-s9415396-nick-s-cove",
+     "slug": "at-38327n-123058w-s9415625-spud-point-marina",
      "saved": [
-      "at-38199n-122923w-s9415396-nick-s-cove"
+      "at-38327n-123058w-s9415625-spud-point-marina"
      ],
      "chip": [
       "All61 spots",
@@ -160,7 +160,7 @@
     },
     "star2": {
      "rows": [
-      "at-38199n-122923w-s9415396-nick-s-cove"
+      "at-38327n-123058w-s9415625-spud-point-marina"
      ],
      "listedOnce": 1
     },
@@ -175,11 +175,11 @@
    "label": "Tapping a favorite opens it and scrolls up to its details",
    "pass": true,
    "detail": {
-    "sel": "marshall-tomales-bay",
+    "sel": "bodega-bay-bodega-harbor-entrance",
     "place": false,
-    "name": "Marshall",
+    "name": "Bodega Bay",
     "eyebrow": "Marin & Sonoma · Dungeness",
-    "hash": "marshall-tomales-bay",
+    "hash": "bodega-bay-bodega-harbor-entrance",
     "detailTop": 0
    }
   },
@@ -187,11 +187,11 @@
    "label": "Tapping a built-in beach or pier opens it, labels it 'Beach or pier', updates the link and scrolls up",
    "pass": true,
    "detail": {
-    "sel": "at-38199n-122923w-s9415396-nick-s-cove",
+    "sel": "at-38327n-123058w-s9415625-spud-point-marina",
     "place": true,
-    "name": "Nick's Cove",
+    "name": "Spud Point Marina",
     "eyebrow": "Beach or pier · Marin & Sonoma · Dungeness",
-    "hash": "at-38199n-122923w-s9415396-nick-s-cove",
+    "hash": "at-38327n-123058w-s9415625-spud-point-marina",
     "detailTop": 0,
     "via": "top"
    }
@@ -237,129 +237,129 @@
  ],
  "info": {
   "tidesOnly": {
-   "title": "Top 20 spots on Sat, Dec 19",
+   "title": "Top 20 spots on Mon, Dec 21",
    "note": "Not listed: 9 closed by CDFW's domoic acid delay. Scores use tides, light and season only, because the wind and surf forecasts aren't available.",
    "more": "Show all 52 spots",
    "rows": [
     {
-     "slug": "marshall-tomales-bay",
+     "slug": "at-38327n-123058w-s9415625-spud-point-marina",
      "rank": 1,
-     "name": "Marshall",
-     "score": 89
+     "name": "Spud Point Marina",
+     "score": 88
     },
     {
-     "slug": "at-38199n-122923w-s9415396-nick-s-cove",
+     "slug": "bodega-bay-bodega-harbor-entrance",
      "rank": 2,
-     "name": "Nick's Cove",
-     "score": 89
+     "name": "Bodega Bay",
+     "score": 88
     },
     {
-     "slug": "at-38131n-122893w-s9415320-heart-s-desire-beach",
+     "slug": "at-38250n-122966w-s9415469-dillon-beach",
      "rank": 3,
-     "name": "Heart's Desire Beach",
+     "name": "Dillon Beach",
      "score": 88
     },
     {
-     "slug": "at-37907n-122683w-s9414958-bolinas-beach",
+     "slug": "pacifica-pier-pacifica",
      "rank": 4,
-     "name": "Bolinas Beach",
+     "name": "Pacifica Pier",
      "score": 88
     },
     {
-     "slug": "at-38110n-122864w-s9415228-chicken-ranch-beach",
+     "slug": "at-38306n-123059w-s9415625-campbell-cove",
      "rank": 5,
-     "name": "Chicken Ranch Beach",
+     "name": "Campbell Cove",
      "score": 88
     },
     {
-     "slug": "at-38108n-122843w-s9415228-millerton-point",
+     "slug": "at-38313n-123042w-s9415625-doran-beach",
      "rank": 6,
-     "name": "Millerton Point",
+     "name": "Doran Beach",
      "score": 88
     },
     {
-     "slug": "at-37900n-122644w-s9414958-stinson-beach",
+     "slug": "at-38351n-123068w-s9415625-salmon-creek-beach",
      "rank": 7,
-     "name": "Stinson Beach",
-     "score": 88
-    },
-    {
-     "slug": "at-37827n-122490w-s9414806-kirby-cove",
-     "rank": 8,
-     "name": "Kirby Cove",
+     "name": "Salmon Creek Beach",
      "score": 88
     },
     {
      "slug": "lawson-s-landing-tomales-bay",
-     "rank": 9,
+     "rank": 8,
      "name": "Lawson's Landing",
+     "score": 88
+    },
+    {
+     "slug": "noyo-harbor-fort-bragg",
+     "rank": 9,
+     "name": "Noyo Harbor",
      "score": 87
     },
     {
-     "slug": "at-38250n-122966w-s9415469-dillon-beach",
+     "slug": "point-arena-pier-arena-cove",
      "rank": 10,
-     "name": "Dillon Beach",
+     "name": "Point Arena Pier",
      "score": 87
     },
     {
-     "slug": "at-37794n-122484w-s9414290-baker-beach",
+     "slug": "at-39226n-123769w-sTWC0777-albion-river",
      "rank": 11,
-     "name": "Baker Beach",
-     "score": 86
+     "name": "Albion River",
+     "score": 87
     },
     {
-     "slug": "at-37609n-122496w-s9414413-rockaway-beach",
+     "slug": "capitola-wharf-capitola",
      "rank": 12,
-     "name": "Rockaway Beach",
-     "score": 86
+     "name": "Capitola Wharf",
+     "score": 87
     },
     {
-     "slug": "at-37629n-122495w-s9414413-sharp-park-beach",
+     "slug": "at-38443n-123127w-s9416024-goat-rock-beach",
      "rank": 13,
-     "name": "Sharp Park Beach",
-     "score": 86
+     "name": "Goat Rock Beach",
+     "score": 87
     },
     {
-     "slug": "at-41745n-124198w-s9419750-b-street-pier",
+     "slug": "ocean-beach-san-francisco",
      "rank": 14,
-     "name": "B Street Pier",
-     "score": 85
+     "name": "Ocean Beach",
+     "score": 87
     },
     {
-     "slug": "crescent-city-harbor-crescent-city",
+     "slug": "santa-cruz-wharf-santa-cruz",
      "rank": 15,
-     "name": "Crescent City Harbor",
-     "score": 85
+     "name": "Santa Cruz Wharf",
+     "score": 87
     },
     {
-     "slug": "at-41869n-124213w-s9419945-kellogg-beach",
+     "slug": "at-39274n-123792w-sTWC0777-van-damme-state-park",
      "rank": 16,
-     "name": "Kellogg Beach",
-     "score": 85
+     "name": "Van Damme State Park",
+     "score": 87
     },
     {
-     "slug": "at-41544n-124081w-s9419750-klamath-river-mouth",
+     "slug": "at-37788n-122491w-s9414275-china-beach",
      "rank": 17,
-     "name": "Klamath River Mouth",
-     "score": 84
+     "name": "China Beach",
+     "score": 87
     },
     {
-     "slug": "at-37860n-122577w-s9414906-muir-beach",
+     "slug": "at-37713n-122503w-s9414275-fort-funston",
      "rank": 18,
-     "name": "Muir Beach",
-     "score": 84
+     "name": "Fort Funston",
+     "score": 87
     },
     {
-     "slug": "at-37832n-122537w-s9414906-rodeo-beach",
+     "slug": "at-37786n-122506w-s9414275-mile-rock-beach",
      "rank": 19,
-     "name": "Rodeo Beach",
-     "score": 84
+     "name": "Mile Rock Beach",
+     "score": 87
     },
     {
-     "slug": "at-38327n-123058w-s9415625-spud-point-marina",
+     "slug": "pillar-point-harbor-half-moon-bay",
      "rank": 20,
-     "name": "Spud Point Marina",
-     "score": 83
+     "name": "Pillar Point Harbor",
+     "score": 87
     }
    ],
    "truth": {
@@ -368,26 +368,26 @@
     "builtIn": 45,
     "open": 52,
     "expected": [
-     "marshall-tomales-bay",
-     "at-38199n-122923w-s9415396-nick-s-cove",
-     "at-38131n-122893w-s9415320-heart-s-desire-beach",
-     "at-37907n-122683w-s9414958-bolinas-beach",
-     "at-38110n-122864w-s9415228-chicken-ranch-beach",
-     "at-38108n-122843w-s9415228-millerton-point",
-     "at-37900n-122644w-s9414958-stinson-beach",
-     "at-37827n-122490w-s9414806-kirby-cove",
-     "lawson-s-landing-tomales-bay",
+     "at-38327n-123058w-s9415625-spud-point-marina",
+     "bodega-bay-bodega-harbor-entrance",
      "at-38250n-122966w-s9415469-dillon-beach",
-     "at-37794n-122484w-s9414290-baker-beach",
-     "at-37609n-122496w-s9414413-rockaway-beach",
-     "at-37629n-122495w-s9414413-sharp-park-beach",
-     "at-41745n-124198w-s9419750-b-street-pier",
-     "crescent-city-harbor-crescent-city",
-     "at-41869n-124213w-s9419945-kellogg-beach",
-     "at-41544n-124081w-s9419750-klamath-river-mouth",
-     "at-37860n-122577w-s9414906-muir-beach",
-     "at-37832n-122537w-s9414906-rodeo-beach",
-     "at-38327n-123058w-s9415625-spud-point-marina"
+     "pacifica-pier-pacifica",
+     "at-38306n-123059w-s9415625-campbell-cove",
+     "at-38313n-123042w-s9415625-doran-beach",
+     "at-38351n-123068w-s9415625-salmon-creek-beach",
+     "lawson-s-landing-tomales-bay",
+     "noyo-harbor-fort-bragg",
+     "point-arena-pier-arena-cove",
+     "at-39226n-123769w-sTWC0777-albion-river",
+     "capitola-wharf-capitola",
+     "at-38443n-123127w-s9416024-goat-rock-beach",
+     "ocean-beach-san-francisco",
+     "santa-cruz-wharf-santa-cruz",
+     "at-39274n-123792w-sTWC0777-van-damme-state-park",
+     "at-37788n-122491w-s9414275-china-beach",
+     "at-37713n-122503w-s9414275-fort-funston",
+     "at-37786n-122506w-s9414275-mile-rock-beach",
+     "pillar-point-harbor-half-moon-bay"
     ],
     "notEligible": [
      "trinidad-pier-trinidad",
@@ -400,8 +400,8 @@
      "at-40768n-124222w-s9418767-samoa-dunes",
      "at-40739n-124219w-s9418723-king-salmon"
     ],
-    "twentieth": 83,
-    "nextBest": 83,
+    "twentieth": 87,
+    "nextBest": 87,
     "closureNames": [
      "Trinidad Pier",
      "Woodley Island",
@@ -425,19 +425,19 @@
   "showAll": {
    "button": "Show all 52 spots",
    "rowsAll": 52,
-   "titleAll": "Best spots on Sat, Dec 19",
+   "titleAll": "Best spots on Mon, Dec 21",
    "buttonAll": "Show the top 20 only",
    "distinct": 52,
    "sorted": true,
    "rowsBack": 20,
-   "titleBack": "Top 20 spots on Sat, Dec 19"
+   "titleBack": "Top 20 spots on Mon, Dec 21"
   },
   "ids": {
    "spots": 61,
    "unique": 61,
    "sameStation": true,
-   "galeAtSantaCruz": 24,
-   "calmAtCapitola": 79
+   "galeAtSantaCruz": 26,
+   "calmAtCapitola": 87
   },
   "partial": {
    "favorites": [
@@ -460,74 +460,74 @@
    ],
    "loading": {
     "names": [
-     "marshall-tomales-bay",
-     "lawson-s-landing-tomales-bay",
-     "crescent-city-harbor-crescent-city",
-     "point-arena-pier-arena-cove",
-     "noyo-harbor-fort-bragg",
      "bodega-bay-bodega-harbor-entrance",
-     "drakes-beach-point-reyes",
      "pacifica-pier-pacifica",
-     "pillar-point-harbor-half-moon-bay",
+     "lawson-s-landing-tomales-bay",
+     "noyo-harbor-fort-bragg",
+     "point-arena-pier-arena-cove",
      "capitola-wharf-capitola",
+     "ocean-beach-san-francisco",
      "santa-cruz-wharf-santa-cruz",
-     "ocean-beach-san-francisco"
+     "pillar-point-harbor-half-moon-bay",
+     "crescent-city-harbor-crescent-city",
+     "drakes-beach-point-reyes",
+     "marshall-tomales-bay"
     ],
     "note": "Not listed: 9 closed by CDFW's domoic acid delay. Still checking wind and surf at 40 more spots…"
    },
    "done": {
     "names": [
-     "marshall-tomales-bay",
-     "lawson-s-landing-tomales-bay",
-     "crescent-city-harbor-crescent-city",
-     "point-arena-pier-arena-cove",
-     "noyo-harbor-fort-bragg",
      "bodega-bay-bodega-harbor-entrance",
-     "drakes-beach-point-reyes",
      "pacifica-pier-pacifica",
-     "pillar-point-harbor-half-moon-bay",
+     "lawson-s-landing-tomales-bay",
+     "noyo-harbor-fort-bragg",
+     "point-arena-pier-arena-cove",
      "capitola-wharf-capitola",
+     "ocean-beach-san-francisco",
      "santa-cruz-wharf-santa-cruz",
-     "ocean-beach-san-francisco"
+     "pillar-point-harbor-half-moon-bay",
+     "crescent-city-harbor-crescent-city",
+     "drakes-beach-point-reyes",
+     "marshall-tomales-bay"
     ],
     "note": "Not listed: 9 closed by CDFW's domoic acid delay. 40 spots are left out because their wind or surf forecast isn't available right now."
    }
   },
   "mixed": {
    "calmList": [
-    "marshall-tomales-bay",
-    "at-38199n-122923w-s9415396-nick-s-cove",
-    "at-38131n-122893w-s9415320-heart-s-desire-beach",
-    "at-37907n-122683w-s9414958-bolinas-beach",
-    "at-38110n-122864w-s9415228-chicken-ranch-beach",
-    "at-38108n-122843w-s9415228-millerton-point",
-    "at-37900n-122644w-s9414958-stinson-beach",
-    "at-37827n-122490w-s9414806-kirby-cove",
-    "lawson-s-landing-tomales-bay",
+    "at-38327n-123058w-s9415625-spud-point-marina",
+    "bodega-bay-bodega-harbor-entrance",
     "at-38250n-122966w-s9415469-dillon-beach",
-    "at-37794n-122484w-s9414290-baker-beach",
-    "at-37609n-122496w-s9414413-rockaway-beach",
-    "at-37629n-122495w-s9414413-sharp-park-beach",
-    "at-41745n-124198w-s9419750-b-street-pier",
-    "crescent-city-harbor-crescent-city",
-    "at-41869n-124213w-s9419945-kellogg-beach",
-    "at-41544n-124081w-s9419750-klamath-river-mouth",
-    "at-37860n-122577w-s9414906-muir-beach",
-    "at-37832n-122537w-s9414906-rodeo-beach",
-    "at-38327n-123058w-s9415625-spud-point-marina"
+    "pacifica-pier-pacifica",
+    "at-38306n-123059w-s9415625-campbell-cove",
+    "at-38313n-123042w-s9415625-doran-beach",
+    "at-38351n-123068w-s9415625-salmon-creek-beach",
+    "lawson-s-landing-tomales-bay",
+    "noyo-harbor-fort-bragg",
+    "point-arena-pier-arena-cove",
+    "at-39226n-123769w-sTWC0777-albion-river",
+    "capitola-wharf-capitola",
+    "at-38443n-123127w-s9416024-goat-rock-beach",
+    "ocean-beach-san-francisco",
+    "santa-cruz-wharf-santa-cruz",
+    "at-39274n-123792w-sTWC0777-van-damme-state-park",
+    "at-37788n-122491w-s9414275-china-beach",
+    "at-37713n-122503w-s9414275-fort-funston",
+    "at-37786n-122506w-s9414275-mile-rock-beach",
+    "pillar-point-harbor-half-moon-bay"
    ],
    "note": "Not listed: 9 closed by CDFW's domoic acid delay.",
-   "victim": "marshall-tomales-bay",
+   "victim": "at-38327n-123058w-s9415625-spud-point-marina",
    "victimAfterGale": -1,
    "roughBeachesListed": 0,
-   "roughBeachesCalm": 11,
-   "fromBuiltIn": 17,
-   "fromFavorites": 3
+   "roughBeachesCalm": 8,
+   "fromBuiltIn": 11,
+   "fromFavorites": 9
   },
   "pick": {
-   "bubble": "marshall-tomales-bay",
-   "first": "marshall-tomales-bay",
-   "text": "PINCHY'S PICK SATURDAY Marshall, Tomales Bay · 6:20–8:20 AM · score 89"
+   "bubble": "at-38327n-123058w-s9415625-spud-point-marina",
+   "first": "at-38327n-123058w-s9415625-spud-point-marina",
+   "text": "PINCHY'S PICK MONDAY Spud Point Marina, Bodega Bay · 6:30–8:30 AM · score 88"
   },
   "chips": {
    "all": 61,
@@ -536,7 +536,7 @@
    "mendocinoChip": 5,
    "mendocinoRows": 5,
    "mendocinoOnly": true,
-   "title": "Best spots on Sat, Dec 19"
+   "title": "Best spots on Mon, Dec 21"
   },
   "search": {
    "rows": [
@@ -545,13 +545,13 @@
    "panelRows": [
     "Doran Beach"
    ],
-   "title": "Best spots on Sat, Dec 19"
+   "title": "Best spots on Mon, Dec 21"
   },
   "star": {
    "star": {
-    "slug": "at-38199n-122923w-s9415396-nick-s-cove",
+    "slug": "at-38327n-123058w-s9415625-spud-point-marina",
     "saved": [
-     "at-38199n-122923w-s9415396-nick-s-cove"
+     "at-38327n-123058w-s9415625-spud-point-marina"
     ],
     "chip": [
      "All61 spots",
@@ -564,7 +564,7 @@
    },
    "star2": {
     "rows": [
-     "at-38199n-122923w-s9415396-nick-s-cove"
+     "at-38327n-123058w-s9415625-spud-point-marina"
     ],
     "listedOnce": 1
    },
@@ -576,19 +576,19 @@
   },
   "clicks": {
    "fav": {
-    "sel": "marshall-tomales-bay",
+    "sel": "bodega-bay-bodega-harbor-entrance",
     "place": false,
-    "name": "Marshall",
+    "name": "Bodega Bay",
     "eyebrow": "Marin & Sonoma · Dungeness",
-    "hash": "marshall-tomales-bay",
+    "hash": "bodega-bay-bodega-harbor-entrance",
     "detailTop": 0
    },
    "bi": {
-    "sel": "at-38199n-122923w-s9415396-nick-s-cove",
+    "sel": "at-38327n-123058w-s9415625-spud-point-marina",
     "place": true,
-    "name": "Nick's Cove",
+    "name": "Spud Point Marina",
     "eyebrow": "Beach or pier · Marin & Sonoma · Dungeness",
-    "hash": "at-38199n-122923w-s9415396-nick-s-cove",
+    "hash": "at-38327n-123058w-s9415625-spud-point-marina",
     "detailTop": 0,
     "via": "top"
    }

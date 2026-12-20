@@ -262,6 +262,7 @@ dl.gloss dd { margin: 0; color: var(--muted); }
 .listmore { padding: 10px 14px; display: flex; justify-content: center; border-top: 1px solid var(--line); }
 .wnote { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); max-width: 80ch; }
 .legend .dash { height: 0; border-top: 2px dashed var(--windc); background: none; }
+.legend .dot { height: 0; border-top: 2px dotted var(--warm); background: none; }
 footer { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; max-width: 90ch; }
 footer a { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { .row, .day, .chip, .btn { transition: background-color .15s, border-color .15s; } }
@@ -1193,7 +1194,19 @@ function renderList() {
 }
 
 /* ---------- render: detail ---------- */
-const CH = { W: 720, H: 270, L: 38, R: 12, T: 34, B: 40 };
+const CH = { W: 720, H: 282, L: 38, R: 12, T: 46, B: 40 };      // T leaves two label rows above the plot: sunrise and sunset, then the best windows
+// Sunrise and sunset on a chart: a dotted line through the plot, a small sun at its top and the time beside it (inside the daylight hours).
+function sunMarks(dd, x, top, bottom, labelY) {
+  let g = "";
+  [[dd.sun.rise, "Sunrise", "start", 9], [dd.sun.set, "Sunset", "end", -9]].forEach(([t, name, anchor, dx]) => {
+    if (!(t > dd.start && t < dd.end)) return;
+    const px = x(t).toFixed(1);
+    g += `<line class="sunline" x1="${px}" x2="${px}" y1="${top}" y2="${bottom}" stroke="var(--warm)" stroke-width="1.4" stroke-dasharray="1.5 3.5" stroke-linecap="round"/>`;
+    g += `<circle cx="${px}" cy="${labelY - 4}" r="3.8" fill="var(--sun)" stroke="var(--warm)" stroke-width="1.3"/>`;
+    g += `<text class="suntext" x="${(+px + dx).toFixed(1)}" y="${labelY}" text-anchor="${anchor}">${name} ${fmtTime(t, dd.s.tz)}</text>`;
+  });
+  return g;
+}
 function chartSvg(dd) {
   const s = dd.s, { W, H, L, R, T, B } = CH, ph = H - T - B;
   const span = dd.end - dd.start;
@@ -1216,6 +1229,7 @@ function chartSvg(dd) {
     if (i && Math.abs(lx[1] - lx[0]) < 130) return;
     g += `<text x="${(x(w.start) + x(w.end)) / 2}" y="${T - 12}" text-anchor="middle" style="fill:var(--accent);font-weight:500">${i ? "Also good" : "Best"} · ${w.score}</text>`;
   });
+  g += sunMarks(dd, x, T, T + ph + 15, 11);
   const pts = dd.samples.map(p => `${x(p.t).toFixed(1)},${y(p.ft).toFixed(1)}`);
   g += `<path d="M${pts[0]}L${pts.join("L")}L${x(dd.samples.at(-1).t)},${T + ph}L${L},${T + ph}Z" fill="var(--water)" opacity=".14"/>`;
   g += `<path d="M${pts.join("L")}" fill="none" stroke="var(--water)" stroke-width="2.2" stroke-linejoin="round"/>`;
@@ -1274,12 +1288,17 @@ function hideGuide() {
   if ($("readout") && state.sel) $("readout").innerHTML = defaultReadout(dayData(state.sel, state.ymd));
 }
 
-/* ---------- wind and waves through the day ---------- */
-const WCH = { W: 720, L: 38, R: 12, T1: 26, H1: 112, GAP: 58, H2: 104 };
+/* ---------- wind, waves and wave energy through the day ---------- */
+const WCH = { W: 720, L: 38, R: 12, T1: 26, H1: 112, GAP: 58, H2: 104, GAP3: 46, H3: 76 };
+// Wave power in kilowatts per meter of wave crest: 0.49 × height² (m) × period (s), the deep-water formula, from the same height and period the surf score uses.
+const WAVE_KW = 0.49;
+const waveEnergy = x => x && x.p > 0 ? WAVE_KW * (x.h / FT) ** 2 * x.p : null;
+const energyWord = e => e < 5 ? "gentle" : e < 20 ? "moderate" : e < 50 ? "strong" : "very powerful";
+const energyText = e => `${e < 10 ? e.toFixed(1) : Math.round(e)} kW/m`;
 // Hourly wind and (for spots open to the ocean) wave forecasts for one day: one point per clock hour, from midnight to the next midnight.
 function windPoints(dd) {
   const n = Math.round((dd.end - dd.start) / 3600e3), pts = [];
-  for (let h = 0; h <= n; h++) { const t = dd.start + h * 3600e3; pts.push({ t, wx: wxAt(dd.s, t), sea: dd.exposed ? surfAt(dd.s, t) : null }); }
+  for (let h = 0; h <= n; h++) { const t = dd.start + h * 3600e3, sea = dd.exposed ? surfAt(dd.s, t) : null; pts.push({ t, wx: wxAt(dd.s, t), sea, en: waveEnergy(sea) }); }
   return pts;
 }
 // Wave heights where this kind of spot starts to lose points to surf, and where it loses 40% or more. Read from surfFactor itself so the chart can't drift from the score.
@@ -1292,7 +1311,10 @@ const longSwell = x => !!x && x.p >= 14 && x.h >= 5;      // the long-period swe
 function windReadout(dd, p) {
   let t = `<b>${fmtTime(p.t, dd.s.tz)}</b>`;
   t += p.wx ? ` · wind ${wxText(p.wx)} (${windWord(p.wx).toLowerCase()})` : " · no wind forecast";
-  if (dd.exposed) t += p.sea ? ` · waves ${surfText(p.sea)} (${surfWord(p.sea).toLowerCase()})` : " · no wave forecast";
+  if (dd.exposed) {
+    t += p.sea ? ` · waves ${surfText(p.sea)} (${surfWord(p.sea).toLowerCase()})` : " · no wave forecast";
+    if (p.en != null) t += ` · wave energy ${energyText(p.en)} (${energyWord(p.en)})`;
+  }
   return t;
 }
 function defaultWindReadout(dd) {
@@ -1301,13 +1323,15 @@ function defaultWindReadout(dd) {
   return "Tap or hover on the chart to see the wind and waves at any hour.";
 }
 function windChartSvg(dd, pts, showSea) {
-  const s = dd.s, { W, L, R, T1, H1, GAP, H2 } = WCH, T2 = T1 + H1 + GAP, wBot = T1 + H1;
-  const axisTop = showSea ? T2 + H2 + 20 : wBot + 38, H = axisTop + 28;
+  const s = dd.s, { W, L, R, T1, H1, GAP, H2, GAP3, H3 } = WCH, T2 = T1 + H1 + GAP, T3 = T2 + H2 + GAP3, wBot = T1 + H1;
+  const axisTop = showSea ? T3 + H3 + 6 : wBot + 38, H = axisTop + 28;
   const span = dd.end - dd.start, x = t => L + (t - dd.start) / span * (W - L - R);
   const wmax = Math.max(0, ...pts.map(p => p.wx ? Math.max(p.wx.wind, p.wx.gust || 0) : 0));
   const wTop = Math.max(25, Math.ceil(wmax / 5) * 5), wStep = wTop <= 30 ? 5 : 10, yw = v => T1 + (wTop - v) / wTop * H1;
   const hmax = Math.max(0, ...pts.map(p => p.sea ? p.sea.h : 0));
   const hTop = Math.max(6, Math.ceil(hmax / 2) * 2), hStep = hTop <= 12 ? 2 : 4, yh = v => T2 + (hTop - v) / hTop * H2;
+  const emax = Math.max(0, ...pts.map(p => p.en || 0));
+  const eStep = [5, 10, 20, 25, 50, 100, 200, 500].find(st => Math.ceil(emax * 1.1 / st) <= 4) || 1000, eTop = Math.max(2 * eStep, Math.ceil(emax * 1.1 / eStep) * eStep), ye = v => T3 + (eTop - v) / eTop * H3;
   const marks = surfMarks(dd.setting), pw = W - L - R;
   const shade = (y0, h) => {      // dark hours and the best windows, behind the lines
     let g = `<rect x="${L}" y="${y0}" width="${Math.max(0, x(dd.sun.rise) - L)}" height="${h}" fill="var(--night)"/><rect x="${x(dd.sun.set)}" y="${y0}" width="${Math.max(0, W - R - x(dd.sun.set))}" height="${h}" fill="var(--night)"/>`;
@@ -1317,6 +1341,8 @@ function windChartSvg(dd, pts, showSea) {
   const vgrid = (y0, h) => { let g = ""; for (let hr = 3; hr < 24; hr += 3) { const t = dd.start + hr * 3600e3; if (t < dd.end) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${y0}" y2="${y0 + h}" stroke="var(--line)" stroke-width="1" opacity=".7"/>`; } return g; };
   const runs = get => { const out = []; let cur = null; for (const p of pts) { const v = get(p); if (v == null) { cur = null; continue; } if (!cur) out.push(cur = []); cur.push([p.t, v]); } return out; };
   const pathOf = (run, y) => "M" + run.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join("L");
+  const areaLine = (get, y, base, color) => runs(get).map(r => `<path d="${pathOf(r, y)}L${x(r.at(-1)[0]).toFixed(1)},${base}L${x(r[0][0]).toFixed(1)},${base}Z" fill="${color}" opacity=".16"/><path d="${pathOf(r, y)}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round"/>`).join("");
+  const side = i => `text-anchor="${i === 0 ? "start" : i >= pts.length - 2 ? "end" : "middle"}"`;
   let g = "";
   // wind panel
   g += `<text x="${L}" y="${T1 - 9}" style="fill:var(--ink);font-weight:600">Wind (mph)</text>`;
@@ -1328,24 +1354,29 @@ function windChartSvg(dd, pts, showSea) {
   runs(p => p.wx ? p.wx.wind : null).forEach(r => { g += `<path d="${pathOf(r, yw)}" fill="none" stroke="var(--windc)" stroke-width="2.4" stroke-linejoin="round"/>`; });
   for (let i = 0; i < pts.length; i += 3) {      // which way it is blowing, every three hours
     const p = pts[i]; if (!p.wx) continue;
-    g += `<g transform="translate(${x(p.t).toFixed(1)} ${wBot + 13}) rotate(${Math.round(p.wx.dir + 180)})"><path d="M0 -6L4.5 5L0 2.5L-4.5 5Z" fill="var(--windc)"/></g><text x="${x(p.t)}" y="${wBot + 31}" text-anchor="${i === 0 ? "start" : i >= pts.length - 2 ? "end" : "middle"}">${compass(p.wx.dir)}</text>`;
+    g += `<g transform="translate(${x(p.t).toFixed(1)} ${wBot + 13}) rotate(${Math.round(p.wx.dir + 180)})"><path d="M0 -6L4.5 5L0 2.5L-4.5 5Z" fill="var(--windc)"/></g><text x="${x(p.t)}" y="${wBot + 31}" ${side(i)}>${compass(p.wx.dir)}</text>`;
   }
-  // wave panel
   if (showSea) {
+    // wave height panel
     g += `<text x="${L}" y="${T2 - 9}" style="fill:var(--ink);font-weight:600">Waves (ft)</text>`;
     if (marks.rough != null && marks.rough < hTop) g += `<rect x="${L}" y="${T2}" width="${pw}" height="${yh(marks.rough) - T2}" fill="var(--crab)" opacity=".13"/>`;
     g += shade(T2, H2) + vgrid(T2, H2);
     for (let v = 0; v <= hTop; v += hStep) g += `<line x1="${L}" x2="${W - R}" y1="${yh(v)}" y2="${yh(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${yh(v) + 4}" text-anchor="end">${v}</text>`;
     if (marks.slip != null && marks.slip < hTop) g += `<line x1="${L}" x2="${W - R}" y1="${yh(marks.slip)}" y2="${yh(marks.slip)}" stroke="var(--fair)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${W - R - 4}" y="${yh(marks.slip) - 4}" text-anchor="end" style="fill:var(--warm)">Starts to cost points</text>`;
     if (marks.rough != null && marks.rough < hTop) g += `<text x="${W - R - 4}" y="${yh(marks.rough) - 4}" text-anchor="end" style="fill:var(--hot)">Rough</text>`;
-    runs(p => p.sea ? p.sea.h : null).forEach(r => {
-      g += `<path d="${pathOf(r, yh)}L${x(r.at(-1)[0]).toFixed(1)},${yh(0)}L${x(r[0][0]).toFixed(1)},${yh(0)}Z" fill="var(--seac)" opacity=".16"/><path d="${pathOf(r, yh)}" fill="none" stroke="var(--seac)" stroke-width="2.4" stroke-linejoin="round"/>`;
-    });
+    g += areaLine(p => p.sea ? p.sea.h : null, yh, yh(0), "var(--seac)");
     for (let i = 0; i < pts.length; i += 3) {      // seconds between wave crests, every three hours
       const p = pts[i]; if (!p.sea || !p.sea.p) continue;
-      g += `<text x="${x(p.t)}" y="${T2 + H2 + 14}" text-anchor="${i === 0 ? "start" : i >= pts.length - 2 ? "end" : "middle"}" ${longSwell(p.sea) ? 'style="fill:var(--hot);font-weight:600"' : ""}>${Math.round(p.sea.p)} s</text>`;
+      g += `<text x="${x(p.t)}" y="${T2 + H2 + 14}" ${side(i)} ${longSwell(p.sea) ? 'style="fill:var(--hot);font-weight:600"' : ""}>${Math.round(p.sea.p)} s</text>`;
     }
+    // wave energy panel
+    g += `<text x="${L}" y="${T3 - 9}" style="fill:var(--ink);font-weight:600">Wave energy (kW per m of shore)</text>`;
+    g += shade(T3, H3) + vgrid(T3, H3);
+    for (let v = 0; v <= eTop; v += eStep) g += `<line x1="${L}" x2="${W - R}" y1="${ye(v)}" y2="${ye(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${ye(v) + 4}" text-anchor="end">${v}</text>`;
+    [[5, "Moderate"], [20, "Strong"], [50, "Very powerful"]].forEach(([v, name]) => { if (v < eTop) g += `<line x1="${L}" x2="${W - R}" y1="${ye(v)}" y2="${ye(v)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/><text x="${W - R - 4}" y="${ye(v) - 4}" text-anchor="end">${name}</text>`; });
+    g += areaLine(p => p.en, ye, ye(0), "var(--warm)");
   }
+  g += sunMarks(dd, x, T1, axisTop, T1 - 9);
   // shared time axis
   for (let hr = 0; hr <= 24; hr += 3) {
     const t = dd.start + hr * 3600e3; if (t > dd.end) break;
@@ -1353,25 +1384,25 @@ function windChartSvg(dd, pts, showSea) {
   }
   const now = Date.now();
   if (now >= dd.start && now < dd.end) g += `<line x1="${x(now)}" x2="${x(now)}" y1="${T1}" y2="${axisTop}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${x(now) + 6}" y="${T1 + 12}" class="ext">Now</text>`;
-  g += `<g id="wguide" visibility="hidden"><line id="wgl" y1="${T1}" y2="${axisTop}" stroke="var(--accent)" stroke-width="1.5"/><circle id="wgw" r="4.5" fill="var(--windc)" stroke="var(--surface)" stroke-width="2"/>${showSea ? `<circle id="wgh" r="4.5" fill="var(--seac)" stroke="var(--surface)" stroke-width="2"/>` : ""}</g>`;
+  g += `<g id="wguide" visibility="hidden"><line id="wgl" y1="${T1}" y2="${axisTop}" stroke="var(--accent)" stroke-width="1.5"/><circle id="wgw" r="4.5" fill="var(--windc)" stroke="var(--surface)" stroke-width="2"/>${showSea ? `<circle id="wgh" r="4.5" fill="var(--seac)" stroke="var(--surface)" stroke-width="2"/><circle id="wge" r="4.5" fill="var(--warm)" stroke="var(--surface)" stroke-width="2"/>` : ""}</g>`;
   g += `<rect id="whit" x="${L}" y="0" width="${pw}" height="${H}" fill="transparent"/>`;
-  dd.wchart = { x, yw, yh, pts, showSea };
-  return `<svg class="chart" id="wchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wind speed${showSea ? " and wave height" : ""} through the day. Tap or hover for details.">${g}</svg>`;
+  dd.wchart = { x, yw, yh, ye, pts, showSea };
+  return `<svg class="chart" id="wchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wind speed${showSea ? ", wave height and wave energy" : ""} through the day, with sunrise and sunset. Tap or hover for details.">${g}</svg>`;
 }
 function windCardHtml(dd) {
   const s = dd.s, pts = windPoints(dd), anyWind = pts.some(p => p.wx), anyWaves = pts.some(p => p.sea);
-  const head = `<div class="sectionhead"><h3>Wind and waves through the day</h3><small>${anyWind || anyWaves ? "Forecast every hour · " : ""}${tzAbbr(dd.start + 43200e3, s.tz)}</small></div>`;
+  const head = `<div class="sectionhead"><h3>Wind, waves and wave energy through the day</h3><small>${anyWind || anyWaves ? "Forecast every hour · " : ""}${tzAbbr(dd.start + 43200e3, s.tz)}</small></div>`;
   if (!anyWind && !anyWaves) {
     const loading = s.wxLoading || s.seaLoading;
-    return `<div class="card" id="windcard">${head}<p class="wnote" style="margin:0">${loading ? "Loading the wind and wave forecast…" : "No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season."}</p></div>`;
+    return `<div class="card" id="windcard">${head}<p class="wnote" style="margin:0">${loading ? "Loading the wind and wave forecast…" : "No wind or wave forecast yet for this date. Forecasts need a connection and reach about a week ahead. Until they arrive, the score uses tides, light and season."}</p><p class="wnote">Sunrise ${fmtTime(dd.sun.rise, s.tz)} · Sunset ${fmtTime(dd.sun.set, s.tz)}</p></div>`;
   }
   const showSea = dd.exposed && anyWaves;
   const svg = windChartSvg(dd, pts, showSea);
   const long = pts.some(p => longSwell(p.sea));
-  const legend = `<span><i style="background:var(--windc)"></i>Wind</span><span><i class="dash"></i>Gusts</span>${showSea ? `<span><i style="background:var(--seac);opacity:.7"></i>Wave height</span>` : ""}<span><i style="background:var(--fair);opacity:.35"></i>Windy</span><span><i style="background:var(--crab);opacity:.4"></i>Too windy${showSea ? " or rough" : ""}</span><span><i style="background:var(--accent);opacity:.35"></i>Best times</span><span><i style="background:var(--night)"></i>Dark</span>${long ? `<span><b style="color:var(--hot);font-family:var(--font-data);font-weight:600">14 s</b>Long swell breaks harder</span>` : ""}`;
+  const legend = `<span><i style="background:var(--windc)"></i>Wind</span><span><i class="dash"></i>Gusts</span>${showSea ? `<span><i style="background:var(--seac);opacity:.7"></i>Wave height</span><span><i style="background:var(--warm);opacity:.7"></i>Wave energy</span>` : ""}<span><i style="background:var(--fair);opacity:.35"></i>Windy</span><span><i style="background:var(--crab);opacity:.4"></i>Too windy${showSea ? " or rough" : ""}</span><span><i class="dot"></i>Sunrise and sunset</span><span><i style="background:var(--accent);opacity:.35"></i>Best times</span><span><i style="background:var(--night)"></i>Dark</span>${long ? `<span><b style="color:var(--hot);font-family:var(--font-data);font-weight:600">14 s</b>Long swell breaks harder</span>` : ""}`;
   const note = !dd.exposed ? "Sheltered: ocean swell doesn't reach this spot, so waves aren't plotted or counted in the score."
     : !anyWaves ? "The wave forecast isn't available right now, so the score leaves surf out. Check the surf before you go."
-    : "Waves are the total sea state from a marine forecast (ocean swell plus local wind waves), the same surf figure the score uses. The seconds under the chart are the time between wave crests: longer means more powerful swell. Arrows show where the wind is blowing to.";
+    : "Waves are the total sea state from a marine forecast (ocean swell plus local wind waves), the same surf figure the score uses. The seconds under the wave panel are the time between wave crests. Wave energy is the power in the waves per meter of shore (0.49 × height² in meters × period in seconds), so a 6 ft wave carries four times the energy of a 3 ft wave and long swell carries far more than short chop. It's a deep-water estimate, and the score itself uses height plus a penalty for long swell. Arrows show where the wind is blowing to.";
   return `<div class="card" id="windcard">${head}<div class="readout" id="wreadout" aria-live="off">${defaultWindReadout(dd)}</div><div class="chartwrap">${svg}</div><div class="legend">${legend}</div><p class="wnote">${note}</p></div>`;
 }
 function moveWindGuide(ev) {
@@ -1386,7 +1417,7 @@ function moveWindGuide(ev) {
   $("wguide").setAttribute("visibility", "visible");
   $("wgl").setAttribute("x1", gx); $("wgl").setAttribute("x2", gx);
   const dot = (id, y) => { const c = $(id); if (!c) return; if (y == null) c.setAttribute("visibility", "hidden"); else { c.setAttribute("visibility", "visible"); c.setAttribute("cx", gx); c.setAttribute("cy", y); } };
-  dot("wgw", p.wx ? w.yw(p.wx.wind) : null); dot("wgh", p.sea ? w.yh(p.sea.h) : null);
+  dot("wgw", p.wx ? w.yw(p.wx.wind) : null); dot("wgh", p.sea ? w.yh(p.sea.h) : null); dot("wge", p.en != null ? w.ye(p.en) : null);
   $("wreadout").innerHTML = windReadout(dd, p);
 }
 function hideWindGuide() {
@@ -1426,7 +1457,7 @@ function renderDetail() {
   const facts = [
     ["Tide", best ? best.stage : "—", best ? `${movementWord(best.mv)} · ${rangeName(dd.ratio).toLowerCase()} today (${dd.rangeFt.toFixed(1)} ft)` : "", best ? best.T : 0],
     ["Light", best ? best.light : "—", `Sunrise ${fmtTime(dd.sun.rise, s.tz)} · Sunset ${fmtTime(dd.sun.set, s.tz)}`, best ? best.L : 0],
-    dd.exposed ? ["Surf", best && best.sea ? surfWord(best.sea) : LIVE.sea[s.id] ? "No surf data here" : "Not available", best && best.sea ? `${surfText(best.sea)} · ${SETTINGS[setting].toLowerCase()}` : "The score leaves surf out. Check the surf before you go.", best && best.sea ? surfFactor(setting, best.sea) : 1]
+    dd.exposed ? ["Surf", best && best.sea ? surfWord(best.sea) : LIVE.sea[s.id] ? "No surf data here" : "Not available", best && best.sea ? `${surfText(best.sea)}${waveEnergy(best.sea) != null ? ` · ${energyText(waveEnergy(best.sea))} wave energy` : ""} · ${SETTINGS[setting].toLowerCase()}` : "The score leaves surf out. Check the surf before you go.", best && best.sea ? surfFactor(setting, best.sea) : 1]
       : ["Surf", "Sheltered", "Ocean swell doesn't reach this spot", 1],
     ["Season", dd.season.open ? `${MONTHS[dd.month]}: ${dd.S >= .9 ? "opening rush" : dd.S >= .7 ? "good" : dd.S >= .5 ? "steady" : "late season"}` : "Closed", dd.season.text, dd.season.open ? .3 + .7 * dd.S : .1],
   ];
@@ -1497,6 +1528,7 @@ function renderDetail() {
         <dt>Swell</dt><dd>Long, smooth waves made by storms far out at sea. They can travel thousands of miles, so a calm day on the coast can still have big swell.</dd>
         <dt>Surf</dt><dd>The waves breaking at the shore: swell plus any local wind waves, shaped by the beach, jetty or pier. The surf figure on this page is the total wave height from a marine forecast, so it counts swell and wind waves together.</dd>
         <dt>Wave period</dt><dd>Seconds between wave crests. Short (under 8 s) means choppy local wind waves. Long (12 s or more) means powerful ocean swell that hits harder than its height suggests.</dd>
+        <dt>Wave energy</dt><dd>The power the waves carry, in kilowatts per meter of wave crest (kW/m). It grows with the square of the height and in direct proportion to the period, so a 6 ft wave carries four times the energy of a 3 ft wave, and long swell carries far more than short chop of the same height. Under 5 is gentle, 5 to 20 moderate, 20 to 50 strong, over 50 very powerful.</dd>
         <dt>Gusts</dt><dd>Short bursts of stronger wind. For casting, the score uses the steady wind or 70% of the gusts, whichever is higher.</dd>
       </dl>
     </details>`;
